@@ -4,6 +4,61 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-01
+
+**Version:** V2 — Authentication & User Accounts  
+**Feature:** V2 Auth Live Smoke Test & Email Helper (`Nodemailer` + Console Fallback)  
+**Objective:** Clean up merged `login` branch, verify existing Register/Login/Sign-Out flows in live browser and DB, design Email Verification architecture, and implement `src/lib/email.ts`.
+
+**Work Completed:**
+- Verified deletion of merged local `login` branch (`feature/v2-authentication` active and synced with `origin/feature/v2-authentication`).
+- Completed live browser smoke test of existing V2 auth flow (`/register` -> `/` session & Sign Out -> `/login`) and database persistence.
+- Designed the Email Verification workflow around Better Auth's `emailVerification` + `requireEmailVerification: true` and the existing `verification` table.
+- Installed `nodemailer` (`^10.6.2`) and `@types/nodemailer` (`^8.0.2`) for ¥0 email delivery.
+- Implemented server-side `sendEmail` helper in `src/lib/email.ts` supporting Gmail SMTP (`SMTP_USER`, `SMTP_PASS`) with an automatic terminal console fallback when credentials are not configured.
+- Updated `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (Decision 009), and `docs/DEVELOPMENT_LOG.md`.
+
+**Files Created:**
+- `src/lib/email.ts`
+
+**Files Modified:**
+- `package.json`
+- `package-lock.json`
+- `docs/ARCHITECTURE.md`
+- `docs/DECISIONS.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Files Deleted:**
+- None.
+
+**Database Changes:**
+- None (existing `user`, `session`, `account`, `verification` tables unchanged).
+
+**Technical Concepts Learned:**
+- **Better Auth Email Verification Lifecycle:** How `requireEmailVerification: true`, `verification` table tokens, `sendVerificationEmail`, and `403` unverified sign-in responses coordinate.
+- **Zero-Cost Email Architecture & Separation of Concerns:** Isolating `nodemailer` transport and console fallback in `src/lib/email.ts` so `src/lib/auth.ts` stays focused on auth rules and future features can reuse `sendEmail`.
+
+**Testing:**
+- Live browser smoke test passed (user-verified `/register`, `/`, Sign Out, `/login`, and DB state).
+- Executed `npx tsc --noEmit`: passed with 0 errors after writing `src/lib/email.ts`.
+- End-to-end email verification test pending `src/lib/auth.ts` and frontend integration.
+
+**Problems and Resolutions:**
+- None.
+
+**Current Status:**
+- `src/lib/email.ts` is implemented and type-checked on `feature/v2-authentication` (uncommitted working changes ready to commit).
+- Pending V2 work: Wire `emailVerification` + `requireEmailVerification: true` in `src/lib/auth.ts`, add `"Check your email"` + `"Resend verification"` UX (plus `try/catch` and theme button styling) in `src/components/auth/register-form.tsx` and `src/components/auth/login-form.tsx`, test verification end-to-end, apply final Indigo + Vermilion Minimal Flat styling pass, verify `npm run build`, and merge into `main`.
+
+**Next Session — Exact Starting Point:**
+1. Inspect `git status` and commit current `src/lib/email.ts`, `package*.json`, and `docs/*` changes on `feature/v2-authentication`.
+2. Wire `sendEmail` in `src/lib/auth.ts`: enable `requireEmailVerification: true` under `emailAndPassword` and configure `emailVerification` (`sendVerificationEmail`, `autoSignInAfterVerification: true`).
+3. Update `src/components/auth/register-form.tsx` (`try/catch`, `primary` button styling instead of `bg-blue-500`, `"Check your email"` + `"Resend verification"` UX) and `src/components/auth/login-form.tsx` (unverified `403` error handling + `"Resend verification"` button).
+4. Test the complete email verification flow in browser (console fallback or Gmail App Password in `.env.local`).
+5. Apply final Indigo + Vermilion Minimal Flat styling pass (`src/app/globals.css`, `src/app/page.tsx`, `(auth)` layout), run `npm run build`, update docs, and merge `feature/v2-authentication` into `main`.
+
+---
+
 ### Development Session — 2026-11-27
 
 **Version:** V2 — Authentication & User Accounts  

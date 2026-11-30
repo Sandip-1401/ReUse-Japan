@@ -14,6 +14,7 @@
 - **Database:** PostgreSQL (Neon Serverless, Asia Tokyo `ap-northeast-1`)
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
+- **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
 - **Git Workflow:** Feature Branch Workflow (`feature/v2-authentication`)
 
 ---
@@ -68,6 +69,7 @@ D:\ReUse-Japan\
 │       │   └── auth.ts           # Zod schemas (registerSchema, loginSchema)
 │       ├── auth-client.ts        # Better Auth React client (browser-side)
 │       ├── auth.ts               # Better Auth server configuration
+│       ├── email.ts              # Server-side email helper (Nodemailer + console fallback)
 │       └── utils.ts              # Classname helper utility
 ├── .env.local                    # Local environment secrets (DATABASE_URL, BETTER_AUTH_SECRET)
 ├── .gitignore
@@ -83,6 +85,7 @@ D:\ReUse-Japan\
 
 ## 3. Server / Client Boundaries
 - `src/lib/auth.ts`: Server-only authentication engine (handles hashing, tokens, DB writes, and server session lookups via `auth.api.getSession`).
+- `src/lib/email.ts`: Server-only email delivery helper using `nodemailer` (Gmail SMTP when `SMTP_USER` and `SMTP_PASS` are configured, otherwise terminal console fallback).
 - `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints.
 - `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/`.
 - `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient()`).

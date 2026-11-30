@@ -88,3 +88,14 @@ This log preserves all major decisions, their rationale, alternatives considered
   - Raw hand-styled Tailwind form elements (Inconsistent styling and higher maintenance overhead).
   - Heavy paid or monolithic component libraries (Unnecessary bundle bloat and reduced customization).  
 - **Trade-offs:** `shadcn/ui` v4 `base-nova` uses `@base-ui/react` and the newer `Field` primitives instead of the legacy `form` primitive, requiring components to be installed incrementally as features need them.
+
+---
+
+### Decision 009: Zero-Cost Email Delivery (`Nodemailer` + Gmail SMTP with Console Fallback)
+- **Date:** 2026-12-01  
+- **Decision:** Implement server-side email sending in `src/lib/email.ts` using `nodemailer` configured for Gmail SMTP (`SMTP_USER`, `SMTP_PASS`), with an automatic terminal console fallback when SMTP credentials are not configured.  
+- **Reason:** Strictly adheres to the ¥0 budget without requiring paid transactional email services or custom domain DNS verification, while keeping local development and testing friction-free even without SMTP credentials.  
+- **Alternatives Considered:**  
+  - Resend / SendGrid (Free tiers have daily/monthly limits or require custom domains for full delivery to arbitrary recipients).  
+  - Console-only logging (Cannot demonstrate real email delivery in live portfolio demos).  
+- **Trade-offs:** Gmail SMTP relies on a Google App Password and standard Gmail daily sending limits, which is sufficient for portfolio and early testing scale but would be swapped for a dedicated transactional provider in commercial production.
