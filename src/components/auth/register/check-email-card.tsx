@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { MailCheck } from "lucide-react";
 
-import { ResendVerificationButton } from "@/components/auth/resend-verification-button";
+import { ResendVerificationButton } from "@/components/auth/shared/resend-verification-button";
 import {
    Card,
    CardContent,

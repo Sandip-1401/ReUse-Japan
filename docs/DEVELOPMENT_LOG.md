@@ -12,27 +12,30 @@ This is the project's working memory and daily handover history. Entries are rec
 
 **Work Completed:**
 - Configured `emailAndPassword.requireEmailVerification: true` and `emailVerification` (`sendOnSignUp: true`, `autoSignInAfterVerification: true`, HTML-escaped `sendVerificationEmail` callback calling `sendEmail`) in `src/lib/auth.ts`.
-- Extracted modular auth components to keep `RegisterForm` and `LoginForm` small and DRY:
-  - `src/components/auth/resend-verification-button.tsx`: shared `authClient.sendVerificationEmail` trigger with loading/success/error alerts.
-  - `src/components/auth/check-email-card.tsx`: post-signup `"Check your email"` confirmation card.
-  - `src/components/auth/unverified-email-notice.tsx`: login `403` unverified alert + resend button wrapper.
-  - `src/components/auth/password-input.tsx`: reusable password input with leading lock icon and show/hide visibility toggle.
-- Updated `src/components/auth/register-form.tsx`: wrapped `signUp.email` in `try/catch` with `callbackURL: "/"`, rendered `<CheckEmailCard />` on pending verification, replaced `bg-blue-500` with theme `Button` (`primary` Indigo), and aligned `data-invalid`/`aria-invalid` field attributes.
-- Updated `src/components/auth/login-form.tsx`: detected unverified `403` / `EMAIL_NOT_VERIFIED` errors on sign-in and rendered `<UnverifiedEmailNotice />`.
+- Extracted modular auth components organized into page/shared subfolders (`src/components/auth/{register,login,shared}/`) to keep `RegisterForm` and `LoginForm` small and DRY:
+  - `src/components/auth/shared/resend-verification-button.tsx`: shared `authClient.sendVerificationEmail` trigger with loading/success/error alerts.
+  - `src/components/auth/shared/password-input.tsx`: reusable password input with leading lock icon and show/hide visibility toggle.
+  - `src/components/auth/register/check-email-card.tsx`: post-signup `"Check your email"` confirmation card.
+  - `src/components/auth/login/unverified-email-notice.tsx`: login `403` unverified alert + resend button wrapper.
+- Updated `src/components/auth/register/register-form.tsx`: wrapped `signUp.email` in `try/catch` with `callbackURL: "/"`, rendered `<CheckEmailCard />` on pending verification, replaced `bg-blue-500` with theme `Button` (`primary` Indigo), and aligned `data-invalid`/`aria-invalid` field attributes.
+- Updated `src/components/auth/login/login-form.tsx`: detected unverified `403` / `EMAIL_NOT_VERIFIED` errors on sign-in and rendered `<UnverifiedEmailNotice />`.
+- Updated import paths in `src/app/(auth)/register/page.tsx` and `src/app/(auth)/login/page.tsx`.
 - Applied Indigo (`--primary`) + Vermilion (`--vermilion`) Minimal Flat theme tokens in `src/app/globals.css`, removed hardcoded `bg-slate-50 text-slate-900` from `src/app/layout.tsx`, added brand header link in `src/app/(auth)/layout.tsx`, and updated `src/app/page.tsx` to use flat semantic card surfaces (`bg-card`, `border-border`) and Vermilion status styling.
 - Recorded the **Functionality Before Visual Polish** rule in `docs/PROJECT_CONTEXT.md`.
 - Verified `npx tsc --noEmit`, `npm run lint`, and `npm run build` (0 errors, 0 warnings).
 
 **Files Created:**
-- `src/components/auth/resend-verification-button.tsx`
-- `src/components/auth/check-email-card.tsx`
-- `src/components/auth/unverified-email-notice.tsx`
-- `src/components/auth/password-input.tsx`
+- `src/components/auth/shared/resend-verification-button.tsx`
+- `src/components/auth/shared/password-input.tsx`
+- `src/components/auth/register/check-email-card.tsx`
+- `src/components/auth/login/unverified-email-notice.tsx`
 
 **Files Modified:**
 - `src/lib/auth.ts`
-- `src/components/auth/register-form.tsx`
-- `src/components/auth/login-form.tsx`
+- `src/app/(auth)/register/page.tsx`
+- `src/app/(auth)/login/page.tsx`
+- `src/components/auth/register/register-form.tsx`
+- `src/components/auth/login/login-form.tsx`
 - `src/app/globals.css`
 - `src/app/layout.tsx`
 - `src/app/(auth)/layout.tsx`
@@ -58,7 +61,7 @@ This is the project's working memory and daily handover history. Entries are rec
 - Live browser E2E test passed (user-verified `/register` email verification, unverified `/login` `403` + resend, and verification link auto sign-in).
 - Executed `npx tsc --noEmit`: passed with 0 errors.
 - Executed `npm run lint`: passed with 0 errors.
-- Executed `npm run build`: passed (`Compiled successfully in 3.8s`, `Finished TypeScript in 8.7s`, static pages `6/6`, routes `/`, `/_not-found`, `/api/auth/[...all]`, `/login`, `/register`).
+- Executed `npm run build`: passed (`Compiled successfully in 6.1s`, `Finished TypeScript in 7.2s`, static pages `6/6`, routes `/`, `/_not-found`, `/api/auth/[...all]`, `/login`, `/register`).
 
 **Problems and Resolutions:**
 - Encountered Gmail `535-5.7.8 BadCredentials` during initial live registration test due to non-App-Password credentials in `.env.local`; resolved by user configuring Gmail App Password / SMTP and restarting dev server.

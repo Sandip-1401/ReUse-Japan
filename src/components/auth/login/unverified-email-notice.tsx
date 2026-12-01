@@ -2,7 +2,7 @@
 
 import { AlertCircle } from "lucide-react";
 
-import { ResendVerificationButton } from "@/components/auth/resend-verification-button";
+import { ResendVerificationButton } from "@/components/auth/shared/resend-verification-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 type UnverifiedEmailNoticeProps = {

@@ -47,14 +47,17 @@ D:\ReUse-Japan\
 │   │   ├── layout.tsx            # Root layout & ReUse Japan metadata
 │   │   └── page.tsx              # Home landing view with live AuthStatus
 │   ├── components\
-│   │   ├── auth\                 # Auth feature client components
-│   │   │   ├── auth-status.tsx                # Session status, Sign In/Register links & Sign Out button
-│   │   │   ├── check-email-card.tsx           # Post-signup "Check your email" confirmation card
-│   │   │   ├── login-form.tsx                 # Login form (react-hook-form + zod + UnverifiedEmailNotice)
-│   │   │   ├── password-input.tsx             # Reusable password input with show/hide toggle
-│   │   │   ├── register-form.tsx              # Register form (react-hook-form + zod + CheckEmailCard)
-│   │   │   ├── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
-│   │   │   └── unverified-email-notice.tsx    # Login 403 unverified alert + resend button wrapper
+│   │   ├── auth\                 # Auth feature client components (grouped by page/shared)
+│   │   │   ├── login\
+│   │   │   │   ├── login-form.tsx             # Login form (react-hook-form + zod + UnverifiedEmailNotice)
+│   │   │   │   └── unverified-email-notice.tsx # Login 403 unverified alert + resend button wrapper
+│   │   │   ├── register\
+│   │   │   │   ├── check-email-card.tsx       # Post-signup "Check your email" confirmation card
+│   │   │   │   └── register-form.tsx          # Register form (react-hook-form + zod + CheckEmailCard)
+│   │   │   ├── shared\
+│   │   │   │   ├── password-input.tsx         # Reusable password input with show/hide toggle
+│   │   │   │   └── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
+│   │   │   └── auth-status.tsx                # Home `/` session status, Sign In/Register links & Sign Out button
 │   │   └── ui\                   # shadcn/ui primitives (base-nova)
 │   │       ├── alert.tsx
 │   │       ├── button.tsx

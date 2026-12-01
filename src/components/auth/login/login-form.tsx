@@ -13,8 +13,8 @@ import {
 
 import { authClient } from "@/lib/auth-client";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
-import { PasswordInput } from "@/components/auth/password-input";
-import { UnverifiedEmailNotice } from "@/components/auth/unverified-email-notice";
+import { PasswordInput } from "@/components/auth/shared/password-input";
+import { UnverifiedEmailNotice } from "@/components/auth/login/unverified-email-notice";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {

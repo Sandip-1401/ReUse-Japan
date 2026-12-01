@@ -14,8 +14,8 @@ import {
 
 import { authClient } from "@/lib/auth-client";
 import { RegisterInput, registerSchema } from "@/lib/validations/auth";
-import { CheckEmailCard } from "@/components/auth/check-email-card";
-import { PasswordInput } from "@/components/auth/password-input";
+import { CheckEmailCard } from "@/components/auth/register/check-email-card";
+import { PasswordInput } from "@/components/auth/shared/password-input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {

@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { auth } from "@/lib/auth";
-import { LoginForm } from "@/components/auth/login-form";
+import { LoginForm } from "@/components/auth/login/login-form";
 
 export const metadata: Metadata = {
    title: "Sign In | ReUse Japan",
