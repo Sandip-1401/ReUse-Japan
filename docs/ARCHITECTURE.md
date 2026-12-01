@@ -43,14 +43,18 @@ D:\ReUse-Japan\
 │   │   │       └── [...all]\
 │   │   │           └── route.ts  # Better Auth Catch-All API Handler
 │   │   ├── favicon.ico
-│   │   ├── globals.css           # Tailwind CSS v4 & shadcn/ui CSS variables
+│   │   ├── globals.css           # Tailwind CSS v4 & Indigo/Vermilion Minimal Flat theme tokens
 │   │   ├── layout.tsx            # Root layout & ReUse Japan metadata
 │   │   └── page.tsx              # Home landing view with live AuthStatus
 │   ├── components\
 │   │   ├── auth\                 # Auth feature client components
-│   │   │   ├── auth-status.tsx   # Session status, Sign In/Register links & Sign Out button
-│   │   │   ├── login-form.tsx    # Login form (react-hook-form + zod + authClient.signIn)
-│   │   │   └── register-form.tsx # Register form (react-hook-form + zod + authClient.signUp)
+│   │   │   ├── auth-status.tsx                # Session status, Sign In/Register links & Sign Out button
+│   │   │   ├── check-email-card.tsx           # Post-signup "Check your email" confirmation card
+│   │   │   ├── login-form.tsx                 # Login form (react-hook-form + zod + UnverifiedEmailNotice)
+│   │   │   ├── password-input.tsx             # Reusable password input with show/hide toggle
+│   │   │   ├── register-form.tsx              # Register form (react-hook-form + zod + CheckEmailCard)
+│   │   │   ├── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
+│   │   │   └── unverified-email-notice.tsx    # Login 403 unverified alert + resend button wrapper
 │   │   └── ui\                   # shadcn/ui primitives (base-nova)
 │   │       ├── alert.tsx
 │   │       ├── button.tsx
@@ -84,12 +88,12 @@ D:\ReUse-Japan\
 ---
 
 ## 3. Server / Client Boundaries
-- `src/lib/auth.ts`: Server-only authentication engine (handles hashing, tokens, DB writes, and server session lookups via `auth.api.getSession`).
+- `src/lib/auth.ts`: Server-only authentication engine (handles hashing, tokens, `requireEmailVerification`, `sendVerificationEmail` via `sendEmail`, DB writes, and server session lookups via `auth.api.getSession`).
 - `src/lib/email.ts`: Server-only email delivery helper using `nodemailer` (Gmail SMTP when `SMTP_USER` and `SMTP_PASS` are configured, otherwise terminal console fallback).
 - `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints.
 - `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/`.
 - `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient()`).
-- `src/components/auth/*`: Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`) and reactive session state (`AuthStatus`).
+- `src/components/auth/*`: Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows) and reactive session state (`AuthStatus`).
 - `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas shared by client forms (and reusable on the server).
 
 ---

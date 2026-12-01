@@ -4,6 +4,76 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-01 (Part 2)
+
+**Version:** V2 — Authentication & User Accounts  
+**Feature:** Email Verification Flow (`requireEmailVerification` + Resend UX) & Indigo/Vermilion Minimal Flat Styling Pass  
+**Objective:** Wire `sendEmail` into Better Auth email verification, implement `"Check your email"` and `"Resend verification"` UX in `RegisterForm` and `LoginForm`, apply the Indigo + Vermilion Minimal Flat design pass, and verify `tsc` / `eslint` / `next build`.
+
+**Work Completed:**
+- Configured `emailAndPassword.requireEmailVerification: true` and `emailVerification` (`sendOnSignUp: true`, `autoSignInAfterVerification: true`, HTML-escaped `sendVerificationEmail` callback calling `sendEmail`) in `src/lib/auth.ts`.
+- Extracted modular auth components to keep `RegisterForm` and `LoginForm` small and DRY:
+  - `src/components/auth/resend-verification-button.tsx`: shared `authClient.sendVerificationEmail` trigger with loading/success/error alerts.
+  - `src/components/auth/check-email-card.tsx`: post-signup `"Check your email"` confirmation card.
+  - `src/components/auth/unverified-email-notice.tsx`: login `403` unverified alert + resend button wrapper.
+  - `src/components/auth/password-input.tsx`: reusable password input with leading lock icon and show/hide visibility toggle.
+- Updated `src/components/auth/register-form.tsx`: wrapped `signUp.email` in `try/catch` with `callbackURL: "/"`, rendered `<CheckEmailCard />` on pending verification, replaced `bg-blue-500` with theme `Button` (`primary` Indigo), and aligned `data-invalid`/`aria-invalid` field attributes.
+- Updated `src/components/auth/login-form.tsx`: detected unverified `403` / `EMAIL_NOT_VERIFIED` errors on sign-in and rendered `<UnverifiedEmailNotice />`.
+- Applied Indigo (`--primary`) + Vermilion (`--vermilion`) Minimal Flat theme tokens in `src/app/globals.css`, removed hardcoded `bg-slate-50 text-slate-900` from `src/app/layout.tsx`, added brand header link in `src/app/(auth)/layout.tsx`, and updated `src/app/page.tsx` to use flat semantic card surfaces (`bg-card`, `border-border`) and Vermilion status styling.
+- Recorded the **Functionality Before Visual Polish** rule in `docs/PROJECT_CONTEXT.md`.
+- Verified `npx tsc --noEmit`, `npm run lint`, and `npm run build` (0 errors, 0 warnings).
+
+**Files Created:**
+- `src/components/auth/resend-verification-button.tsx`
+- `src/components/auth/check-email-card.tsx`
+- `src/components/auth/unverified-email-notice.tsx`
+- `src/components/auth/password-input.tsx`
+
+**Files Modified:**
+- `src/lib/auth.ts`
+- `src/components/auth/register-form.tsx`
+- `src/components/auth/login-form.tsx`
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `src/app/(auth)/layout.tsx`
+- `src/app/page.tsx`
+- `docs/PROJECT_CONTEXT.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Files Deleted:**
+- None.
+
+**Database Changes:**
+- None (existing `user`, `session`, `account`, `verification` tables unchanged).
+
+**Technical Concepts Learned:**
+- **Better Auth Verification Gate (`requireEmailVerification`):** Preventing session issuance until `emailVerified` is confirmed, handling `403 EMAIL_NOT_VERIFIED` on sign-in, and triggering `sendVerificationEmail` / `autoSignInAfterVerification`.
+- **Single-Responsibility Auth Components:** Extracting shared `ResendVerificationButton`, `CheckEmailCard`, and `UnverifiedEmailNotice` so form components remain small, readable, and DRY.
+- **Gmail SMTP App Password vs Console Fallback:** Why Google rejects normal account passwords (`535-5.7.8 BadCredentials`) and requires a 16-character App Password when `SMTP_USER` and `SMTP_PASS` are configured in `.env.local`.
+- **XSS-Safe HTML Email Templates:** Escaping user-supplied values (`user.name`) before interpolating into HTML email markup.
+- **Tailwind CSS v4 `@theme inline` Design Tokens:** Registering semantic tokens (`--primary` Indigo, `--vermilion` Shu-iro accent, `--background`, `--card`, `--border`) for a consistent Minimal Flat UI.
+
+**Testing:**
+- Live browser E2E test passed (user-verified `/register` email verification, unverified `/login` `403` + resend, and verification link auto sign-in).
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors.
+- Executed `npm run build`: passed (`Compiled successfully in 3.8s`, `Finished TypeScript in 8.7s`, static pages `6/6`, routes `/`, `/_not-found`, `/api/auth/[...all]`, `/login`, `/register`).
+
+**Problems and Resolutions:**
+- Encountered Gmail `535-5.7.8 BadCredentials` during initial live registration test due to non-App-Password credentials in `.env.local`; resolved by user configuring Gmail App Password / SMTP and restarting dev server.
+
+**Current Status:**
+- V2 implementation & production build verified on `feature/v2-authentication` (uncommitted working changes ready to commit and merge into `main`).
+- **Scope Note Recorded:** Current UI is intentionally kept simple/functional; major visual design enhancements are deferred until after core marketplace features are functional (recorded in `docs/PROJECT_CONTEXT.md`).
+
+**Next Session — Exact Starting Point:**
+1. Review `git status` and commit V2 email verification + styling changes on `feature/v2-authentication`.
+2. Merge `feature/v2-authentication` into `main` (per Decision 005 GitHub Flow) and push to `origin`.
+3. Begin **V3 — Product Listing Management**: plan requirements, buyer/seller listing fields, image upload strategy (¥0 local `public/uploads`), and Drizzle `products` schema before writing code.
+
+---
+
 ### Development Session — 2026-12-01
 
 **Version:** V2 — Authentication & User Accounts  

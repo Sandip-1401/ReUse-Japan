@@ -5,10 +5,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import {
+   AlertCircle,
+   Loader2,
+   Mail,
+} from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
+import { PasswordInput } from "@/components/auth/password-input";
+import { UnverifiedEmailNotice } from "@/components/auth/unverified-email-notice";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,8 +29,8 @@ import { Input } from "@/components/ui/input";
 
 export function LoginForm() {
    const router = useRouter();
-   const [showPassword, setShowPassword] = useState(false);
    const [serverError, setServerError] = useState<string | null>(null);
+   const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
 
    const form = useForm<LoginInput>({
       resolver: zodResolver(loginSchema),
@@ -36,6 +42,7 @@ export function LoginForm() {
 
    const onSubmit = async (values: LoginInput) => {
       setServerError(null);
+      setUnverifiedEmail(null);
 
       try {
          const { error } = await authClient.signIn.email({
@@ -44,6 +51,14 @@ export function LoginForm() {
          });
 
          if (error) {
+            const isUnverified =
+               error.status === 403 || error.code === "EMAIL_NOT_VERIFIED";
+
+            if (isUnverified) {
+               setUnverifiedEmail(values.email);
+               return;
+            }
+
             setServerError(error.message || "Invalid email or password.");
             return;
          }
@@ -77,6 +92,10 @@ export function LoginForm() {
                   </Alert>
                )}
 
+               {unverifiedEmail && (
+                  <UnverifiedEmailNotice email={unverifiedEmail} />
+               )}
+
                <Field data-invalid={!!form.formState.errors.email}>
                   <FieldLabel htmlFor="login-email">Email Address</FieldLabel>
                   <div className="relative">
@@ -98,32 +117,13 @@ export function LoginForm() {
 
                <Field data-invalid={!!form.formState.errors.password}>
                   <FieldLabel htmlFor="login-password">Password</FieldLabel>
-                  <div className="relative">
-                     <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                     <Input
-                        id="login-password"
-                        type={showPassword ? "text" : "password"}
-                        autoComplete="current-password"
-                        placeholder="Enter your password"
-                        aria-invalid={!!form.formState.errors.password}
-                        className="h-10 pl-9 pr-10"
-                        {...form.register("password")}
-                     />
-                     <button
-                        type="button"
-                        onClick={() => setShowPassword((prev) => !prev)}
-                        aria-label={
-                           showPassword ? "Hide password" : "Show password"
-                        }
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
-                     >
-                        {showPassword ? (
-                           <EyeOff className="h-4 w-4" />
-                        ) : (
-                           <Eye className="h-4 w-4" />
-                        )}
-                     </button>
-                  </div>
+                  <PasswordInput
+                     id="login-password"
+                     autoComplete="current-password"
+                     placeholder="Enter your password"
+                     aria-invalid={!!form.formState.errors.password}
+                     {...form.register("password")}
+                  />
                   {form.formState.errors.password && (
                      <FieldError errors={[form.formState.errors.password]} />
                   )}

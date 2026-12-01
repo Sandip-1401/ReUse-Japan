@@ -42,6 +42,7 @@ The primary objective is to showcase professional full-stack software engineerin
 
 ## 3. Engineering & Learning Rules
 - **No Speculative Code:** Never create tables, models, interfaces, or endpoints before the specific feature version requires them.
+- **Functionality Before Visual Polish:** Prioritize working end-to-end functionality across core versions first using clean, simple UI. Defer major visual/design upgrades and final UI/UX polish until core features are functional (e.g., V9/V10).
 - **Deep Understanding ("Kyu, Kaha, Kaise, Kya"):** Every file, function, and architecture decision must be understood before writing.
 - **User Control:** The developer writes/edits code and runs terminal commands directly. AI guides, mentors, explains, and reviews.
 - **Git & GitHub Discipline:** Frequent commits, clean commit messages, and synchronized branches.
