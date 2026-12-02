@@ -16,7 +16,7 @@
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
-- **Git Workflow:** Feature Branch Workflow (`main` synced through V2 `c044421`; design polish on dedicated branch)
+- **Git Workflow:** Feature Branch Workflow (`main` synced through `183d71c` — V2 Auth + Sumi & Washi Design System)
 
 ---
 

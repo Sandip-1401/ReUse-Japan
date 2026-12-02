@@ -62,21 +62,20 @@ This is the project's working memory and daily handover history. Entries are rec
 
 **Testing:**
 - Live browser visual verification completed by developer across desktop & mobile viewports and both **Sumi Dark** & **Washi Light** modes on `/`, `/register`, and `/login`.
-- `npx tsc --noEmit`, `npm run lint`, and `npm run build` pending developer execution before committing/merging.
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors.
+- Executed `npm run build`: passed (`Compiled successfully in 4.8s`, `Finished TypeScript in 11.4s`, static pages `6/6`, routes `/`, `/_not-found`, `/api/auth/[...all]`, `/login`, `/register`).
 
 **Problems and Resolutions:**
 - Resolved React 19 `Encountered a script tag while rendering React component` console error caused by `<Script strategy="beforeInteractive">` in `src/app/layout.tsx` by moving `localStorage` theme sync into `ThemeToggle`'s `useEffect`.
 - Resolved washed-out Washi Light theme contrast by shifting `--background` to warm Washi stone (`oklch(0.965 0.006 80)`), strengthening `--border` and *Asanoha* light stroke opacity, and restoring framed card containers + distinct inner input backgrounds across desktop and mobile.
 
 **Current Status:**
-- Note: Previous V2 auth work (`feature/v2-authentication`) is already merged onto `main` (`c044421`).
-- Sumi & Washi design system applied across `/`, `/register`, and `/login` on the active working branch; pending `tsc`/`lint`/`build` verification, commit, and merge into `main`.
+- V2 Authentication & User Accounts + Sumi & Washi Design System completed, verified (`tsc`, `lint`, `next build`), committed (`183d71c`), and merged into `main`.
 
 **Next Session — Exact Starting Point:**
-1. Run verification commands in terminal: `npx tsc --noEmit`, `npm run lint`, and `npm run build`.
-2. Review `git status`, commit the Sumi & Washi design system updates on your feature branch, and merge into `main` (per Decision 005 GitHub Flow).
-3. Create the V3 feature branch (`feature/v3-product-listings`) from `main`.
-4. Begin **V3 — Product Listing Management**: plan requirements, buyer/seller listing fields, `¥0` local image upload strategy (`public/uploads`), and Drizzle `products` schema before writing code.
+1. Create the V3 feature branch (`feature/v3-product-listings`) from `main`.
+2. Begin **V3 — Product Listing Management**: plan requirements, buyer/seller listing fields, `¥0` local image upload strategy (`public/uploads`), and Drizzle `products` schema before writing code.
 
 ---
 
