@@ -9,13 +9,14 @@
 - **Framework:** Next.js 16 (App Router with Turbopack)
 - **UI Library:** React 19 + `shadcn/ui` (`base-nova` / `@base-ui/react`) + `lucide-react`
 - **Language:** TypeScript 5
-- **Styling:** Tailwind CSS v4
+- **Styling:** Tailwind CSS v4 (Sumi Dark `墨` & Washi Light `和紙` monochrome-first system + Akane/Vermilion focal accent)
+- **Theme & Visuals:** `src/components/theme-toggle.tsx` (`localStorage`-backed Dark/Light switcher) & `src/components/asanoha-backdrop.tsx` (Japanese *Asanoha* SVG lattice)
 - **Forms & Validation:** `react-hook-form` + `zod` + `@hookform/resolvers`
 - **Database:** PostgreSQL (Neon Serverless, Asia Tokyo `ap-northeast-1`)
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
-- **Git Workflow:** Feature Branch Workflow (`feature/v2-authentication`)
+- **Git Workflow:** Feature Branch Workflow (`main` synced through V2 `c044421`; design polish on dedicated branch)
 
 ---
 
@@ -37,35 +38,39 @@ D:\ReUse-Japan\
 │   │   │   │   └── page.tsx      # Server Component (metadata + session redirect + LoginForm)
 │   │   │   ├── register\
 │   │   │   │   └── page.tsx      # Server Component (metadata + session redirect + RegisterForm)
-│   │   │   └── layout.tsx        # Shared centered auth layout
+│   │   │   └── layout.tsx        # Minimal auth route group wrapper (delegates split layout to AuthSplitShell)
 │   │   ├── api\
 │   │   │   └── auth\
 │   │   │       └── [...all]\
 │   │   │           └── route.ts  # Better Auth Catch-All API Handler
 │   │   ├── favicon.ico
-│   │   ├── globals.css           # Tailwind CSS v4 & Indigo/Vermilion Minimal Flat theme tokens
-│   │   ├── layout.tsx            # Root layout & ReUse Japan metadata
-│   │   └── page.tsx              # Home landing view with live AuthStatus
+│   │   ├── globals.css           # Tailwind CSS v4 & Sumi Dark / Washi Light + Akane Vermilion theme tokens
+│   │   ├── layout.tsx            # Root layout, default dark theme class & ReUse Japan metadata
+│   │   └── page.tsx              # Home landing view with Asanoha backdrop, ThemeToggle & AuthStatus
 │   ├── components\
-│   │   ├── auth\                 # Auth feature client components (grouped by page/shared)
+│   │   ├── auth\                 # Auth feature components (grouped by page/shared)
 │   │   │   ├── login\
 │   │   │   │   ├── login-form.tsx             # Login form (react-hook-form + zod + UnverifiedEmailNotice)
 │   │   │   │   └── unverified-email-notice.tsx # Login 403 unverified alert + resend button wrapper
 │   │   │   ├── register\
 │   │   │   │   ├── check-email-card.tsx       # Post-signup "Check your email" confirmation card
-│   │   │   │   └── register-form.tsx          # Register form (react-hook-form + zod + CheckEmailCard)
+│   │   │   │   └── register-form.tsx          # Register form (react-hook-form + zod + password strength meter)
 │   │   │   ├── shared\
+│   │   │   │   ├── auth-card-shell.tsx        # Minimalist form header with Noren 3-panel divider
+│   │   │   │   ├── auth-split-shell.tsx       # Full-bleed 50/50 Sumi & Washi split layout + mobile Japanese banner
 │   │   │   │   ├── password-input.tsx         # Reusable password input with show/hide toggle
 │   │   │   │   └── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
 │   │   │   └── auth-status.tsx                # Home `/` session status, Sign In/Register links & Sign Out button
-│   │   └── ui\                   # shadcn/ui primitives (base-nova)
-│   │       ├── alert.tsx
-│   │       ├── button.tsx
-│   │       ├── card.tsx
-│   │       ├── field.tsx
-│   │       ├── input.tsx
-│   │       ├── label.tsx
-│   │       └── separator.tsx
+│   │   ├── ui\                   # shadcn/ui primitives (base-nova)
+│   │   │   ├── alert.tsx
+│   │   │   ├── button.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── field.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   └── separator.tsx
+│   │   ├── asanoha-backdrop.tsx  # Reusable Japanese Asanoha geometric SVG pattern backdrop
+│   │   └── theme-toggle.tsx      # Client Sumi Dark / Washi Light theme switcher
 │   ├── db\                       # Database layer
 │   │   ├── schema\
 │   │   │   ├── auth.ts           # Auth tables (user, session, account, verification)
@@ -96,7 +101,9 @@ D:\ReUse-Japan\
 - `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints.
 - `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/`.
 - `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient()`).
-- `src/components/auth/*`: Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows) and reactive session state (`AuthStatus`).
+- `src/components/auth/*` (excluding server-compatible layout wrappers `auth-split-shell.tsx` and `auth-card-shell.tsx`): Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows) and reactive session state (`AuthStatus`).
+- `src/components/theme-toggle.tsx`: Client Component (`"use client"`) syncing and toggling the `dark` root class via `localStorage` (`reuse-theme`).
+- `src/components/asanoha-backdrop.tsx`: Pure presentational SVG backdrop component usable in both Server and Client components.
 - `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas shared by client forms (and reusable on the server).
 
 ---

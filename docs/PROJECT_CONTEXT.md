@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** V0 (Planning completed, transitioning to V1)  
+**Current Version:** V2 completed (Sumi & Washi design system applied; transitioning to V3 — Product Listing Management)  
 
 ---
 

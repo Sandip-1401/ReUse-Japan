@@ -67,8 +67,8 @@ export function ResendVerificationButton({
 
          {successMessage && (
             <Alert>
-               <CheckCircle2 className="text-emerald-600" />
-               <AlertDescription className="text-emerald-700">
+               <CheckCircle2 className="text-emerald-600 dark:text-emerald-400" />
+               <AlertDescription className="text-emerald-700 dark:text-emerald-400">
                   {successMessage}
                </AlertDescription>
             </Alert>

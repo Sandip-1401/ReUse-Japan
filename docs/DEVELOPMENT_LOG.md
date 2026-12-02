@@ -4,6 +4,82 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-03
+
+**Version:** V2 — Design System & UI Polish (Pre-V3 Alignment)  
+**Feature:** Sumi Dark & Washi Light Theme System, Japanese Minimalist Auth Split Layout (`/register`, `/login`), and Unified Home Landing (`/`)  
+**Objective:** Establish a cohesive, portfolio-grade Japanese Minimalist visual identity (**Sumi & Akane**) across both dark and light modes, upgrade `/register`, `/login`, and `/` with authentic Japanese craft details, and keep mobile/desktop responsive parity.
+
+**Work Completed:**
+- Defined the **Sumi Dark (`墨`) & Washi Light (`和紙`)** color token system in `src/app/globals.css`:
+  - Sumi Dark (`.dark`, default): Matte Sumi charcoal background, tonal charcoal cards, crisp warm-ivory primary CTAs, and restrained Akane/Vermilion (`--vermilion`) focal accent (~5% usage, zero multi-color gradients).
+  - Washi Light (`:root`): Warm Washi ivory-stone background (`--background`), pure white cards (`--card`) with crisp borders (`--border`) and subtle `shadow-xs` lift, deep Sumi ink primary CTAs, and deeper Vermilion accent for clear light-mode contrast.
+- Built `src/components/theme-toggle.tsx` (`墨 Sumi` / `和紙 Washi` switcher with `useEffect` `localStorage` persistence under `reuse-theme` and CSS `dark:hidden` / `hidden dark:inline-flex` icon switching to prevent React 19 hydration/script errors) and configured `suppressHydrationWarning` + default `dark` class in `src/app/layout.tsx`.
+- Extracted shared `src/components/asanoha-backdrop.tsx` rendering a traditional Japanese *Asanoha* (麻の葉) geometric SVG lattice with distinct `patternId` support.
+- Created `src/components/auth/shared/auth-split-shell.tsx` and `src/components/auth/shared/auth-card-shell.tsx`:
+  - **Desktop (`lg+`):** Full-bleed 50/50 split layout with *Asanoha* backdrop, subtle Vermilion lantern glow, monumental kanji watermark (`縁` / `信`), *Tategaki* vertical calligraphy rail (`writing-mode: vertical-rl`), square Vermilion *Hanko* stamps (`再`, `良縁`, `信用`), *Mottainai* (`「もったいない」`) ethos note, and Kanji-numbered (`一・二・三`) spec list.
+  - **Mobile & Tablet (`< lg`):** *Asanoha* backdrop, compact Japanese editorial hero banner with *Hanko* stamp, framed form card (`rounded-2xl border bg-card`), and bottom `一・二・三` specs strip.
+  - **Form Header:** Minimalist *Noren* (暖簾) 3-panel accent divider and bilingual eyebrow (`新規登録 • Step 1 of 2`, `メール認証 • Step 2 of 2`, `ログイン • Member sign in`).
+- Updated `src/app/(auth)/layout.tsx`, `src/app/(auth)/register/page.tsx`, `src/app/(auth)/login/page.tsx`, `src/components/auth/register/register-form.tsx` (added 3-step live password strength bar + high-contrast inputs inside card), `src/components/auth/register/check-email-card.tsx`, `src/components/auth/login/login-form.tsx`, `src/components/auth/shared/password-input.tsx`, and `src/components/auth/shared/resend-verification-button.tsx` (dark-mode emerald alert contrast).
+- Aligned `src/app/page.tsx` and `src/components/auth/auth-status.tsx` with the same Sumi & Washi aesthetic (*Asanoha* backdrop, *Hanko* brand header, `ThemeToggle`, *Noren* accent, `一・二・三` feature cards, and dark-mode friendly signed-in badge) while deferring full marketplace UI until V3/V4.
+- Recorded Decision 010 in `docs/DECISIONS.md` and updated `docs/ARCHITECTURE.md`, `docs/PROJECT_CONTEXT.md`, and `docs/DEVELOPMENT_LOG.md`.
+
+**Files Created:**
+- `src/components/theme-toggle.tsx`
+- `src/components/asanoha-backdrop.tsx`
+- `src/components/auth/shared/auth-split-shell.tsx`
+- `src/components/auth/shared/auth-card-shell.tsx`
+
+**Files Modified:**
+- `src/app/globals.css`
+- `src/app/layout.tsx`
+- `src/app/page.tsx`
+- `src/app/(auth)/layout.tsx`
+- `src/app/(auth)/register/page.tsx`
+- `src/app/(auth)/login/page.tsx`
+- `src/components/auth/auth-status.tsx`
+- `src/components/auth/shared/password-input.tsx`
+- `src/components/auth/shared/resend-verification-button.tsx`
+- `src/components/auth/register/register-form.tsx`
+- `src/components/auth/register/check-email-card.tsx`
+- `src/components/auth/login/login-form.tsx`
+- `docs/DECISIONS.md`
+- `docs/ARCHITECTURE.md`
+- `docs/PROJECT_CONTEXT.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Files Deleted:**
+- None.
+
+**Database Changes:**
+- None.
+
+**Technical Concepts Learned:**
+- **React 19 / Next.js 16 Script Error Prevention:** Avoiding `<Script strategy="beforeInteractive">` inside `RootLayout` `<body>` to prevent React 19 client reconciliation warnings, syncing `localStorage` in `ThemeToggle` instead.
+- **Dual-Theme Surface Contrast (Sumi Dark vs Washi Light):** Separating outer canvas (`--background`), elevated panels (`bg-muted/65`), form cards (`bg-card`), and inner inputs (`bg-background/80`) so light mode has crisp visual hierarchy alongside dark mode.
+- **SVG `<pattern>` ID Isolation:** Using distinct `patternId` props when rendering responsive SVG backgrounds so hidden/visible breakpoints never collide on duplicate DOM IDs.
+- **Restrained Japanese UI Craft (*Ma*, *Asanoha*, *Hanko*, *Tategaki*, *Noren*):** Achieving authentic cultural character through whitespace, subtle geometric lattices, and a single 5% focal accent rather than multi-color gradients.
+
+**Testing:**
+- Live browser visual verification completed by developer across desktop & mobile viewports and both **Sumi Dark** & **Washi Light** modes on `/`, `/register`, and `/login`.
+- `npx tsc --noEmit`, `npm run lint`, and `npm run build` pending developer execution before committing/merging.
+
+**Problems and Resolutions:**
+- Resolved React 19 `Encountered a script tag while rendering React component` console error caused by `<Script strategy="beforeInteractive">` in `src/app/layout.tsx` by moving `localStorage` theme sync into `ThemeToggle`'s `useEffect`.
+- Resolved washed-out Washi Light theme contrast by shifting `--background` to warm Washi stone (`oklch(0.965 0.006 80)`), strengthening `--border` and *Asanoha* light stroke opacity, and restoring framed card containers + distinct inner input backgrounds across desktop and mobile.
+
+**Current Status:**
+- Note: Previous V2 auth work (`feature/v2-authentication`) is already merged onto `main` (`c044421`).
+- Sumi & Washi design system applied across `/`, `/register`, and `/login` on the active working branch; pending `tsc`/`lint`/`build` verification, commit, and merge into `main`.
+
+**Next Session — Exact Starting Point:**
+1. Run verification commands in terminal: `npx tsc --noEmit`, `npm run lint`, and `npm run build`.
+2. Review `git status`, commit the Sumi & Washi design system updates on your feature branch, and merge into `main` (per Decision 005 GitHub Flow).
+3. Create the V3 feature branch (`feature/v3-product-listings`) from `main`.
+4. Begin **V3 — Product Listing Management**: plan requirements, buyer/seller listing fields, `¥0` local image upload strategy (`public/uploads`), and Drizzle `products` schema before writing code.
+
+---
+
 ### Development Session — 2026-12-01 (Part 2)
 
 **Version:** V2 — Authentication & User Accounts  

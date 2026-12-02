@@ -5,25 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-   AlertCircle,
-   Loader2,
-   Mail,
-} from "lucide-react";
+import { AlertCircle, Loader2, Mail } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
+import { AuthCardShell } from "@/components/auth/shared/auth-card-shell";
 import { PasswordInput } from "@/components/auth/shared/password-input";
 import { UnverifiedEmailNotice } from "@/components/auth/login/unverified-email-notice";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-   Card,
-   CardContent,
-   CardDescription,
-   CardHeader,
-   CardTitle,
-} from "@/components/ui/card";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
@@ -71,15 +61,12 @@ export function LoginForm() {
    };
 
    return (
-      <Card>
-         <CardHeader>
-            <CardTitle>Sign in to your account</CardTitle>
-            <CardDescription>
-               Welcome back to ReUse Japan.
-            </CardDescription>
-         </CardHeader>
-
-         <CardContent className="flex flex-col gap-4">
+      <AuthCardShell
+         eyebrow="ログイン • Member sign in"
+         title="Welcome back"
+         description="Sign in with your verified email and password."
+      >
+         <div className="space-y-5">
             <form
                id="login-form"
                className="space-y-4"
@@ -97,16 +84,16 @@ export function LoginForm() {
                )}
 
                <Field data-invalid={!!form.formState.errors.email}>
-                  <FieldLabel htmlFor="login-email">Email Address</FieldLabel>
-                  <div className="relative">
-                     <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <FieldLabel htmlFor="login-email">Email</FieldLabel>
+                  <div className="group relative">
+                     <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-foreground" />
                      <Input
                         id="login-email"
                         type="email"
                         autoComplete="email"
                         placeholder="taro@example.com"
                         aria-invalid={!!form.formState.errors.email}
-                        className="h-10 pl-9"
+                        className="h-11 rounded-lg border-input bg-background/80 pl-10 text-sm transition-colors focus-visible:border-foreground/55 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-foreground/10 dark:bg-background/55"
                         {...form.register("email")}
                      />
                   </div>
@@ -135,24 +122,24 @@ export function LoginForm() {
                form="login-form"
                size="lg"
                disabled={form.formState.isSubmitting}
-               className="h-10 w-full font-semibold"
+               className="h-11 w-full rounded-lg text-sm font-semibold"
             >
                {form.formState.isSubmitting && (
-                  <Loader2 className="animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                )}
-               {form.formState.isSubmitting ? "Signing in..." : "Sign In"}
+               {form.formState.isSubmitting ? "Signing in..." : "Sign in"}
             </Button>
 
             <p className="text-center text-xs text-muted-foreground">
-               Don&apos;t have an account?{" "}
+               New to ReUse Japan?{" "}
                <Link
                   href="/register"
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-vermilion"
                >
-                  Create account
+                  Create an account
                </Link>
             </p>
-         </CardContent>
-      </Card>
+         </div>
+      </AuthCardShell>
    );
 }

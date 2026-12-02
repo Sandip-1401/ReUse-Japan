@@ -35,10 +35,10 @@ export function AuthStatus() {
 
    if (session?.user) {
       return (
-         <Card className="mx-auto max-w-sm">
+         <Card className="mx-auto max-w-sm border-border bg-card shadow-xs dark:bg-card/90 dark:shadow-none">
             <CardContent className="flex flex-col items-center gap-3 pt-4">
-               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-600/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
                   Signed in
                </span>
                <div className="text-center">
@@ -72,13 +72,13 @@ export function AuthStatus() {
       <div className="flex flex-wrap items-center justify-center gap-3">
          <Link
             href="/register"
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
          >
             Create Account
          </Link>
          <Link
             href="/login"
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground transition hover:bg-accent"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/30 hover:bg-accent"
          >
             Sign In
          </Link>

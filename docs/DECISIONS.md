@@ -99,3 +99,14 @@ This log preserves all major decisions, their rationale, alternatives considered
   - Resend / SendGrid (Free tiers have daily/monthly limits or require custom domains for full delivery to arbitrary recipients).  
   - Console-only logging (Cannot demonstrate real email delivery in live portfolio demos).  
 - **Trade-offs:** Gmail SMTP relies on a Google App Password and standard Gmail daily sending limits, which is sufficient for portfolio and early testing scale but would be swapped for a dedicated transactional provider in commercial production.
+
+---
+
+### Decision 010: Sumi & Washi Design System (Japanese Minimalist UI + Akane Accent)
+- **Date:** 2026-12-03  
+- **Decision:** Adopt a restrained monochrome-first Japanese design system with two calibrated themes — **Sumi Dark (`墨`)** as the default and **Washi Light (`和紙`)** via a persistent `localStorage` toggle (`ThemeToggle`) — paired with a single muted **Akane / Vermilion (`--vermilion`)** focal accent (~5% usage) and authentic Japanese architectural/editorial motifs (*Asanoha* geometric lattice, *Hanko* seal stamps, *Noren* 3-panel form divider, *Tategaki* vertical typography rail, Kanji numerals `一・二・三`, and the *Mottainai* ethos).  
+- **Reason:** Multi-color gradients and heavy decorative badges clashed visually and created UI clutter. A disciplined Sumi/Washi monochrome palette with high contrast (`#FFFFFF` cards on warm Washi `#F3F1EC` in light mode; tonal charcoal surfaces with warm ivory CTAs in dark mode) ensures product photography and `¥ JPY` pricing remain the hero across upcoming marketplace versions while giving the app a distinct, authentic Japanese identity.  
+- **Alternatives Considered:**  
+  - Indigo + Vermilion multi-stop gradients on buttons and borders (Rejected: visually noisy and lacked Japanese restraint).  
+  - Generic dark/light shadcn greyscale (Rejected: lacked brand character and Japanese marketplace identity).  
+- **Trade-offs:** Requires maintaining clear surface-contrast separation in both themes (`bg-card` containers with `bg-background/80` inputs inside) and explicit `dark:` overrides on semantic status badges (e.g., emerald active/signed-in pills).

@@ -4,27 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-   AlertCircle,
-   CheckCircle2,
-   Loader2,
-   Mail,
-   User,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail, User } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
 import { RegisterInput, registerSchema } from "@/lib/validations/auth";
 import { CheckEmailCard } from "@/components/auth/register/check-email-card";
+import { AuthCardShell } from "@/components/auth/shared/auth-card-shell";
 import { PasswordInput } from "@/components/auth/shared/password-input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-   Card,
-   CardContent,
-   CardDescription,
-   CardHeader,
-   CardTitle,
-} from "@/components/ui/card";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
@@ -44,6 +32,14 @@ export function RegisterForm() {
    // eslint-disable-next-line react-hooks/incompatible-library
    const passwordValue = form.watch("password");
    const hasMinPasswordLength = passwordValue.length >= 8;
+   const hasMixedChars = /[A-Z]/.test(passwordValue) && /[0-9]/.test(passwordValue);
+   const passwordStrength = !passwordValue
+      ? 0
+      : !hasMinPasswordLength
+        ? 1
+        : hasMixedChars && passwordValue.length >= 10
+          ? 3
+          : 2;
 
    const onSubmit = async (values: RegisterInput) => {
       setServerError(null);
@@ -72,15 +68,12 @@ export function RegisterForm() {
    }
 
    return (
-      <Card>
-         <CardHeader>
-            <CardTitle>Create your account</CardTitle>
-            <CardDescription>
-               Start buying and selling across Japan with a single account.
-            </CardDescription>
-         </CardHeader>
-
-         <CardContent className="flex flex-col gap-4">
+      <AuthCardShell
+         eyebrow="新規登録 • Step 1 of 2"
+         title="Create an account"
+         description="One verified profile to buy and sell across Japan."
+      >
+         <div className="space-y-5">
             <form
                id="register-form"
                className="space-y-4"
@@ -94,16 +87,16 @@ export function RegisterForm() {
                )}
 
                <Field data-invalid={!!form.formState.errors.name}>
-                  <FieldLabel htmlFor="register-name">Full Name</FieldLabel>
-                  <div className="relative">
-                     <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <FieldLabel htmlFor="register-name">Full name</FieldLabel>
+                  <div className="group relative">
+                     <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-foreground" />
                      <Input
                         id="register-name"
                         type="text"
                         autoComplete="name"
                         placeholder="Taro Tanaka"
                         aria-invalid={!!form.formState.errors.name}
-                        className="h-10 pl-9"
+                        className="h-11 rounded-lg border-input bg-background/80 pl-10 text-sm transition-colors focus-visible:border-foreground/55 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-foreground/10 dark:bg-background/55"
                         {...form.register("name")}
                      />
                   </div>
@@ -113,16 +106,16 @@ export function RegisterForm() {
                </Field>
 
                <Field data-invalid={!!form.formState.errors.email}>
-                  <FieldLabel htmlFor="register-email">Email Address</FieldLabel>
-                  <div className="relative">
-                     <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <FieldLabel htmlFor="register-email">Email</FieldLabel>
+                  <div className="group relative">
+                     <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-foreground" />
                      <Input
                         id="register-email"
                         type="email"
                         autoComplete="email"
                         placeholder="taro@example.com"
                         aria-invalid={!!form.formState.errors.email}
-                        className="h-10 pl-9"
+                        className="h-11 rounded-lg border-input bg-background/80 pl-10 text-sm transition-colors focus-visible:border-foreground/55 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-foreground/10 dark:bg-background/55"
                         {...form.register("email")}
                      />
                   </div>
@@ -136,28 +129,52 @@ export function RegisterForm() {
                   <PasswordInput
                      id="register-password"
                      autoComplete="new-password"
-                     placeholder="Create a strong password"
+                     placeholder="Create a password"
                      aria-invalid={!!form.formState.errors.password}
                      {...form.register("password")}
                   />
-                  <div className="flex items-center gap-1.5 pt-0.5 text-xs">
-                     <CheckCircle2
-                        className={`h-3.5 w-3.5 transition-colors ${
-                           hasMinPasswordLength
-                              ? "text-emerald-600"
-                              : "text-muted-foreground/50"
-                        }`}
-                     />
-                     <span
-                        className={
-                           hasMinPasswordLength
-                              ? "font-medium text-emerald-600"
-                              : "text-muted-foreground"
-                        }
-                     >
-                        At least 8 characters
-                     </span>
+
+                  <div className="space-y-2 pt-1">
+                     <div className="grid grid-cols-3 gap-1.5" aria-hidden="true">
+                        {[1, 2, 3].map((level) => {
+                           const isActive = passwordStrength >= level;
+                           const barColor =
+                              passwordStrength === 3
+                                 ? "bg-emerald-600 dark:bg-emerald-400"
+                                 : passwordStrength === 2
+                                   ? "bg-foreground"
+                                   : "bg-vermilion";
+                           return (
+                              <span
+                                 key={level}
+                                 className={`h-0.5 rounded-full transition-colors duration-200 ${
+                                    isActive ? barColor : "bg-border"
+                                 }`}
+                              />
+                           );
+                        })}
+                     </div>
+
+                     <div className="flex items-center gap-1.5 text-xs">
+                        <CheckCircle2
+                           className={`h-3.5 w-3.5 transition-colors ${
+                              hasMinPasswordLength
+                                 ? "text-emerald-600 dark:text-emerald-400"
+                                 : "text-muted-foreground/45"
+                           }`}
+                        />
+                        <span
+                           className={
+                              hasMinPasswordLength
+                                 ? "text-foreground"
+                                 : "text-muted-foreground"
+                           }
+                        >
+                           At least 8 characters
+                        </span>
+                     </div>
                   </div>
+
                   {form.formState.errors.password && (
                      <FieldError errors={[form.formState.errors.password]} />
                   )}
@@ -169,26 +186,26 @@ export function RegisterForm() {
                form="register-form"
                size="lg"
                disabled={form.formState.isSubmitting}
-               className="h-10 w-full font-semibold"
+               className="h-11 w-full rounded-lg text-sm font-semibold"
             >
                {form.formState.isSubmitting && (
-                  <Loader2 className="animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                )}
                {form.formState.isSubmitting
                   ? "Creating account..."
-                  : "Create Account"}
+                  : "Create account"}
             </Button>
 
             <p className="text-center text-xs text-muted-foreground">
                Already have an account?{" "}
                <Link
                   href="/login"
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-vermilion"
                >
                   Sign in
                </Link>
             </p>
-         </CardContent>
-      </Card>
+         </div>
+      </AuthCardShell>
    );
 }

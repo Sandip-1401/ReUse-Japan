@@ -3,14 +3,8 @@
 import Link from "next/link";
 import { MailCheck } from "lucide-react";
 
+import { AuthCardShell } from "@/components/auth/shared/auth-card-shell";
 import { ResendVerificationButton } from "@/components/auth/shared/resend-verification-button";
-import {
-   Card,
-   CardContent,
-   CardDescription,
-   CardHeader,
-   CardTitle,
-} from "@/components/ui/card";
 
 type CheckEmailCardProps = {
    email: string;
@@ -21,36 +15,40 @@ type CheckEmailCardProps = {
  */
 export function CheckEmailCard({ email }: CheckEmailCardProps) {
    return (
-      <Card>
-         <CardHeader className="text-center">
-            <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-primary/10 text-primary">
-               <MailCheck className="h-6 w-6" />
+      <AuthCardShell
+         eyebrow="メール認証 • Step 2 of 2"
+         title="Check your email"
+         description="We sent a verification link to confirm your address."
+      >
+         <div className="space-y-5">
+            <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-3.5">
+               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-foreground">
+                  <MailCheck className="h-4 w-4" />
+               </div>
+               <div className="min-w-0 text-xs">
+                  <p className="text-muted-foreground">Verification sent to</p>
+                  <p className="truncate font-mono font-medium text-foreground">
+                     {email}
+                  </p>
+               </div>
             </div>
-            <CardTitle>Check your email</CardTitle>
-            <CardDescription>
-               We sent a verification link to{" "}
-               <span className="font-medium text-foreground">{email}</span>. Open
-               the link to verify your account and sign in.
-            </CardDescription>
-         </CardHeader>
 
-         <CardContent className="flex flex-col gap-4">
             <ResendVerificationButton
                email={email}
                size="lg"
-               className="h-10 w-full font-semibold"
+               className="h-11 w-full rounded-lg font-medium"
             />
 
             <p className="text-center text-xs text-muted-foreground">
                Already verified?{" "}
                <Link
                   href="/login"
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-vermilion"
                >
                   Sign in
                </Link>
             </p>
-         </CardContent>
-      </Card>
+         </div>
+      </AuthCardShell>
    );
 }
