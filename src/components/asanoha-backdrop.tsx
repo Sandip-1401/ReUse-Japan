@@ -13,7 +13,7 @@ export function AsanohaBackdrop({ patternId, className }: AsanohaBackdropProps) 
       <svg
          aria-hidden="true"
          className={cn(
-            "pointer-events-none absolute inset-0 h-full w-full text-foreground/[0.085] dark:text-foreground/[0.07]",
+            "pointer-events-none absolute inset-0 h-full w-full text-foreground/8.5 dark:text-foreground/[0.07]",
             className
          )}
       >
