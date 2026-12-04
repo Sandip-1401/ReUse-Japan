@@ -120,6 +120,7 @@ export function LoginForm() {
             <Button
                type="submit"
                form="login-form"
+               variant="vermilion"
                size="lg"
                disabled={form.formState.isSubmitting}
                className="h-11 w-full rounded-lg text-sm font-semibold"

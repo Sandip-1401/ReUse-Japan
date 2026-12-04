@@ -72,7 +72,7 @@ export function AuthStatus() {
       <div className="flex flex-wrap items-center justify-center gap-3">
          <Link
             href="/register"
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-vermilion px-5 text-sm font-medium text-vermilion-foreground shadow-xs transition-colors hover:bg-vermilion/90"
          >
             Create Account
          </Link>

@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { AsanohaBackdrop } from "@/components/asanoha-backdrop";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type SplitSpec = {
@@ -74,25 +75,7 @@ export function AuthSplitShell({
 
             {/* Top Brand Header with Hanko Seal */}
             <div className="relative flex items-center justify-between pr-8">
-               <Link
-                  href="/"
-                  className="group inline-flex items-center gap-3 transition-opacity hover:opacity-85"
-               >
-                  <span
-                     aria-hidden="true"
-                     className="flex h-9 w-9 items-center justify-center rounded-sm border-2 border-vermilion/80 bg-vermilion/10 font-serif text-xs font-bold tracking-tighter text-vermilion transition-transform duration-200 group-hover:-rotate-3"
-                  >
-                     再
-                  </span>
-                  <span className="flex flex-col leading-none">
-                     <span className="text-sm font-semibold tracking-tight text-foreground">
-                        ReUse Japan
-                     </span>
-                     <span className="mt-1 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">
-                        リユース・ジャパン
-                     </span>
-                  </span>
-               </Link>
+               <BrandLogo size="md" />
 
                {/* Square Red Hanko Stamp */}
                <div
@@ -169,25 +152,7 @@ export function AuthSplitShell({
             />
 
             <header className="relative flex items-center justify-between gap-3">
-               <Link
-                  href="/"
-                  className="inline-flex items-center gap-2.5 lg:invisible"
-               >
-                  <span
-                     aria-hidden="true"
-                     className="flex h-8 w-8 items-center justify-center rounded-sm border-2 border-vermilion/80 bg-vermilion/10 font-serif text-xs font-bold text-vermilion"
-                  >
-                     再
-                  </span>
-                  <span className="flex flex-col leading-none">
-                     <span className="text-sm font-semibold tracking-tight text-foreground">
-                        ReUse Japan
-                     </span>
-                     <span className="mt-0.5 font-mono text-[9px] tracking-[0.16em] text-muted-foreground">
-                        リユース・ジャパン
-                     </span>
-                  </span>
-               </Link>
+               <BrandLogo className="lg:invisible" />
 
                <div className="flex items-center gap-2">
                   <ThemeToggle />

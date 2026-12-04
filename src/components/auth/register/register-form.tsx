@@ -184,6 +184,7 @@ export function RegisterForm() {
             <Button
                type="submit"
                form="register-form"
+               variant="vermilion"
                size="lg"
                disabled={form.formState.isSubmitting}
                className="h-11 w-full rounded-lg text-sm font-semibold"

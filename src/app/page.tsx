@@ -1,7 +1,6 @@
-import Link from "next/link";
-
 import { AsanohaBackdrop } from "@/components/asanoha-backdrop";
 import { AuthStatus } from "@/components/auth/auth-status";
+import { BrandLogo, BrandWordmark } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const HOME_PILLARS = [
@@ -44,25 +43,7 @@ export default function Home() {
          {/* Top Header */}
          <header className="relative border-b border-border/80 bg-background/80 backdrop-blur-md">
             <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-               <Link
-                  href="/"
-                  className="group inline-flex items-center gap-3 transition-opacity hover:opacity-85"
-               >
-                  <span
-                     aria-hidden="true"
-                     className="flex h-8 w-8 items-center justify-center rounded-sm border-2 border-vermilion/80 bg-vermilion/10 font-serif text-xs font-bold text-vermilion transition-transform duration-200 group-hover:-rotate-3"
-                  >
-                     再
-                  </span>
-                  <span className="flex flex-col leading-none">
-                     <span className="text-sm font-semibold tracking-tight text-foreground">
-                        ReUse Japan
-                     </span>
-                     <span className="mt-0.5 font-mono text-[10px] tracking-[0.16em] text-muted-foreground">
-                        リユース・ジャパン
-                     </span>
-                  </span>
-               </Link>
+               <BrandLogo />
 
                <div className="flex items-center gap-2.5">
                   <span className="hidden items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-muted-foreground sm:inline-flex">
@@ -94,7 +75,7 @@ export default function Home() {
                   </div>
 
                   <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                     ReUse Japan
+                     <BrandWordmark className="font-semibold" />
                   </h1>
 
                   <p className="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
