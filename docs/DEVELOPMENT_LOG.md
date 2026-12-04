@@ -4,6 +4,83 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-05
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** V3 Planning, Cloudinary Live Storage Decision, and Step 1 Schema / Constants / Seed / Validation Scaffolding  
+**Objective:** Plan V3 for live zero-cost deployment, create `feature/v3-product-listings`, design the relational product schema (`categories`, `products`, `product_images`), and begin understanding each Step 1 file before pushing to Neon DB.
+
+**Work Completed:**
+- Reviewed project docs and synced `main` context (noting prior commits `5ca6fc4` and `515d5b6` that added `src/components/brand-logo.tsx`).
+- Evaluated zero-cost image storage options for live serverless deployment (Decision 011): replaced local `public/uploads` plan with **Cloudinary Free Plan** (25 monthly credits, no credit card required, signed direct browser uploads).
+- Finalized V3 relational design (Decision 012): database-backed `categories` table (`products.category_id` FK with `ON DELETE RESTRICT`), `products` table (JPY integer pricing, Mercari-style conditions, Hybrid Delivery `shipping`/`pickup`/`both`, 47 Japan prefectures), and `product_images` table (`url`, `public_id`, `sort_order`).
+- Created `feature/v3-product-listings` branch from `main` (`515d5b6`).
+- Created Step 1 files on disk:
+  - `src/db/schema/products.ts` (**Developer understood**, committed as `b1ce6c3`, merged into `main`, and pushed to `origin/main`).
+  - Remaining 5 WIP files kept in working tree (`feature/v3-product-listings`, restored via `git stash pop`) to be studied and verified next session before committing & pushing to Neon:
+    - `src/lib/constants/products.ts`
+    - `src/db/schema/index.ts` (adds `export * from "./products";`)
+    - `src/db/seed-categories.ts`
+    - `src/db/seed.ts`
+    - `src/lib/validations/product.ts`
+- Updated `docs/DECISIONS.md`, `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, and `docs/DEVELOPMENT_LOG.md`.
+
+**Files Created:**
+- `src/db/schema/products.ts` *(Committed & merged to `main` in `b1ce6c3`)*
+- `src/lib/constants/products.ts` *(Uncommitted WIP on `feature/v3-product-listings` — pending review/understanding)*
+- `src/db/seed-categories.ts` *(Uncommitted WIP on `feature/v3-product-listings` — pending review/understanding)*
+- `src/db/seed.ts` *(Uncommitted WIP on `feature/v3-product-listings` — pending review/understanding)*
+- `src/lib/validations/product.ts` *(Uncommitted WIP on `feature/v3-product-listings` — pending review/understanding)*
+
+**Files Modified:**
+- `src/db/schema/index.ts` *(Uncommitted WIP on `feature/v3-product-listings` — adds `export * from "./products";`)*
+- `docs/DECISIONS.md`
+- `docs/PROJECT_CONTEXT.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Files Deleted:**
+- None.
+
+**Database Changes:**
+- **Neon Live DB:** None executed yet (`drizzle-kit push` and `seed.ts` intentionally deferred until developer understands all Step 1 WIP files). `docs/DATABASE.md` intentionally left unchanged until tables are actually pushed.
+
+**Technical Concepts Covered / Pending:**
+- **Understood (`src/db/schema/products.ts`):** `pgTable` definitions, `ON DELETE CASCADE` vs `ON DELETE RESTRICT` referential integrity, database indexes, and Drizzle `relations(...)`.
+- **Verified Driver Behavior (`src/db/index.ts`):** Confirmed `drizzle-orm/neon-http` throws on interactive `db.transaction(...)` and uses `db.batch([...])` for single-HTTP atomic multi-statement execution (important for upcoming Step 3 product + image inserts).
+- **Pending Understanding (Next Session):**
+  1. `src/lib/constants/products.ts` (`as const` assertions, union type extraction, `Intl.NumberFormat` for JPY).
+  2. `src/db/schema/index.ts`, `src/db/seed-categories.ts`, `src/db/seed.ts` (idempotent `onConflictDoUpdate` seeding).
+  3. `src/lib/validations/product.ts` (Zod tuple enum casting, Cloudinary URL validation, `.superRefine` cross-field pickup location check).
+
+**Testing:**
+- Not yet executed for Step 1 WIP files (`npx tsc --noEmit`, `npm run lint`, `npm run build`, `npx drizzle-kit push`, `node src/db/seed.ts` are all pending next session).
+
+**Problems and Resolutions:**
+- Corrected initial teaching pace when AI generated multiple Step 1 files before walking through dependency order; switched to strict bottom-up understanding order (`constants/products.ts` → `schema/index.ts` + `seed` → `validations/product.ts`).
+
+**Current Status:**
+- **In Progress** on `feature/v3-product-listings`.
+- `src/db/schema/products.ts` is understood, committed (`b1ce6c3`), and merged into `main`.
+- The other 5 Step 1 WIP files are sitting cleanly in the local working tree (`feature/v3-product-listings`) waiting to be understood, pushed to Neon, verified, and committed.
+
+**Next Session — Exact Starting Point (AI Handover Checklist):**
+1. **Remind the developer immediately:** Tell them: *"Humne V3 Step 1 ki ye 6 files banai thi; inme se `src/db/schema/products.ts` aapne samajh li aur `main` par merge kar di (`b1ce6c3`). Ab ye 5 WIP files aapke working tree (`feature/v3-product-listings`) me bachi hain — inhe dependency order me samajh kar DB push & commit karna hai."*
+2. **Walk through remaining Step 1 files one-by-one (Hinglish, concept-first):**
+   - First: `src/lib/constants/products.ts`
+   - Second: `src/db/schema/index.ts` + `src/db/seed-categories.ts` + `src/db/seed.ts`
+   - Third: `src/lib/validations/product.ts`
+3. **Execute & Verify Step 1 (once understood):**
+   - Developer runs `npx drizzle-kit push` and `node src/db/seed.ts` (confirming 7 categories in Neon).
+   - Run `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+   - Update `docs/DATABASE.md` with actual synced `categories`, `products`, `product_images` tables.
+   - Commit Step 1 on `feature/v3-product-listings` (and optionally merge Milestone 3A to `main`).
+4. **Proceed to Step 2 (Cloudinary Signed Image Upload):**
+   - Guide developer to create free Cloudinary account and add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` to `.env.local`.
+   - Explain & build `/api/uploads/signature` + `next.config.ts` `images.remotePatterns`.
+
+---
+
 ### Development Session — 2026-12-03
 
 **Version:** V2 — Design System & UI Polish (Pre-V3 Alignment)  

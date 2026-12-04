@@ -16,7 +16,7 @@
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
-- **Git Workflow:** Feature Branch Workflow (`main` synced through `183d71c` — V2 Auth + Sumi & Washi Design System)
+- **Git Workflow:** Feature Branch Workflow (`main` synced through `b1ce6c3` — V2 + `products` schema file; active branch `feature/v3-product-listings`)
 
 ---
 
@@ -70,10 +70,12 @@ D:\ReUse-Japan\
 │   │   │   ├── label.tsx
 │   │   │   └── separator.tsx
 │   │   ├── asanoha-backdrop.tsx  # Reusable Japanese Asanoha geometric SVG pattern backdrop
+│   │   ├── brand-logo.tsx        # Shared "再" hanko + two-tone ReUse Japan brand lockup
 │   │   └── theme-toggle.tsx      # Client Sumi Dark / Washi Light theme switcher
 │   ├── db\                       # Database layer
 │   │   ├── schema\
 │   │   │   ├── auth.ts           # Auth tables (user, session, account, verification)
+│   │   │   ├── products.ts       # V3 schema (categories, products, product_images) — defined, pending DB push
 │   │   │   └── index.ts          # Schema barrel export
 │   │   └── index.ts              # Drizzle client instance (Neon HTTP driver)
 │   └── lib\                      # Shared utilities, validation & auth configs
@@ -110,5 +112,5 @@ D:\ReUse-Japan\
 
 ## 4. Backend & Data Layer Status
 - **PostgreSQL Database:** Live on Neon Tokyo Cloud.
-- **Tables Synced:** `user`, `session`, `account`, `verification`.
+- **Tables Synced (Neon Live DB):** `user`, `session`, `account`, `verification`. (`categories`, `products`, `product_images` are defined in `src/db/schema/products.ts` and merged to `main` at `b1ce6c3`, pending `drizzle-kit push` and category seeding).
 - **Auth Routes Active:** `/api/auth/*` (Better Auth), `/register`, `/login`.

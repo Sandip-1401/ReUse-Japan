@@ -110,3 +110,26 @@ This log preserves all major decisions, their rationale, alternatives considered
   - Indigo + Vermilion multi-stop gradients on buttons and borders (Rejected: visually noisy and lacked Japanese restraint).  
   - Generic dark/light shadcn greyscale (Rejected: lacked brand character and Japanese marketplace identity).  
 - **Trade-offs:** Requires maintaining clear surface-contrast separation in both themes (`bg-card` containers with `bg-background/80` inputs inside) and explicit `dark:` overrides on semantic status badges (e.g., emerald active/signed-in pills).
+
+---
+
+### Decision 011: Live-Compatible Zero-Cost Image Storage (`Cloudinary` Free Plan via Signed Uploads)
+- **Date:** 2026-12-05
+- **Decision:** Use **Cloudinary Free Plan** (25 monthly credits, 10 MB max file size, no credit card required) with server-signed direct browser uploads for product images instead of local `public/uploads` filesystem storage.
+- **Reason:** ReUse Japan will be deployed live for recruiters and public testers on zero-cost serverless hosting (e.g., Vercel Hobby), where the local filesystem is read-only/ephemeral and `public/uploads` would fail or lose uploaded photos. Cloudinary provides persistent CDN storage, automatic image optimization (`WebP`/`AVIF`), does not auto-bill when limits are hit, and does not auto-pause after 7 days of inactivity.
+- **Alternatives Considered:**
+  - Local `public/uploads` (Rejected for live deployment: breaks on serverless hosts).
+  - Supabase Storage (Rejected: free tier pauses projects after 7 days of inactivity).
+  - UploadThing Free Tier (Strong alternative: 2 GB storage, unlimited bandwidth, no credit card; Cloudinary preferred for URL-based image transformations and resizing).
+- **Trade-offs:** Requires 3 environment variables (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) and an authenticated server signature endpoint (`/api/uploads/signature`) plus strict client/server size & count caps (max 5 images/listing, max 5 MB each) to protect free-tier quota.
+
+---
+
+### Decision 012: Database-Backed `categories` Table + Relational `product_images` (V3 Schema)
+- **Date:** 2026-12-05
+- **Decision:** Store marketplace categories in a PostgreSQL `categories` table (`id`, `slug`, `name`, `jp_name`, `sort_order`) linked via `products.category_id` (`ON DELETE RESTRICT`) with an idempotent seeder (`seedCategories`), while keeping fixed marketplace enums (`condition`, `deliveryMethod`, `status`, and 47 `JAPAN_PREFECTURES`) in typed constants (`src/lib/constants/products.ts`). Store product photos in a 1-to-Many `product_images` table (`url`, `public_id`, `sort_order`, `ON DELETE CASCADE`).
+- **Reason:** Keeping categories in PostgreSQL establishes proper relational integrity and prepares cleanly for future category management without reworking `products`, while keeping fixed domain rules (Japan prefectures, hybrid delivery, item condition) in code constants avoids unnecessary joins. Storing Cloudinary `public_id` in `product_images` enables cleanup when listings or photos are deleted.
+- **Alternatives Considered:**
+  - Hardcoded category constants only (Simpler initially, but chosen against by developer in favor of relational DB storage).
+  - Postgres `pgEnum` types for every field (Harder to alter safely via migrations than `text` + Zod validation).
+- **Trade-offs:** Requires running an idempotent category seed (`node src/db/seed.ts`) on fresh databases before creating listings.

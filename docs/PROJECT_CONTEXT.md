@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** V2 completed (Sumi & Washi design system applied; transitioning to V3 — Product Listing Management)  
+**Current Version:** V3 In Progress — Product Listing Management (`feature/v3-product-listings`; V2 Auth + Sumi & Washi Design System completed)  
 
 ---
 
@@ -35,7 +35,7 @@ The primary objective is to showcase professional full-stack software engineerin
 4. **Zero-Cost Policy (¥0 Budget):**
    - Strictly free & open-source tools.
    - Local development using local PostgreSQL / zero-cost free cloud DB (e.g. Neon free tier).
-   - Local filesystem for file/image uploads during development (`public/uploads`), avoiding paid storage.
+   - Cloudinary Free Plan for product image uploads (signed direct uploads, ¥0, no credit card required), replacing local `public/uploads` so live serverless deployments persist images reliably.
    - Zero-cost deployment and hosting.
 
 ---
