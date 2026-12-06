@@ -4,6 +4,40 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-07
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** Step 1 Concept Walkthrough — `src/lib/constants/products.ts`  
+**Objective:** Review and understand `src/lib/constants/products.ts`, update project docs, and commit/merge only understood files to `main` while keeping remaining Step 1 WIP files stashed/uncommitted until understood.
+
+**Work Completed:**
+- Reviewed and understood `src/lib/constants/products.ts` (`DEFAULT_CATEGORIES`, Mercari-style `PRODUCT_CONDITIONS`, `DELIVERY_METHODS`, `PRODUCT_STATUSES`, 47 `JAPAN_PREFECTURES`, `as const` union type extraction, `formatJpy` with `Intl.NumberFormat("ja-JP")`, and `findProductOption`).
+- Updated `docs/ARCHITECTURE.md` to include `src/lib/constants/products.ts` in the active directory structure and server/client boundaries.
+- Updated `docs/DEVELOPMENT_LOG.md` to track Step 1 progress (`docs/DATABASE.md` intentionally left unchanged until `drizzle-kit push` executes).
+
+**Files Ready to Commit & Merge (`feature/v3-product-listings` → `main`):**
+- `src/lib/constants/products.ts`
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Remaining Step 1 WIP Files (Pending Understanding):**
+1. `src/db/schema/index.ts` + `src/db/seed-categories.ts` + `src/db/seed.ts`
+2. `src/lib/validations/product.ts`
+
+**Technical Concepts Covered:**
+- `as const` tuple/object literal narrowing and extracting union types via `(typeof ARRAY)[number]["value"]`.
+- `Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY", maximumFractionDigits: 0 })` for zero-decimal Yen formatting.
+
+**Current Status:**
+- **In Progress** on `feature/v3-product-listings`.
+- `src/db/schema/products.ts` (`b1ce6c3`) and `src/lib/constants/products.ts` are understood; remaining 4 WIP files stay in local working tree for walkthrough before Neon DB push.
+
+**Next Step:**
+- Commit & merge `src/lib/constants/products.ts` + updated `docs/` (`ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`) into `main`.
+- Walk through Group 2 (`src/db/schema/index.ts`, `src/db/seed-categories.ts`, `src/db/seed.ts`) and then `src/lib/validations/product.ts`.
+
+---
+
 ### Development Session — 2026-12-05
 
 **Version:** V3 — Product Listing Management (In Progress)  

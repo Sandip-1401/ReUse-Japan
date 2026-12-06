@@ -16,7 +16,7 @@
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
-- **Git Workflow:** Feature Branch Workflow (`main` synced through `b1ce6c3` — V2 + `products` schema file; active branch `feature/v3-product-listings`)
+- **Git Workflow:** Feature Branch Workflow (`main` synced through V2, `products` schema, and `constants/products.ts`; active branch `feature/v3-product-listings`)
 
 ---
 
@@ -79,6 +79,8 @@ D:\ReUse-Japan\
 │   │   │   └── index.ts          # Schema barrel export
 │   │   └── index.ts              # Drizzle client instance (Neon HTTP driver)
 │   └── lib\                      # Shared utilities, validation & auth configs
+│       ├── constants\
+│       │   └── products.ts       # V3 product domain constants, types & JPY formatter
 │       ├── validations\
 │       │   └── auth.ts           # Zod schemas (registerSchema, loginSchema)
 │       ├── auth-client.ts        # Better Auth React client (browser-side)
@@ -107,6 +109,7 @@ D:\ReUse-Japan\
 - `src/components/theme-toggle.tsx`: Client Component (`"use client"`) syncing and toggling the `dark` root class via `localStorage` (`reuse-theme`).
 - `src/components/asanoha-backdrop.tsx`: Pure presentational SVG backdrop component usable in both Server and Client components.
 - `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas shared by client forms (and reusable on the server).
+- `src/lib/constants/products.ts`: Isomorphic V3 product domain constants (categories, conditions, delivery methods, statuses, 47 prefectures), union types, and `formatJpy` helper shared by client and server.
 
 ---
 
