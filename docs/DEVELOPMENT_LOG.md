@@ -4,6 +4,51 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-09 (Part 2)
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** Step 1 Completion — Neon DB Sync, Category Seeding & Production Build Verification  
+**Objective:** Push `categories`, `products`, and `product_images` tables to Neon Tokyo PostgreSQL, seed the 7 default categories, verify `npm run build`, and update `docs/DATABASE.md` and `docs/ARCHITECTURE.md`.
+
+**Work Completed:**
+- Confirmed `src/lib/validations/product.ts` + docs were committed (`7a511f7`) and synced across `feature/v3-product-listings`, `main`, and `origin`.
+- Pushed V3 product schema (`categories`, `products`, `product_images` with foreign keys and indexes) to Neon live DB via `npx drizzle-kit push`.
+- Executed `npx tsx src/db/seed.ts` to populate `categories` idempotently (`Seeded default categories successfully.`).
+- Verified full Next.js production build via `npm run build` (`Compiled successfully in 5.5s`, `Finished TypeScript in 6.3s`, `6/6` static pages).
+- Documented `categories`, `products`, and `product_images` in `docs/DATABASE.md` and updated sync status in `docs/ARCHITECTURE.md` and `docs/DEVELOPMENT_LOG.md`.
+
+**Files Created:**
+- None.
+
+**Files Modified:**
+- `docs/DATABASE.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Database Changes:**
+- Created `categories`, `products`, and `product_images` tables on Neon PostgreSQL (Tokyo) via `npx drizzle-kit push`.
+- Seeded 7 default rows into `categories` (`electronics`, `fashion`, `home-living`, `books-media`, `hobbies`, `sports`, `other`) via `npx tsx src/db/seed.ts`.
+
+**Technical Concepts Learned:**
+- **`tsx` vs raw `node` for TypeScript CLI Scripts:** Using `npx tsx` to execute TypeScript scripts that rely on `tsconfig.json` `@/*` path aliases and extensionless module imports.
+
+**Testing:**
+- Executed `npx drizzle-kit push`: `[✓] Changes applied`.
+- Executed `npx tsx src/db/seed.ts`: `Seeded default categories successfully.`
+- Executed `npm run build`: passed with 0 errors (`Compiled successfully in 5.5s`, `Finished TypeScript in 6.3s`).
+
+**Current Status:**
+- **Step 1 Complete** (schema, constants, seed, validation, Neon DB sync, and build verified).
+- **In Progress:** V3 — Product Listing Management on `feature/v3-product-listings` (ready for Step 2: Cloudinary Signed Image Upload).
+
+**Next Session — Exact Starting Point:**
+1. Commit & merge updated `docs/` (`DATABASE.md`, `ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`) into `main`.
+2. Begin **Step 2 (Cloudinary Signed Image Upload)**:
+   - Create free Cloudinary account (¥0, no credit card required) and add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` to `.env.local`.
+   - Design & build authenticated `/api/uploads/signature` Route Handler + configure `images.remotePatterns` in `next.config.ts`.
+
+---
+
 ### Development Session — 2026-12-09
 
 **Version:** V3 — Product Listing Management (In Progress)  

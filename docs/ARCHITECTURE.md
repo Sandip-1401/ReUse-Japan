@@ -75,7 +75,7 @@ D:\ReUse-Japan\
 │   ├── db\                       # Database layer
 │   │   ├── schema\
 │   │   │   ├── auth.ts           # Auth tables (user, session, account, verification)
-│   │   │   ├── products.ts       # V3 schema (categories, products, product_images) — defined, pending DB push
+│   │   │   ├── products.ts       # V3 schema (categories, products, product_images) — synced on Neon
 │   │   │   └── index.ts          # Schema barrel export (auth + products)
 │   │   ├── index.ts              # Drizzle client instance (Neon HTTP driver)
 │   │   ├── seed-categories.ts    # Idempotent category seeder (onConflictDoUpdate)
@@ -121,5 +121,5 @@ D:\ReUse-Japan\
 
 ## 4. Backend & Data Layer Status
 - **PostgreSQL Database:** Live on Neon Tokyo Cloud.
-- **Tables Synced (Neon Live DB):** `user`, `session`, `account`, `verification`. (`categories`, `products`, `product_images` are defined in `src/db/schema/products.ts` and merged to `main` at `b1ce6c3`, pending `drizzle-kit push` and category seeding).
+- **Tables Synced (Neon Live DB):** `user`, `session`, `account`, `verification`, `categories` (seeded with 7 default marketplace categories), `products`, `product_images`.
 - **Auth Routes Active:** `/api/auth/*` (Better Auth), `/register`, `/login`.

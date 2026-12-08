@@ -86,5 +86,63 @@ Temporary verification tokens for email confirmation and password resets.
 
 ---
 
+### E. `categories` Table
+Database-backed marketplace categories linked from `products.category_id`.
+
+| Column | Type | Constraints | Description |
+|---|---|---|---|
+| `id` | text | PRIMARY KEY | Category identifier (matches `slug` in default seed) |
+| `slug` | text | NOT NULL, UNIQUE | URL-safe category slug (e.g. `electronics`, `fashion`) |
+| `name` | text | NOT NULL | English category display name |
+| `jp_name` | text | NOT NULL | Japanese category display name (e.g. `家電・スマホ`) |
+| `sort_order` | integer | NOT NULL, DEFAULT 0 | Display ordering priority |
+| `created_at` | timestamp | NOT NULL, DEFAULT now() | Category creation timestamp |
+
+---
+
+### F. `products` Table
+Marketplace product listings created by authenticated sellers (Unified Single Account via `seller_id`).
+
+| Column | Type | Constraints | Description |
+|---|---|---|---|
+| `id` | text | PRIMARY KEY | Unique product listing identifier |
+| `seller_id` | text | NOT NULL, REFERENCES `user(id)` ON DELETE CASCADE | Listing owner (`user.id`) |
+| `category_id` | text | NOT NULL, REFERENCES `categories(id)` ON DELETE RESTRICT | Category foreign key (prevents deleting used categories) |
+| `title` | text | NOT NULL | Listing title |
+| `description` | text | NOT NULL | Item description |
+| `price_jpy` | integer | NOT NULL | Whole-number price in Japanese Yen (¥ / JPY) |
+| `condition` | text | NOT NULL | Mercari-style condition (`new_unused`, `like_new`, `good`, `fair`, `poor`) |
+| `delivery_method` | text | NOT NULL | Hybrid fulfillment (`shipping`, `pickup`, `both`) |
+| `prefecture` | text | NOT NULL | One of 47 Japan prefectures |
+| `pickup_location` | text | NULL | Meetup station/spot (required for `pickup` or `both`) |
+| `status` | text | NOT NULL, DEFAULT `'active'` | Listing status (`active`, `draft`, `removed`) |
+| `created_at` | timestamp | NOT NULL, DEFAULT now() | Listing creation timestamp |
+| `updated_at` | timestamp | NOT NULL, DEFAULT now() | Listing last updated timestamp |
+
+**Indexes on `products`:**
+- `products_seller_idx` on `(seller_id)`
+- `products_category_idx` on `(category_id)`
+- `products_status_created_idx` on `(status, created_at)`
+
+---
+
+### G. `product_images` Table
+Ordered Cloudinary product photos belonging to a listing (`1-to-Many`).
+
+| Column | Type | Constraints | Description |
+|---|---|---|---|
+| `id` | text | PRIMARY KEY | Unique image record identifier |
+| `product_id` | text | NOT NULL, REFERENCES `products(id)` ON DELETE CASCADE | Parent product listing |
+| `url` | text | NOT NULL | Cloudinary CDN HTTPS image URL |
+| `public_id` | text | NOT NULL | Cloudinary asset `public_id` for deletion/cleanup |
+| `sort_order` | integer | NOT NULL, DEFAULT 0 | Display order (`0` = primary cover image) |
+| `created_at` | timestamp | NOT NULL, DEFAULT now() | Image record creation timestamp |
+
+**Indexes on `product_images`:**
+- `product_images_product_idx` on `(product_id, sort_order)`
+
+---
+
 ## 3. Migration History
 - **2026-11-25:** Pushed initial Auth schema (`user`, `session`, `account`, `verification`) to Neon Tokyo Cloud Database via `drizzle-kit push`.
+- **2026-12-09:** Pushed V3 product listing schema (`categories`, `products`, `product_images` + indexes/foreign keys) to Neon Tokyo Cloud Database via `npx drizzle-kit push` and seeded 7 default categories via `npx tsx src/db/seed.ts`.
