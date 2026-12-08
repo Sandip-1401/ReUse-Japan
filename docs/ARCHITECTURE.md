@@ -16,7 +16,7 @@
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
-- **Git Workflow:** Feature Branch Workflow (`main` synced through V2, `products` schema, `constants/products.ts`, and `schema/index.ts`; active branch `feature/v3-product-listings`)
+- **Git Workflow:** Feature Branch Workflow (`main` synced through V2, `products` schema, `constants/products.ts`, `schema/index.ts`, and `seed-categories.ts`; active branch `feature/v3-product-listings`)
 
 ---
 
@@ -77,7 +77,8 @@ D:\ReUse-Japan\
 │   │   │   ├── auth.ts           # Auth tables (user, session, account, verification)
 │   │   │   ├── products.ts       # V3 schema (categories, products, product_images) — defined, pending DB push
 │   │   │   └── index.ts          # Schema barrel export (auth + products)
-│   │   └── index.ts              # Drizzle client instance (Neon HTTP driver)
+│   │   ├── index.ts              # Drizzle client instance (Neon HTTP driver)
+│   │   └── seed-categories.ts    # Idempotent category seeder (onConflictDoUpdate)
 │   └── lib\                      # Shared utilities, validation & auth configs
 │       ├── constants\
 │       │   └── products.ts       # V3 product domain constants, types & JPY formatter
@@ -110,6 +111,7 @@ D:\ReUse-Japan\
 - `src/components/asanoha-backdrop.tsx`: Pure presentational SVG backdrop component usable in both Server and Client components.
 - `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas shared by client forms (and reusable on the server).
 - `src/lib/constants/products.ts`: Isomorphic V3 product domain constants (categories, conditions, delivery methods, statuses, 47 prefectures), union types, and `formatJpy` helper shared by client and server.
+- `src/db/seed-categories.ts`: Server/CLI-only idempotent seeder inserting `DEFAULT_CATEGORIES` into PostgreSQL `categories` table via `onConflictDoUpdate`.
 
 ---
 

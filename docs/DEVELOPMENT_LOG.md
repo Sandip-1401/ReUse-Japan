@@ -4,6 +4,44 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-08
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** Step 1 Concept Walkthrough — `src/db/seed-categories.ts`  
+**Objective:** Understand `src/db/seed-categories.ts`, update documentation, and commit/merge only this understood file into `main` while keeping the remaining 2 Step 1 WIP files untracked locally until understood.
+
+**Work Completed:**
+- Reviewed and understood `src/db/seed-categories.ts` (`seedCategories(database)` accepting `typeof defaultDb` via dependency injection, looping over `DEFAULT_CATEGORIES`, and performing idempotent upserts into `categories` using `.insert(categories).values(...).onConflictDoUpdate({ target: categories.slug, ... })`).
+- Verified TypeScript type-checking (`npx tsc --noEmit` exited with 0 errors).
+- Updated `docs/ARCHITECTURE.md` and `docs/DEVELOPMENT_LOG.md` (`docs/DATABASE.md` intentionally left unchanged until `drizzle-kit push` and seeding execute).
+
+**Files Ready to Commit & Merge Now (`feature/v3-product-listings` → `main`):**
+- `src/db/seed-categories.ts`
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Remaining Step 1 WIP Files (Pending Understanding — Do Not Commit/Push Yet):**
+1. `src/db/seed.ts`
+2. `src/lib/validations/product.ts`
+
+**Technical Concepts Learned:**
+- **Idempotent Seeding (`onConflictDoUpdate`):** Designing seed scripts so repeated executions safely update existing rows on `slug` conflict instead of failing with duplicate key errors.
+- **Dependency Injection in DB Helpers (`database: Database`):** Passing the Drizzle instance as a parameter rather than hardcoding a direct runtime import of `@/db`, allowing CLI scripts to initialize `.env.local` before connecting.
+
+**Testing:**
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+
+**Current Status:**
+- **In Progress** on `feature/v3-product-listings`.
+- `src/db/schema/products.ts`, `src/lib/constants/products.ts`, `src/db/schema/index.ts`, and `src/db/seed-categories.ts` are understood; 2 WIP files remain local-only before Neon DB push.
+
+**Next Session — Exact Starting Point:**
+1. Commit `src/db/seed-categories.ts` + updated `docs/` (`ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`) on `feature/v3-product-listings`, merge into `main`, and push both branches.
+2. Confirm understanding of `src/db/seed.ts` (and commit/merge it if doing one file at a time), then walk through `src/lib/validations/product.ts`.
+3. Run `npx drizzle-kit push`, execute the seed script, verify `npm run lint` / `npm run build`, and update `docs/DATABASE.md`.
+
+---
+
 ### Development Session — 2026-12-07
 
 **Version:** V3 — Product Listing Management (In Progress)  
