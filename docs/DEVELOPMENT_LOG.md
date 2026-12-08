@@ -4,6 +4,42 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-09
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** Step 1 Concept Walkthrough — `src/lib/validations/product.ts`  
+**Objective:** Understand `src/lib/validations/product.ts`, verify `tsc` and `eslint`, update documentation, and commit/merge into `main` so all Step 1 scaffolding files are synced before Neon DB push & seeding.
+
+**Work Completed:**
+- Confirmed `src/db/seed.ts` + docs were committed (`7e1013b`) and synced across `feature/v3-product-listings`, `main`, and `origin`.
+- Reviewed and understood `src/lib/validations/product.ts` (`conditionValues` / `deliveryValues` non-empty tuple casting for `z.enum`, `productImageInputSchema` enforcing `https://res.cloudinary.com/` URLs + `publicId`, `productFormSchema` enforcing integer JPY pricing and `"active"` / `"draft"` status, and `.superRefine` cross-field validation requiring `pickupLocation` when `deliveryMethod` is `"pickup"` or `"both"`).
+- Verified `npx tsc --noEmit` and `npm run lint` both passed with 0 errors.
+- Updated `docs/ARCHITECTURE.md` and `docs/DEVELOPMENT_LOG.md` (`docs/DATABASE.md` intentionally left unchanged until `drizzle-kit push` and seeding execute).
+
+**Files Ready to Commit & Merge Now (`feature/v3-product-listings` → `main`):**
+- `src/lib/validations/product.ts`
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Technical Concepts Learned:**
+- **Zod Non-Empty Tuple Enum Casting:** Casting `.map(...)` results to `[First, ...Rest[]]` so `z.enum(...)` preserves exact literal union types.
+- **Custom `.refine` & Cross-Field `.superRefine`:** Enforcing Cloudinary-only image URLs with `.refine` and conditional `pickupLocation` validation targeted via `path: ["pickupLocation"]` in `.superRefine`.
+
+**Testing:**
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors.
+
+**Current Status:**
+- **In Progress** on `feature/v3-product-listings`.
+- All 6 Step 1 scaffolding files are now understood (no remaining untracked Step 1 WIP files once `src/lib/validations/product.ts` is committed).
+
+**Next Session — Exact Starting Point:**
+1. Commit `src/lib/validations/product.ts` + updated `docs/` (`ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`) on `feature/v3-product-listings`, merge into `main`, and push both branches.
+2. Execute Step 1 DB sync & verification: run `npx drizzle-kit push`, execute the seed script (confirming 7 categories in Neon), run `npm run build`, and update `docs/DATABASE.md`.
+3. Begin **Step 2 (Cloudinary Signed Image Upload)**: configure `CLOUDINARY_*` env vars in `.env.local` and build `/api/uploads/signature`.
+
+---
+
 ### Development Session — 2026-12-08 (Part 2)
 
 **Version:** V3 — Product Listing Management (In Progress)  

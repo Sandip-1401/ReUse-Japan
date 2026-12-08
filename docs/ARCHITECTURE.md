@@ -16,7 +16,7 @@
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
-- **Git Workflow:** Feature Branch Workflow (`main` synced through V2, `products` schema, `constants/products.ts`, `schema/index.ts`, `seed-categories.ts`, and `seed.ts`; active branch `feature/v3-product-listings`)
+- **Git Workflow:** Feature Branch Workflow (`main` synced through V2, `products` schema, `constants/products.ts`, `schema/index.ts`, `seed-categories.ts`, `seed.ts`, and `validations/product.ts`; active branch `feature/v3-product-listings`)
 
 ---
 
@@ -84,7 +84,8 @@ D:\ReUse-Japan\
 │       ├── constants\
 │       │   └── products.ts       # V3 product domain constants, types & JPY formatter
 │       ├── validations\
-│       │   └── auth.ts           # Zod schemas (registerSchema, loginSchema)
+│       │   ├── auth.ts           # Zod schemas (registerSchema, loginSchema)
+│       │   └── product.ts        # V3 Zod schemas (productFormSchema, productImageInputSchema)
 │       ├── auth-client.ts        # Better Auth React client (browser-side)
 │       ├── auth.ts               # Better Auth server configuration
 │       ├── email.ts              # Server-side email helper (Nodemailer + console fallback)
@@ -111,6 +112,7 @@ D:\ReUse-Japan\
 - `src/components/theme-toggle.tsx`: Client Component (`"use client"`) syncing and toggling the `dark` root class via `localStorage` (`reuse-theme`).
 - `src/components/asanoha-backdrop.tsx`: Pure presentational SVG backdrop component usable in both Server and Client components.
 - `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas shared by client forms (and reusable on the server).
+- `src/lib/validations/product.ts`: Isomorphic V3 Zod validation schemas (`productFormSchema`, `productImageInputSchema`) validating Cloudinary URLs, integer JPY pricing, and conditional pickup locations.
 - `src/lib/constants/products.ts`: Isomorphic V3 product domain constants (categories, conditions, delivery methods, statuses, 47 prefectures), union types, and `formatJpy` helper shared by client and server.
 - `src/db/seed-categories.ts`: Server/CLI-only idempotent seeder inserting `DEFAULT_CATEGORIES` into PostgreSQL `categories` table via `onConflictDoUpdate`.
 - `src/db/seed.ts`: Standalone CLI entry point loading `.env.local` via `dotenv`, creating an isolated Neon Drizzle client, and invoking `seedCategories(database)`.
