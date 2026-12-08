@@ -4,6 +4,43 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-08 (Part 2)
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** Step 1 Concept Walkthrough — `src/db/seed.ts`  
+**Objective:** Understand `src/db/seed.ts`, update documentation, and commit/merge only `src/db/seed.ts` + docs into `main` while keeping `src/lib/validations/product.ts` untracked locally until understood.
+
+**Work Completed:**
+- Confirmed `src/db/seed-categories.ts` + docs were committed (`cb854ae`, `14d6778`) and synced across `feature/v3-product-listings`, `main`, and `origin`.
+- Reviewed and understood `src/db/seed.ts` (standalone CLI runner calling `dotenv` `config({ path: ".env.local" })` before initializing `neon(process.env.DATABASE_URL)` and `drizzle(sql, { schema })`, invoking `seedCategories(database)`, and exiting with `process.exit(1)` on error).
+- Updated `docs/ARCHITECTURE.md` and `docs/DEVELOPMENT_LOG.md` (`docs/DATABASE.md` intentionally left unchanged until `drizzle-kit push` and seeding execute).
+
+**Files Ready to Commit & Merge Now (`feature/v3-product-listings` → `main`):**
+- `src/db/seed.ts`
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Remaining Step 1 WIP File (Pending Understanding — Do Not Commit/Push Yet):**
+1. `src/lib/validations/product.ts`
+
+**Technical Concepts Learned:**
+- **Standalone CLI Env Loading (`dotenv`):** Loading `.env.local` explicitly before reading `process.env.DATABASE_URL`, and creating the Drizzle instance after `config()` rather than importing `@/db` at top-level (avoiding ES module import hoisting issues).
+- **Fail-Fast & Non-Zero Exit Codes (`process.exit(1)`):** Ensuring CLI database scripts fail immediately when `DATABASE_URL` is missing and report failure status to the shell.
+
+**Testing:**
+- `npx tsc --noEmit`: previously passed with 0 errors (`src/db/seed.ts` unchanged since check).
+
+**Current Status:**
+- **In Progress** on `feature/v3-product-listings`.
+- `src/db/schema/products.ts`, `src/lib/constants/products.ts`, `src/db/schema/index.ts`, `src/db/seed-categories.ts`, and `src/db/seed.ts` are understood; 1 WIP file (`src/lib/validations/product.ts`) remains local-only before Neon DB push.
+
+**Next Session — Exact Starting Point:**
+1. Stash `src/lib/validations/product.ts`, commit `src/db/seed.ts` + updated `docs/` (`ARCHITECTURE.md`, `DEVELOPMENT_LOG.md`) on `feature/v3-product-listings`, merge into `main`, push both branches, and restore `src/lib/validations/product.ts` via `git stash pop`.
+2. Walk through `src/lib/validations/product.ts` (Zod enum tuple casting, Cloudinary URL validation, `.superRefine` pickup location validation).
+3. Run `npx drizzle-kit push`, execute the seed script, verify `npm run lint` / `npm run build`, and update `docs/DATABASE.md`.
+
+---
+
 ### Development Session — 2026-12-08
 
 **Version:** V3 — Product Listing Management (In Progress)  
