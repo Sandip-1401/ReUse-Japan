@@ -121,7 +121,7 @@ This log preserves all major decisions, their rationale, alternatives considered
   - Local `public/uploads` (Rejected for live deployment: breaks on serverless hosts).
   - Supabase Storage (Rejected: free tier pauses projects after 7 days of inactivity).
   - UploadThing Free Tier (Strong alternative: 2 GB storage, unlimited bandwidth, no credit card; Cloudinary preferred for URL-based image transformations and resizing).
-- **Trade-offs:** Requires 3 environment variables (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) and an authenticated server signature endpoint (`/api/uploads/signature`) plus strict client/server size & count caps (max 5 images/listing, max 5 MB each) to protect free-tier quota.
+- **Trade-offs:** Requires server environment variables (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) plus client-public `next-cloudinary` variables (`NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_CLOUDINARY_API_KEY`), an authenticated server signature endpoint (`/api/uploads/signature`), and strict client/server size & count caps (max 5 images/listing, max 5 MB each) to protect free-tier quota.
 
 ---
 

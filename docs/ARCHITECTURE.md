@@ -16,7 +16,8 @@
 - **ORM:** Drizzle ORM
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
-- **Git Workflow:** Feature Branch Workflow (`main` synced through V2, `products` schema, `constants/products.ts`, `schema/index.ts`, `seed-categories.ts`, `seed.ts`, and `validations/product.ts`; active branch `feature/v3-product-listings`)
+- **Image Storage & Uploads:** Cloudinary (`next-cloudinary` client components + `cloudinary` server SDK, signed direct uploads via `POST /api/uploads/signature`)
+- **Git Workflow:** Feature Branch Workflow (`main` & `feature/v3-product-listings` synced through V3 Step 2 Cloudinary signed upload backend; active branch `feature/v3-product-listings`)
 
 ---
 
@@ -40,9 +41,12 @@ D:\ReUse-Japan\
 │   │   │   │   └── page.tsx      # Server Component (metadata + session redirect + RegisterForm)
 │   │   │   └── layout.tsx        # Minimal auth route group wrapper (delegates split layout to AuthSplitShell)
 │   │   ├── api\
-│   │   │   └── auth\
-│   │   │       └── [...all]\
-│   │   │           └── route.ts  # Better Auth Catch-All API Handler
+│   │   │   ├── auth\
+│   │   │   │   └── [...all]\
+│   │   │   │       └── route.ts  # Better Auth Catch-All API Handler
+│   │   │   └── uploads\
+│   │   │       └── signature\
+│   │   │           └── route.ts  # Authenticated Cloudinary signed upload endpoint (POST)
 │   │   ├── favicon.ico
 │   │   ├── globals.css           # Tailwind CSS v4 & Sumi Dark / Washi Light + Akane Vermilion theme tokens
 │   │   ├── layout.tsx            # Root layout, default dark theme class & ReUse Japan metadata
@@ -88,14 +92,15 @@ D:\ReUse-Japan\
 │       │   └── product.ts        # V3 Zod schemas (productFormSchema, productImageInputSchema)
 │       ├── auth-client.ts        # Better Auth React client (browser-side)
 │       ├── auth.ts               # Better Auth server configuration
+│       ├── cloudinary.ts         # Server-only Cloudinary SDK config & product folder constant
 │       ├── email.ts              # Server-side email helper (Nodemailer + console fallback)
 │       └── utils.ts              # Classname helper utility
-├── .env.local                    # Local environment secrets (DATABASE_URL, BETTER_AUTH_SECRET)
+├── .env.local                    # Local environment secrets (DB, Better Auth, SMTP, Cloudinary)
 ├── .gitignore
 ├── components.json               # shadcn/ui CLI configuration (style: base-nova)
 ├── drizzle.config.ts             # Drizzle CLI configuration
 ├── eslint.config.mjs
-├── next.config.ts
+├── next.config.ts                # Next.js config (Turbopack + Cloudinary images.remotePatterns)
 ├── package.json
 └── tsconfig.json
 ```
@@ -116,6 +121,8 @@ D:\ReUse-Japan\
 - `src/lib/constants/products.ts`: Isomorphic V3 product domain constants (categories, conditions, delivery methods, statuses, 47 prefectures), union types, and `formatJpy` helper shared by client and server.
 - `src/db/seed-categories.ts`: Server/CLI-only idempotent seeder inserting `DEFAULT_CATEGORIES` into PostgreSQL `categories` table via `onConflictDoUpdate`.
 - `src/db/seed.ts`: Standalone CLI entry point loading `.env.local` via `dotenv`, creating an isolated Neon Drizzle client, and invoking `seedCategories(database)`.
+- `src/lib/cloudinary.ts`: Server-only Cloudinary SDK configuration (`CLOUDINARY_PRODUCTS_FOLDER`, `getCloudinaryConfig()`) reading `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`.
+- `src/app/api/uploads/signature/route.ts`: Server `POST` Route Handler verifying Better Auth session, validating `paramsToSign` (`timestamp`, folder restriction, blocking `public_id`/`overwrite`/`invalidate`), and returning a signed upload token via `cloudinary.utils.api_sign_request(...)`.
 
 ---
 
@@ -123,3 +130,4 @@ D:\ReUse-Japan\
 - **PostgreSQL Database:** Live on Neon Tokyo Cloud.
 - **Tables Synced (Neon Live DB):** `user`, `session`, `account`, `verification`, `categories` (seeded with 7 default marketplace categories), `products`, `product_images`.
 - **Auth Routes Active:** `/api/auth/*` (Better Auth), `/register`, `/login`.
+- **Upload Routes Active:** `POST /api/uploads/signature` (authenticated Cloudinary signed upload endpoint).

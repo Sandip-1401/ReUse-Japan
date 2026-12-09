@@ -4,6 +4,96 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-10
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** Step 2 Completion — Walkthrough, Verification, Documentation Sync & Git Merge  
+**Objective:** Complete developer walkthrough of Step 2 Cloudinary signed upload backend, verify checks, update all docs, and sync `Cloudinary` → `feature/v3-product-listings` → `main` (and `origin`) for clean next-session handover.
+
+**Work Completed:**
+- Developer completed review and understanding of `src/lib/cloudinary.ts` (`43d9a9f`) and `src/app/api/uploads/signature/route.ts` (`a315721`).
+- Verified `npx tsc --noEmit`, `npm run lint`, and `npm run build` all pass cleanly (`Compiled successfully in 2.6s`, `Finished TypeScript in 4.2s`, `7/7` static pages, `/api/uploads/signature` dynamic `ƒ`).
+- Updated `docs/ARCHITECTURE.md`, `docs/PROJECT_CONTEXT.md`, `docs/DECISIONS.md`, and `docs/DEVELOPMENT_LOG.md`.
+- Committed remaining Step 2 config & docs (`package.json`, `package-lock.json`, `next.config.ts`, `docs/`), merged `Cloudinary` into `feature/v3-product-listings` and `main`, and pushed synced branches to `origin`.
+
+**Files Committed & Synced in Step 2 Finalization:**
+- `src/lib/cloudinary.ts` (`43d9a9f`)
+- `src/app/api/uploads/signature/route.ts` (`a315721`)
+- `package.json`, `package-lock.json` (`next-cloudinary`, `cloudinary`)
+- `next.config.ts` (`images.remotePatterns` for `res.cloudinary.com`)
+- `docs/ARCHITECTURE.md`, `docs/PROJECT_CONTEXT.md`, `docs/DECISIONS.md`, `docs/DEVELOPMENT_LOG.md`
+
+**Database Changes:**
+- None.
+
+**Testing:**
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors.
+- Executed `npm run build`: passed (`Compiled successfully in 2.6s`, `Finished TypeScript in 4.2s`, `7/7` static pages, `/api/uploads/signature` listed as `ƒ`).
+- Live browser upload test via `CldUploadWidget`: pending (will be tested once the client image upload component / `/sell` form is built).
+
+**Current Status:**
+- **Step 2 Complete & Synced** across `Cloudinary`, `feature/v3-product-listings`, `main`, and `origin`.
+- **In Progress:** V3 — Product Listing Management on `feature/v3-product-listings` (ready for **Step 3**).
+
+**Next Session — Exact Starting Point:**
+1. Confirm active branch is `feature/v3-product-listings` (already synced with `main`).
+2. Begin **Step 3 — Client Image Upload Component**: build a reusable `CldUploadWidget` component calling `POST /api/uploads/signature` with preview, ordering, and remove support (`MAX_PRODUCT_IMAGES = 5`).
+3. Build **V3 Product CRUD** (server validation, create/edit/delete/list seller listings) + `/sell` & `/my-listings` routes + navigation links from `/`.
+
+---
+
+### Development Session — 2026-12-09 (Part 3)
+
+**Version:** V3 — Product Listing Management (In Progress)  
+**Feature:** Step 2 — Cloudinary Setup, `next.config.ts` Image Pattern & Signed Upload Endpoint  
+**Objective:** Configure Cloudinary free-tier environment variables, install `next-cloudinary` & `cloudinary`, allow `res.cloudinary.com` in `next.config.ts`, and create the server-side Cloudinary config + authenticated `/api/uploads/signature` Route Handler.
+
+**Work Completed:**
+- Confirmed Cloudinary Free Plan credentials in `.env.local` (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) plus client-readable public keys required by `next-cloudinary` (`NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_CLOUDINARY_API_KEY`).
+- Installed `next-cloudinary` (`^7.1.1`) and `cloudinary` (`^2.11.0`).
+- Updated `next.config.ts` with `images.remotePatterns` allowing `https://res.cloudinary.com/**`.
+- Created `src/lib/cloudinary.ts` (`CLOUDINARY_PRODUCTS_FOLDER = "reuse-japan/products"` and fail-fast `getCloudinaryConfig()` helper).
+- Created `src/app/api/uploads/signature/route.ts` (`POST` handler verifying Better Auth session, parsing JSON safely, validating `paramsToSign` with Zod, blocking `public_id`/`overwrite`/`invalidate`, restricting `folder` to `reuse-japan/products`, and signing with `cloudinary.utils.api_sign_request(...)`).
+- Verified `npx tsc --noEmit`, `npm run lint`, and `npm run build` all pass cleanly.
+- Updated `docs/ARCHITECTURE.md` and `docs/DEVELOPMENT_LOG.md`.
+
+**Files Created (Local WIP on `feature/v3-product-listings` — Pending Developer Walkthrough & Commit):**
+- `src/lib/cloudinary.ts`
+- `src/app/api/uploads/signature/route.ts`
+
+**Files Modified:**
+- `package.json` (`next-cloudinary`, `cloudinary`)
+- `package-lock.json`
+- `next.config.ts` (`images.remotePatterns`)
+- `.env.local` *(git-ignored; Cloudinary server + `NEXT_PUBLIC_*` keys added)*
+- `docs/ARCHITECTURE.md`
+- `docs/DEVELOPMENT_LOG.md`
+
+**Database Changes:**
+- None.
+
+**Technical Concepts Covered / Pending Understanding:**
+- **Covered:** Signed direct browser-to-Cloudinary uploads, why `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` & `NEXT_PUBLIC_CLOUDINARY_API_KEY` are safe/needed for `next-cloudinary` while `CLOUDINARY_API_SECRET` stays strictly server-only, and `images.remotePatterns` in `next.config.ts`.
+- **Pending Walkthrough (Next Session):** Deep line-by-line understanding of `src/lib/cloudinary.ts` and `src/app/api/uploads/signature/route.ts` before committing Step 2 changes.
+
+**Testing:**
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors.
+- Executed `npm run build`: passed (`Compiled successfully in 9.4s`, `Finished TypeScript in 9.2s`, `7/7` static pages, `/api/uploads/signature` listed as dynamic route `ƒ`).
+- Live browser upload test via `CldUploadWidget`: pending (will be tested once the client image upload component / `/sell` form is built).
+
+**Current Status:**
+- **In Progress** on `feature/v3-product-listings` (uncommitted local Step 2 files: `package.json`, `package-lock.json`, `next.config.ts`, `src/lib/cloudinary.ts`, `src/app/api/uploads/signature/route.ts`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`).
+- **Pending:** Developer walkthrough of `src/lib/cloudinary.ts` & `src/app/api/uploads/signature/route.ts`, git commit/merge of Step 2 upload backend, then client `CldUploadWidget` component + Product CRUD & `/sell` / `/my-listings` UI.
+
+**Next Session — Exact Starting Point:**
+1. Walk through and understand `src/lib/cloudinary.ts` and `src/app/api/uploads/signature/route.ts` (one file at a time, Hinglish concept-first).
+2. Commit & merge Step 2 upload backend (`package.json`, `package-lock.json`, `next.config.ts`, `src/lib/cloudinary.ts`, `src/app/api/uploads/signature/route.ts`, `docs/`) on `feature/v3-product-listings` → `main`.
+3. Build reusable client Image Upload component (`CldUploadWidget` calling `/api/uploads/signature` + preview/remove with `MAX_PRODUCT_IMAGES = 5`), then build V3 Product CRUD + `/sell` & `/my-listings` routes + navigation from `/`.
+
+---
+
 ### Development Session — 2026-12-09 (Part 2)
 
 **Version:** V3 — Product Listing Management (In Progress)  
