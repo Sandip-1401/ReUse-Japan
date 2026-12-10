@@ -133,3 +133,18 @@ This log preserves all major decisions, their rationale, alternatives considered
   - Hardcoded category constants only (Simpler initially, but chosen against by developer in favor of relational DB storage).
   - Postgres `pgEnum` types for every field (Harder to alter safely via migrations than `text` + Zod validation).
 - **Trade-offs:** Requires running an idempotent category seed (`node src/db/seed.ts`) on fresh databases before creating listings.
+
+---
+
+### Decision 013: Landing Page `/` + User-Chosen Unique Username & Personal Home `/[username]`
+- **Date:** 2026-12-11
+- **Decision:**
+  1. Keep `/` as the dedicated Landing Page (to be upgraded into an industry-grade landing experience later).
+  2. Require a unique, URL-safe `username` during Sign Up (validated for format, lowercase normalization, uniqueness, and reserved route names such as `login`, `register`, `api`, `auth`, `sell`, `products`, `orders`, `cart`, `admin`).
+  3. Support logging in with **Email OR Username** + Password via Better Auth's official `username` plugin (`better-auth/plugins` + `usernameClient`).
+  4. Redirect both newly verified sign-ups and logged-in users directly to their authenticated personal home route `/[username]` (enforcing session + ownership so visitors cannot access another user's private home).
+- **Reason:** Letting users choose their own handle avoids awkward auto-generated slugs for non-ASCII/Japanese names, enables industry-standard Email-or-Username login, and establishes clean personal user home routing without changing `/` from the landing page.
+- **Alternatives Considered:**
+  - Auto-generating username slugs from Full Name (Rejected: less personal, ambiguous for Japanese/non-ASCII names).
+  - Email-only login (Rejected: Email OR Username login matches modern consumer platforms).
+- **Trade-offs:** Requires strict reserved-route validation before creating usernames so user handles never collide with application routes, and graceful handling for any legacy pre-username test accounts.

@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** V3 In Progress — Product Listing Management (`feature/v3-product-listings`; Step 1 schema/seed/validation & Step 2 Cloudinary signed upload backend completed and synced to `main`; V2 Auth + Sumi & Washi Design System completed)  
+**Current Version:** User Routing & Username Auth (`/` kept as Landing Page; building user-chosen unique `username` at signup, Email-or-Username login, and redirect to authenticated personal home `/[username]`; previous V3 Step 1 & Step 2 Cloudinary backend already synced on `main`)  
 
 ---
 
