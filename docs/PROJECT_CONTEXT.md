@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** User Routing & Username Auth (`/` kept as Landing Page; building user-chosen unique `username` at signup, Email-or-Username login, and redirect to authenticated personal home `/[username]`; previous V3 Step 1 & Step 2 Cloudinary backend already synced on `main`)  
+**Current Version:** Username Auth & Personal Home Routing (`add-username` branch — Step 1 schema/validation complete & understood; Step 2 `src/lib/auth.ts` & `src/lib/auth-client.ts` code written, walkthrough still pending [`auth.ts` partially remaining, `auth-client.ts` completely pending]; Step 3 forms/redirects & Step 4 `/[username]` home + DB push next; `/` stays Landing Page)  
 
 ---
 
@@ -43,6 +43,6 @@ The primary objective is to showcase professional full-stack software engineerin
 ## 3. Engineering & Learning Rules
 - **No Speculative Code:** Never create tables, models, interfaces, or endpoints before the specific feature version requires them.
 - **Functionality Before Visual Polish:** Prioritize working end-to-end functionality across core versions first using clean, simple UI. Defer major visual/design upgrades and final UI/UX polish until core features are functional (e.g., V9/V10).
-- **Deep Understanding ("Kyu, Kaha, Kaise, Kya"):** Every file, function, and architecture decision must be understood before writing.
-- **User Control:** The developer writes/edits code and runs terminal commands directly. AI guides, mentors, explains, and reviews.
+- **Deep Understanding ("Kyu, Kaha, Kaise, Kya"):** Every file, function, and architecture decision must be understood step-by-step before moving to the next step.
+- **Step-by-Step Collaboration:** AI writes/edits code strictly one small step at a time (never dumping multiple features at once) and explains what changed and why before proceeding to the next step.
 - **Git & GitHub Discipline:** Frequent commits, clean commit messages, and synchronized branches.

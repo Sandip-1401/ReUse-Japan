@@ -146,3 +146,4 @@ Ordered Cloudinary product photos belonging to a listing (`1-to-Many`).
 ## 3. Migration History
 - **2026-11-25:** Pushed initial Auth schema (`user`, `session`, `account`, `verification`) to Neon Tokyo Cloud Database via `drizzle-kit push`.
 - **2026-12-09:** Pushed V3 product listing schema (`categories`, `products`, `product_images` + indexes/foreign keys) to Neon Tokyo Cloud Database via `npx drizzle-kit push` and seeded 7 default categories via `npx tsx src/db/seed.ts`.
+- **Pending Push (Branch `add-username`):** Added nullable unique `username` (`text("username").unique()`) to `user` in `src/db/schema/auth.ts`; not yet pushed to Neon DB (scheduled in Step 4 via `npx drizzle-kit push`).

@@ -4,6 +4,70 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-11
+
+**Version:** Username Auth & Personal Home Routing (`add-username` branch)  
+**Feature:** Step 1 Complete + Step 2 Code Written (Walkthrough In Progress) — Unique `username` Schema, Validation Rules & Better Auth `username` Plugin  
+**Objective:** Pivot to the developer's chosen workflow: keep `/` as the Landing Page, let new users choose a unique `username` at sign-up, support Email OR Username login, and redirect verified/authenticated users to their personal home page `/[username]`.
+
+**Key Direction Agreed Today:**
+- Keep `/` strictly as the Landing Page for now (to be upgraded to full industry-style later).
+- User-chosen unique `username` at Sign Up (instead of auto-generated slug from Full Name), with format validation, lowercase normalization, uniqueness check, and reserved route protection.
+- Support logging in with **Email OR Username** + Password.
+- `/[username]` will be an **authenticated personal home** (unauthenticated visitors redirect to `/login`; signed-in users visiting someone else's handle redirect to their own `/[username]`).
+- **Workflow Preference:** AI writes/edits code strictly **one step at a time** (never rushing everything at once) and explains every change clearly (*Kyu, Kaha, Kaise, Kya*) before moving to the next step.
+
+**Work Completed:**
+- **Step 1 (Schema & Validation Helpers):**
+  - Updated `src/db/schema/auth.ts` to add `username: text("username").unique()` (kept nullable at the PostgreSQL column level for backward-compatible migration with existing V2 test rows, while enforced as required on new sign-ups).
+  - Updated `src/lib/validations/auth.ts` with `USERNAME_MIN_LENGTH` (`3`), `USERNAME_MAX_LENGTH` (`30`), `USERNAME_REGEX` (`/^[a-z0-9](?:[a-z0-9_-]{1,28}[a-z0-9])?$/`), `RESERVED_USERNAMES` (`Set` blocking app routes like `login`, `register`, `api`, `auth`, `sell`, `products`, `orders`, `cart`, `admin`, etc.), `normalizeUsername`, `isAllowedUsername`, and `usernameSchema`.
+  - *(Note: `registerSchema` and `loginSchema` intentionally left compatible until Step 3 form updates so TypeScript stays green at every step.)*
+- **Step 2 (Better Auth `username` Plugin — Server & Client):**
+  - Updated `src/lib/auth.ts`:
+    - Added `username` plugin from `better-auth/plugins` with `displayUsername: false`, `minUsernameLength: 3`, `maxUsernameLength: 30`, `usernameNormalization: normalizeUsername`, `validationOrder: { username: "post-normalization" }`, and `usernameValidator: isAllowedUsername`.
+    - Added `hooks.before` (`createAuthMiddleware`) on `ctx.path === "/sign-up/email"` to enforce that `username` is mandatory and passes `isAllowedUsername` on direct API calls too (since Better Auth's `username` plugin treats `username` as optional by default).
+  - Updated `src/lib/auth-client.ts`:
+    - Added `usernameClient({ displayUsername: false })` and `inferAdditionalFields<typeof auth>()` so client methods (`signIn.username`, `isUsernameAvailable`, `signUp.email` with `username`) and `session.user` custom fields are fully typed.
+- **Developer Walkthrough & Understanding Status:**
+  - **Step 1 (`src/db/schema/auth.ts`, `src/lib/validations/auth.ts`):** Fully understood by developer.
+  - **Step 2 (`src/lib/auth.ts`, `src/lib/auth-client.ts`):** Understanding still in progress:
+    - `src/lib/auth.ts`: Mostly studied by developer, **a small part still remaining** to finish understanding.
+    - `src/lib/auth-client.ts`: **Completely pending** explanation and understanding.
+- **Docs Updated & Synced:**
+  - Added **Decision 013** in `docs/DECISIONS.md` and updated `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, and `docs/DEVELOPMENT_LOG.md`.
+- **Git State:**
+  - Active branch: `add-username` — Step 1 (`f2bd1d2`), Step 2 (`src/lib/auth.ts`, `src/lib/auth-client.ts`), and updated `docs/` are committed and pushed to `origin/add-username` (working tree clean; walkthrough of Step 2 still pending before moving to Step 3).
+
+**Database Changes:**
+- Local schema file `src/db/schema/auth.ts` updated with `user.username` (`unique`).
+- **Pending Neon Push:** `npx drizzle-kit push` has NOT been executed yet (planned in Step 4 after Steps 3 & 4 code is ready).
+
+**Testing:**
+- Executed `npx next typegen` + `npx tsc --noEmit` after Step 1: passed with 0 errors.
+- Executed `npx tsc --noEmit` after Step 2: passed with 0 errors.
+
+**Current Status:**
+- **Step 1 Complete & Understood** on branch `add-username`.
+- **Step 2 Code Implemented & Type-Checked, Walkthrough Pending:** Finish `src/lib/auth.ts` (small remaining part) + explain `src/lib/auth-client.ts` in full before touching Step 3.
+
+**Next Session — Exact Starting Point:**
+1. Confirm active branch is `add-username`.
+2. **Finish Step 2 Walkthrough First (DO NOT jump straight to Step 3 code):**
+   - Wrap up the remaining part of `src/lib/auth.ts` that the developer still wants to clarify.
+   - Teach `src/lib/auth-client.ts` completely from scratch (`usernameClient({ displayUsername: false })`, `inferAdditionalFields<typeof auth>()`, `import type { auth }`, *Kyu, Kaha, Kaise, Kya*).
+3. Once Step 2 is 100% understood, proceed **one step at a time** (edit + explain clearly before moving on):
+   - **Step 3 — Sign Up, Email/Username Login & Redirects:**
+     - Update `registerSchema` (add `username: usernameSchema`) and `loginSchema` (`identifier` supporting Email OR Username + Password) in `src/lib/validations/auth.ts`.
+     - Update `src/components/auth/register/register-form.tsx`: add Username input with debounced live availability check via `authClient.isUsernameAvailable`, pass `username` + `callbackURL: "/auth/redirect"` to `authClient.signUp.email`.
+     - Update `src/components/auth/shared/resend-verification-button.tsx`: update `callbackURL` from `"/"` to `"/auth/redirect"`.
+     - Create `src/app/auth/redirect/page.tsx`: Server Component that reads `auth.api.getSession`, redirects to `/login` if unauthenticated, or redirects to `/${session.user.username}` (handling legacy accounts without a `username` safely if needed).
+     - Update `src/components/auth/login/login-form.tsx`: rename Email field to **"Email or username"**, call `authClient.signIn.email` when `identifier.includes("@")` else `authClient.signIn.username`, handle `EMAIL_NOT_VERIFIED` gracefully when logging in by username, and redirect to `/${username}` (or `/auth/redirect`).
+     - Update `src/app/(auth)/login/page.tsx` and `src/app/(auth)/register/page.tsx` so already-authenticated users redirect to `/${username}` (or `/auth/redirect`) instead of `/`.
+   - **Step 4 — Personal Home Route `/[username]`, Landing Page Link & Neon DB Push:**
+     - Extract reusable `SignOutButton` if helpful, build authenticated `src/app/[username]/page.tsx` (redirecting unauthenticated users to `/login` and mismatched users to their own `/${session.user.username}`), add `"Go to My Home"` link in `src/components/auth/auth-status.tsx` on `/`, run `npx drizzle-kit push`, `npx tsc --noEmit`, `npm run lint`, `npm run build`, and test signup/verify/login flows end-to-end.
+
+---
+
 ### Development Session — 2026-12-10
 
 **Version:** V3 — Product Listing Management (In Progress)  

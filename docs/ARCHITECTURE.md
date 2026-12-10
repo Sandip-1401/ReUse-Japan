@@ -17,7 +17,7 @@
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
 - **Image Storage & Uploads:** Cloudinary (`next-cloudinary` client components + `cloudinary` server SDK, signed direct uploads via `POST /api/uploads/signature`)
-- **Git Workflow:** Feature Branch Workflow (`main` & `feature/v3-product-listings` synced through V3 Step 2 Cloudinary signed upload backend; active branch `feature/v3-product-listings`)
+- **Git Workflow:** Feature Branch Workflow (`main` & `feature/v3-product-listings` synced through V3 Step 2 Cloudinary signed upload backend; active branch `add-username`)
 
 ---
 
@@ -78,7 +78,7 @@ D:\ReUse-Japan\
 │   │   └── theme-toggle.tsx      # Client Sumi Dark / Washi Light theme switcher
 │   ├── db\                       # Database layer
 │   │   ├── schema\
-│   │   │   ├── auth.ts           # Auth tables (user, session, account, verification)
+│   │   │   ├── auth.ts           # Auth tables (user [+username in schema, pending DB push], session, account, verification)
 │   │   │   ├── products.ts       # V3 schema (categories, products, product_images) — synced on Neon
 │   │   │   └── index.ts          # Schema barrel export (auth + products)
 │   │   ├── index.ts              # Drizzle client instance (Neon HTTP driver)
@@ -88,10 +88,10 @@ D:\ReUse-Japan\
 │       ├── constants\
 │       │   └── products.ts       # V3 product domain constants, types & JPY formatter
 │       ├── validations\
-│       │   ├── auth.ts           # Zod schemas (registerSchema, loginSchema)
+│       │   ├── auth.ts           # Zod schemas (registerSchema, loginSchema) + username rules & reserved routes
 │       │   └── product.ts        # V3 Zod schemas (productFormSchema, productImageInputSchema)
-│       ├── auth-client.ts        # Better Auth React client (browser-side)
-│       ├── auth.ts               # Better Auth server configuration
+│       ├── auth-client.ts        # Better Auth React client (usernameClient + inferAdditionalFields)
+│       ├── auth.ts               # Better Auth server configuration (with username plugin & signup hook)
 │       ├── cloudinary.ts         # Server-only Cloudinary SDK config & product folder constant
 │       ├── email.ts              # Server-side email helper (Nodemailer + console fallback)
 │       └── utils.ts              # Classname helper utility
@@ -108,15 +108,15 @@ D:\ReUse-Japan\
 ---
 
 ## 3. Server / Client Boundaries
-- `src/lib/auth.ts`: Server-only authentication engine (handles hashing, tokens, `requireEmailVerification`, `sendVerificationEmail` via `sendEmail`, DB writes, and server session lookups via `auth.api.getSession`).
+- `src/lib/auth.ts`: Server-only authentication engine (handles hashing, tokens, `requireEmailVerification`, `sendVerificationEmail` via `sendEmail`, Better Auth `username` plugin with `displayUsername: false`, `hooks.before` mandatory username check on `/sign-up/email`, DB writes, and server session lookups via `auth.api.getSession`).
 - `src/lib/email.ts`: Server-only email delivery helper using `nodemailer` (Gmail SMTP when `SMTP_USER` and `SMTP_PASS` are configured, otherwise terminal console fallback).
-- `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints.
-- `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/`.
-- `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient()`).
+- `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints (including Better Auth `username` endpoints `/api/auth/is-username-available` and `/api/auth/sign-in/username`).
+- `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/` (pending Step 3 update to redirect to `/[username]`).
+- `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient` configured with `usernameClient({ displayUsername: false })` and `inferAdditionalFields<typeof auth>()`).
 - `src/components/auth/*` (excluding server-compatible layout wrappers `auth-split-shell.tsx` and `auth-card-shell.tsx`): Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows) and reactive session state (`AuthStatus`).
 - `src/components/theme-toggle.tsx`: Client Component (`"use client"`) syncing and toggling the `dark` root class via `localStorage` (`reuse-theme`).
 - `src/components/asanoha-backdrop.tsx`: Pure presentational SVG backdrop component usable in both Server and Client components.
-- `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas shared by client forms (and reusable on the server).
+- `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas and username rules (`USERNAME_MIN_LENGTH`, `USERNAME_MAX_LENGTH`, `USERNAME_REGEX`, `RESERVED_USERNAMES`, `normalizeUsername`, `isAllowedUsername`, `usernameSchema`, `registerSchema`, `loginSchema`) shared across client forms and Better Auth server hooks.
 - `src/lib/validations/product.ts`: Isomorphic V3 Zod validation schemas (`productFormSchema`, `productImageInputSchema`) validating Cloudinary URLs, integer JPY pricing, and conditional pickup locations.
 - `src/lib/constants/products.ts`: Isomorphic V3 product domain constants (categories, conditions, delivery methods, statuses, 47 prefectures), union types, and `formatJpy` helper shared by client and server.
 - `src/db/seed-categories.ts`: Server/CLI-only idempotent seeder inserting `DEFAULT_CATEGORIES` into PostgreSQL `categories` table via `onConflictDoUpdate`.

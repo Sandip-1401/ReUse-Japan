@@ -1,8 +1,16 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { APIError, createAuthMiddleware } from "better-auth/api";
+import { username } from "better-auth/plugins";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { sendEmail } from "@/lib/email";
+import {
+   isAllowedUsername,
+   normalizeUsername,
+   USERNAME_MAX_LENGTH,
+   USERNAME_MIN_LENGTH,
+} from "@/lib/validations/auth";
 
 function escapeHtml(value: string): string {
    return value
@@ -75,4 +83,26 @@ export const auth = betterAuth({
          },
       },
    },
+   hooks: { // Better Auth mein custom logic execute karne ke liye configuration.
+      before: createAuthMiddleware(async (ctx) => {
+         if (ctx.path === "/sign-up/email") {
+            const rawUsername = ctx.body?.username;
+            if (typeof rawUsername !== "string" || !isAllowedUsername(rawUsername)) {
+               throw new APIError("BAD_REQUEST", {
+                  message: `Username must be ${USERNAME_MIN_LENGTH}-${USERNAME_MAX_LENGTH} characters (lowercase letters, numbers, '-' or '_') and not reserved.`,
+               });
+            }
+         }
+      }),
+   },
+   plugins: [
+      username({
+         displayUsername: false,
+         minUsernameLength: USERNAME_MIN_LENGTH,
+         maxUsernameLength: USERNAME_MAX_LENGTH,
+         usernameNormalization: normalizeUsername,
+         validationOrder: { username: "post-normalization" },
+         usernameValidator: isAllowedUsername,
+      }),
+   ],
 });
