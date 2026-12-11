@@ -45,4 +45,4 @@ The primary objective is to showcase professional full-stack software engineerin
 - **Functionality Before Visual Polish:** Prioritize working end-to-end functionality across core versions first using clean, simple UI. Defer major visual/design upgrades and final UI/UX polish until core features are functional (e.g., V9/V10).
 - **Deep Understanding ("Kyu, Kaha, Kaise, Kya"):** Every file, function, and architecture decision must be understood step-by-step before moving to the next step.
 - **Step-by-Step Collaboration:** AI writes/edits code strictly one small step at a time (never dumping multiple features at once) and explains what changed and why before proceeding to the next step.
-- **Git & GitHub Discipline:** Frequent commits, clean commit messages, and synchronized branches.
+- **Git & GitHub Discipline:** Frequent commits, clean commit messages, synchronized branches, and always update `docs/DEVELOPMENT_LOG.md` with exact commit hashes and branch/push state after committing or pushing so the next session has accurate handover context.

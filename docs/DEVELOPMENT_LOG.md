@@ -26,16 +26,16 @@ This is the project's working memory and daily handover history. Entries are rec
   - Developer reviewed and confirmed understanding of all Step 1–3 files (`schema/auth.ts`, `validations/auth.ts`, `auth.ts`, `auth-client.ts`, `register-form.tsx`, `resend-verification-button.tsx`, `auth/redirect/page.tsx`, `login-form.tsx`, `(auth)/login/page.tsx`, `(auth)/register/page.tsx`).
 
 **Files Created:**
-- `src/app/auth/redirect/page.tsx` *(Local uncommitted on `add-username`)*
+- `src/app/auth/redirect/page.tsx` *(Committed in `f1eb544`)*
 
 **Files Modified:**
-- `src/lib/validations/auth.ts` *(Local uncommitted Step 3 updates on `add-username`)*
-- `src/components/auth/register/register-form.tsx` *(Local uncommitted on `add-username`)*
-- `src/components/auth/shared/resend-verification-button.tsx` *(Local uncommitted on `add-username`)*
-- `src/components/auth/login/login-form.tsx` *(Local uncommitted on `add-username`)*
-- `src/app/(auth)/login/page.tsx` *(Local uncommitted on `add-username`)*
-- `src/app/(auth)/register/page.tsx` *(Local uncommitted on `add-username`)*
-- `docs/PROJECT_CONTEXT.md`, `docs/DATABASE.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`
+- `src/lib/validations/auth.ts` *(Committed in `f1eb544`)*
+- `src/components/auth/register/register-form.tsx` *(Committed in `f1eb544`)*
+- `src/components/auth/shared/resend-verification-button.tsx` *(Committed in `f1eb544`)*
+- `src/components/auth/login/login-form.tsx` *(Committed in `f1eb544`)*
+- `src/app/(auth)/login/page.tsx` *(Committed in `f1eb544`)*
+- `src/app/(auth)/register/page.tsx` *(Committed in `f1eb544`)*
+- `docs/PROJECT_CONTEXT.md`, `docs/DATABASE.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md` *(Committed in `f1eb544`, plus git-status handover sync)*
 
 **Database Changes:**
 - Executed `npx drizzle-kit push` (selected *"No, add the constraint without truncating the table"*): added nullable unique `username` (`text`, `is_nullable: YES`) to `user` in Neon Tokyo PostgreSQL (`[✓] Changes applied`, preserving existing V2 rows).
@@ -48,7 +48,7 @@ This is the project's working memory and daily handover history. Entries are rec
 
 **Current Status:**
 - **Steps 1, 2 & 3 Complete & Understood** on branch `add-username`, and `user.username` is synced on Neon DB.
-- Step 3 code + updated `docs/` are currently in the local working tree on `add-username` (not yet committed).
+- **Git State:** Step 3 code + updated `docs/` committed in `f1eb544` and pushed to `origin/add-username` (followed by this final `docs/` sync recording `f1eb544`).
 
 **Next Session — Exact Starting Point:**
 1. Confirm active branch is `add-username`.
