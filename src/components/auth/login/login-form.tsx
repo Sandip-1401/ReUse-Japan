@@ -5,10 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, Loader2, Mail } from "lucide-react";
+import { AlertCircle, Loader2, User } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
-import { loginSchema, type LoginInput } from "@/lib/validations/auth";
+import {
+   loginSchema,
+   normalizeUsername,
+   type LoginInput,
+} from "@/lib/validations/auth";
 import { AuthCardShell } from "@/components/auth/shared/auth-card-shell";
 import { PasswordInput } from "@/components/auth/shared/password-input";
 import { UnverifiedEmailNotice } from "@/components/auth/login/unverified-email-notice";
@@ -25,7 +29,7 @@ export function LoginForm() {
    const form = useForm<LoginInput>({
       resolver: zodResolver(loginSchema),
       defaultValues: {
-         email: "",
+         identifier: "",
          password: "",
       },
    });
@@ -34,26 +38,46 @@ export function LoginForm() {
       setServerError(null);
       setUnverifiedEmail(null);
 
+      const identifier = values.identifier.trim();
+      const isEmail = identifier.includes("@");
+
       try {
-         const { error } = await authClient.signIn.email({
-            email: values.email,
-            password: values.password,
-         });
+         const { data, error } = isEmail
+            ? await authClient.signIn.email({
+                 email: identifier,
+                 password: values.password,
+              })
+            : await authClient.signIn.username({
+                 username: normalizeUsername(identifier),
+                 password: values.password,
+              });
 
          if (error) {
             const isUnverified =
                error.status === 403 || error.code === "EMAIL_NOT_VERIFIED";
 
             if (isUnverified) {
-               setUnverifiedEmail(values.email);
+               if (isEmail) {
+                  setUnverifiedEmail(identifier);
+               } else {
+                  setServerError(
+                     "Your email is not verified yet. Please check your inbox or sign in with your email address to resend the verification link."
+                  );
+               }
                return;
             }
 
-            setServerError(error.message || "Invalid email or password.");
+            setServerError(
+               error.message || "Invalid email/username or password."
+            );
             return;
          }
 
-         router.push("/");
+         const targetPath = data?.user?.username
+            ? `/${data.user.username}`
+            : "/auth/redirect";
+
+         router.push(targetPath);
          router.refresh();
       } catch {
          setServerError("Network error. Please try again.");
@@ -64,7 +88,7 @@ export function LoginForm() {
       <AuthCardShell
          eyebrow="ログイン • Member sign in"
          title="Welcome back"
-         description="Sign in with your verified email and password."
+         description="Sign in with your verified email or username."
       >
          <div className="space-y-5">
             <form
@@ -83,22 +107,27 @@ export function LoginForm() {
                   <UnverifiedEmailNotice email={unverifiedEmail} />
                )}
 
-               <Field data-invalid={!!form.formState.errors.email}>
-                  <FieldLabel htmlFor="login-email">Email</FieldLabel>
+               <Field data-invalid={!!form.formState.errors.identifier}>
+                  <FieldLabel htmlFor="login-identifier">
+                     Email or username
+                  </FieldLabel>
                   <div className="group relative">
-                     <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-foreground" />
+                     <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-foreground" />
                      <Input
-                        id="login-email"
-                        type="email"
-                        autoComplete="email"
-                        placeholder="taro@example.com"
-                        aria-invalid={!!form.formState.errors.email}
+                        id="login-identifier"
+                        type="text"
+                        autoComplete="username"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        placeholder="taro@example.com or taro_tanaka"
+                        aria-invalid={!!form.formState.errors.identifier}
                         className="h-11 rounded-lg border-input bg-background/80 pl-10 text-sm transition-colors focus-visible:border-foreground/55 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-foreground/10 dark:bg-background/55"
-                        {...form.register("email")}
+                        {...form.register("identifier")}
                      />
                   </div>
-                  {form.formState.errors.email && (
-                     <FieldError errors={[form.formState.errors.email]} />
+                  {form.formState.errors.identifier && (
+                     <FieldError errors={[form.formState.errors.identifier]} />
                   )}
                </Field>
 

@@ -80,12 +80,41 @@ export const usernameSchema = z
 
 export const registerSchema = z.object({
    name: z.string().trim().min(2, "Name must be at least 2 characters").max(50, "Name must be at most 50 characters"),
+   username: usernameSchema,
    email: z.string().trim().email("Please enter a valid email address"),
    password: z.string().min(8, "Password must be at least 8 characters").max(128, "Password must be at most 128 characters"),
 });
 
 export const loginSchema = z.object({
-   email: z.string().trim().email("Please enter a valid email address"),
+   identifier: z
+      .string()
+      .trim()
+      .min(1, "Email or username is required")
+      .superRefine((val, ctx) => {
+         if (!val) return;
+
+         if (val.includes("@")) {
+            if (!z.string().email().safeParse(val).success) {
+               ctx.addIssue({
+                  code: "custom",
+                  message: "Please enter a valid email address",
+               });
+            }
+            return;
+         }
+
+         const normalized = normalizeUsername(val);
+         if (
+            normalized.length < USERNAME_MIN_LENGTH ||
+            normalized.length > USERNAME_MAX_LENGTH ||
+            !USERNAME_REGEX.test(normalized)
+         ) {
+            ctx.addIssue({
+               code: "custom",
+               message: `Enter a valid email or username (${USERNAME_MIN_LENGTH}-${USERNAME_MAX_LENGTH} chars: letters, numbers, '-' or '_')`,
+            });
+         }
+      }),
    password: z.string().min(1, "Password is required"),
 });
 

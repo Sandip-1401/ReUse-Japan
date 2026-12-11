@@ -33,7 +33,7 @@ export function ResendVerificationButton({
       try {
          const { error } = await authClient.sendVerificationEmail({
             email,
-            callbackURL: "/",
+            callbackURL: "/auth/redirect",
          });
 
          if (error) {

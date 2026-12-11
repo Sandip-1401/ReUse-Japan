@@ -4,6 +4,61 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-12
+
+**Version:** Username Auth & Personal Home Routing (`add-username` branch)  
+**Feature:** Step 3 Complete & Understood (Sign Up, Email/Username Login, Redirects) + Neon DB `user.username` Sync  
+**Objective:** Complete Step 3 across validation schemas, registration with live username availability checking, `/auth/redirect`, Email-or-Username login, and auth route guards; sync `user.username` to Neon DB; and confirm developer understanding across all Step 1–3 files before building Step 4 (`/[username]`).
+
+**Work Completed:**
+- **Step 3 — Part 1 (`src/lib/validations/auth.ts`):**
+  - Added `username: usernameSchema` to `registerSchema`.
+  - Replaced `loginSchema.email` with `identifier` using `.superRefine` to validate either an email address (when `@` is present) or a normalized username (`3–30` chars matching `USERNAME_REGEX`).
+- **Step 3 — Part 2 (`src/components/auth/register/register-form.tsx`, `src/components/auth/shared/resend-verification-button.tsx`):**
+  - Added the `Username` `<Field>` with `AtSign` icon, 400ms debounced `authClient.isUsernameAvailable` live check (`checking | available | taken | error`), stale-response guard (`activeAvailability`), `USERNAME_IS_ALREADY_TAKEN` field error mapping, and `callbackURL: "/auth/redirect"` on `authClient.signUp.email`.
+  - Updated `callbackURL` from `"/"` to `"/auth/redirect"` in `ResendVerificationButton`.
+- **Step 3 — Part 3 (`src/app/auth/redirect/page.tsx`):**
+  - Created Server Component reading `auth.api.getSession({ headers: await headers() })`: redirects unauthenticated visitors to `/login`, users with `session.user.username` to `/${session.user.username}`, and legacy V2 accounts without `username` safely to `/`.
+- **Step 3 — Part 4 (`src/components/auth/login/login-form.tsx`, `src/app/(auth)/login/page.tsx`, `src/app/(auth)/register/page.tsx`):**
+  - Updated `LoginForm` input to **"Email or username"** (`type="text"`), branching between `authClient.signIn.email` (when `identifier.includes("@")`) and `authClient.signIn.username` (`normalizeUsername(identifier)`), handling `EMAIL_NOT_VERIFIED` safely without passing a raw username to `ResendVerificationButton`, and redirecting post-login to `/${data.user.username}` (with `/auth/redirect` fallback).
+  - Updated server session guards in `src/app/(auth)/login/page.tsx` and `src/app/(auth)/register/page.tsx` to redirect authenticated users to `/${session.user.username}` (or `/`).
+- **Developer Understanding & Verification:**
+  - Developer reviewed and confirmed understanding of all Step 1–3 files (`schema/auth.ts`, `validations/auth.ts`, `auth.ts`, `auth-client.ts`, `register-form.tsx`, `resend-verification-button.tsx`, `auth/redirect/page.tsx`, `login-form.tsx`, `(auth)/login/page.tsx`, `(auth)/register/page.tsx`).
+
+**Files Created:**
+- `src/app/auth/redirect/page.tsx` *(Local uncommitted on `add-username`)*
+
+**Files Modified:**
+- `src/lib/validations/auth.ts` *(Local uncommitted Step 3 updates on `add-username`)*
+- `src/components/auth/register/register-form.tsx` *(Local uncommitted on `add-username`)*
+- `src/components/auth/shared/resend-verification-button.tsx` *(Local uncommitted on `add-username`)*
+- `src/components/auth/login/login-form.tsx` *(Local uncommitted on `add-username`)*
+- `src/app/(auth)/login/page.tsx` *(Local uncommitted on `add-username`)*
+- `src/app/(auth)/register/page.tsx` *(Local uncommitted on `add-username`)*
+- `docs/PROJECT_CONTEXT.md`, `docs/DATABASE.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`
+
+**Database Changes:**
+- Executed `npx drizzle-kit push` (selected *"No, add the constraint without truncating the table"*): added nullable unique `username` (`text`, `is_nullable: YES`) to `user` in Neon Tokyo PostgreSQL (`[✓] Changes applied`, preserving existing V2 rows).
+
+**Testing:**
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors and 0 warnings.
+- Executed `npm run build`: passed cleanly (`Compiled successfully in 11.7s`, `Finished TypeScript in 10.0s`, `8/8` static pages, `/auth/redirect` listed as `ƒ`).
+- Verified Neon DB column `user.username` exists (`text`, `is_nullable: "YES"`).
+
+**Current Status:**
+- **Steps 1, 2 & 3 Complete & Understood** on branch `add-username`, and `user.username` is synced on Neon DB.
+- Step 3 code + updated `docs/` are currently in the local working tree on `add-username` (not yet committed).
+
+**Next Session — Exact Starting Point:**
+1. Confirm active branch is `add-username`.
+2. Proceed **one small step at a time** (edit + explain *Kya, Kyu, Kaha, Kaise* before moving on) to **Step 4 — Personal Home Route `/[username]`, Landing Page Link & Final Verification**:
+   - **Step 4 — Part 1:** Build `src/app/[username]/page.tsx` (authenticated personal home route: unauthenticated visitors redirect to `/login`; signed-in users visiting someone else's handle redirect to their own `/${session.user.username}`; reuse/extract `SignOutButton` cleanly if helpful).
+   - **Step 4 — Part 2:** Update `src/components/auth/auth-status.tsx` on `/` to add a **"Go to My Home"** link (`/${session.user.username}`) while keeping `/` strictly as the Landing Page.
+   - **Step 4 — Part 3:** Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, test end-to-end in browser (sign up + live availability check → email verification → `/auth/redirect` → `/[username]`, Email login, Username login, mismatched `/[other]` redirect), sync final `docs/`, and commit on `add-username`.
+
+---
+
 ### Development Session — 2026-12-11
 
 **Version:** Username Auth & Personal Home Routing (`add-username` branch)  

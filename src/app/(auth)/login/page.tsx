@@ -38,7 +38,7 @@ export default async function LoginPage() {
    });
 
    if (session) {
-      redirect("/");
+      redirect(session.user.username ? `/${session.user.username}` : "/");
    }
 
    return (

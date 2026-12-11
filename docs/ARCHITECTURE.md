@@ -36,9 +36,9 @@ D:\ReUse-Japan\
 │   ├── app\                      # Next.js App Router root
 │   │   ├── (auth)\               # Route Group for auth pages (/register, /login)
 │   │   │   ├── login\
-│   │   │   │   └── page.tsx      # Server Component (metadata + session redirect + LoginForm)
+│   │   │   │   └── page.tsx      # Server Component (metadata + /[username] session redirect + LoginForm)
 │   │   │   ├── register\
-│   │   │   │   └── page.tsx      # Server Component (metadata + session redirect + RegisterForm)
+│   │   │   │   └── page.tsx      # Server Component (metadata + /[username] session redirect + RegisterForm)
 │   │   │   └── layout.tsx        # Minimal auth route group wrapper (delegates split layout to AuthSplitShell)
 │   │   ├── api\
 │   │   │   ├── auth\
@@ -47,6 +47,9 @@ D:\ReUse-Japan\
 │   │   │   └── uploads\
 │   │   │       └── signature\
 │   │   │           └── route.ts  # Authenticated Cloudinary signed upload endpoint (POST)
+│   │   ├── auth\
+│   │   │   └── redirect\
+│   │   │       └── page.tsx      # Post-auth Server Component redirecting signed-in users to /[username]
 │   │   ├── favicon.ico
 │   │   ├── globals.css           # Tailwind CSS v4 & Sumi Dark / Washi Light + Akane Vermilion theme tokens
 │   │   ├── layout.tsx            # Root layout, default dark theme class & ReUse Japan metadata
@@ -54,11 +57,11 @@ D:\ReUse-Japan\
 │   ├── components\
 │   │   ├── auth\                 # Auth feature components (grouped by page/shared)
 │   │   │   ├── login\
-│   │   │   │   ├── login-form.tsx             # Login form (react-hook-form + zod + UnverifiedEmailNotice)
+│   │   │   │   ├── login-form.tsx             # Login form (Email or username + UnverifiedEmailNotice)
 │   │   │   │   └── unverified-email-notice.tsx # Login 403 unverified alert + resend button wrapper
 │   │   │   ├── register\
 │   │   │   │   ├── check-email-card.tsx       # Post-signup "Check your email" confirmation card
-│   │   │   │   └── register-form.tsx          # Register form (react-hook-form + zod + password strength meter)
+│   │   │   │   └── register-form.tsx          # Register form (username + live availability check + password meter)
 │   │   │   ├── shared\
 │   │   │   │   ├── auth-card-shell.tsx        # Minimalist form header with Noren 3-panel divider
 │   │   │   │   ├── auth-split-shell.tsx       # Full-bleed 50/50 Sumi & Washi split layout + mobile Japanese banner
@@ -78,7 +81,7 @@ D:\ReUse-Japan\
 │   │   └── theme-toggle.tsx      # Client Sumi Dark / Washi Light theme switcher
 │   ├── db\                       # Database layer
 │   │   ├── schema\
-│   │   │   ├── auth.ts           # Auth tables (user [+username in schema, pending DB push], session, account, verification)
+│   │   │   ├── auth.ts           # Auth tables (user [+username synced on Neon], session, account, verification)
 │   │   │   ├── products.ts       # V3 schema (categories, products, product_images) — synced on Neon
 │   │   │   └── index.ts          # Schema barrel export (auth + products)
 │   │   ├── index.ts              # Drizzle client instance (Neon HTTP driver)
@@ -111,7 +114,8 @@ D:\ReUse-Japan\
 - `src/lib/auth.ts`: Server-only authentication engine (handles hashing, tokens, `requireEmailVerification`, `sendVerificationEmail` via `sendEmail`, Better Auth `username` plugin with `displayUsername: false`, `hooks.before` mandatory username check on `/sign-up/email`, DB writes, and server session lookups via `auth.api.getSession`).
 - `src/lib/email.ts`: Server-only email delivery helper using `nodemailer` (Gmail SMTP when `SMTP_USER` and `SMTP_PASS` are configured, otherwise terminal console fallback).
 - `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints (including Better Auth `username` endpoints `/api/auth/is-username-available` and `/api/auth/sign-in/username`).
-- `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/` (pending Step 3 update to redirect to `/[username]`).
+- `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/${session.user.username}` (or `/` fallback for legacy accounts without a username).
+- `src/app/auth/redirect/page.tsx`: Server Component reading `auth.api.getSession` after email verification/sign-in and redirecting unauthenticated requests to `/login` or signed-in users to `/${session.user.username}` (with `/` fallback).
 - `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient` configured with `usernameClient({ displayUsername: false })` and `inferAdditionalFields<typeof auth>()`).
 - `src/components/auth/*` (excluding server-compatible layout wrappers `auth-split-shell.tsx` and `auth-card-shell.tsx`): Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows) and reactive session state (`AuthStatus`).
 - `src/components/theme-toggle.tsx`: Client Component (`"use client"`) syncing and toggling the `dark` root class via `localStorage` (`reuse-theme`).
@@ -129,5 +133,5 @@ D:\ReUse-Japan\
 ## 4. Backend & Data Layer Status
 - **PostgreSQL Database:** Live on Neon Tokyo Cloud.
 - **Tables Synced (Neon Live DB):** `user`, `session`, `account`, `verification`, `categories` (seeded with 7 default marketplace categories), `products`, `product_images`.
-- **Auth Routes Active:** `/api/auth/*` (Better Auth), `/register`, `/login`.
+- **Auth Routes Active:** `/api/auth/*` (Better Auth), `/register`, `/login`, `/auth/redirect`.
 - **Upload Routes Active:** `POST /api/uploads/signature` (authenticated Cloudinary signed upload endpoint).

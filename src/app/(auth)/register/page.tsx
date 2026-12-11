@@ -39,7 +39,7 @@ export default async function RegisterPage() {
    });
 
    if (session) {
-      redirect("/");
+      redirect(session.user.username ? `/${session.user.username}` : "/");
    }
 
    return (

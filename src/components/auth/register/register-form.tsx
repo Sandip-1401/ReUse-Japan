@@ -1,29 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, CheckCircle2, Loader2, Mail, User } from "lucide-react";
+import { AlertCircle, AtSign, CheckCircle2, Loader2, Mail, User } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
-import { RegisterInput, registerSchema } from "@/lib/validations/auth";
+import {
+   isAllowedUsername,
+   normalizeUsername,
+   RegisterInput,
+   registerSchema,
+} from "@/lib/validations/auth";
 import { CheckEmailCard } from "@/components/auth/register/check-email-card";
 import { AuthCardShell } from "@/components/auth/shared/auth-card-shell";
 import { PasswordInput } from "@/components/auth/shared/password-input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+
+type UsernameAvailability = {
+   username: string;
+   status: "checking" | "available" | "taken" | "error";
+};
 
 export function RegisterForm() {
    const [serverError, setServerError] = useState<string | null>(null);
    const [verificationEmail, setVerificationEmail] = useState<string | null>(null);
+   const [availability, setAvailability] = useState<UsernameAvailability | null>(null);
 
    const form = useForm<RegisterInput>({
       resolver: zodResolver(registerSchema),
       defaultValues: {
          name: "",
+         username: "",
          email: "",
          password: "",
       },
@@ -31,6 +43,53 @@ export function RegisterForm() {
 
    // eslint-disable-next-line react-hooks/incompatible-library
    const passwordValue = form.watch("password");
+   const usernameValue = form.watch("username");
+   const normalizedUsername = normalizeUsername(usernameValue);
+   const canCheckUsername = isAllowedUsername(normalizedUsername);
+
+   useEffect(() => {
+      if (!canCheckUsername) {
+         return;
+      }
+
+      let cancelled = false;
+      const timer = setTimeout(async () => {
+         setAvailability({ username: normalizedUsername, status: "checking" });
+
+         try {
+            const { data, error } = await authClient.isUsernameAvailable({
+               username: normalizedUsername,
+            });
+
+            if (cancelled) return;
+
+            if (error || !data) {
+               setAvailability({ username: normalizedUsername, status: "error" });
+               return;
+            }
+
+            setAvailability({
+               username: normalizedUsername,
+               status: data.available ? "available" : "taken",
+            });
+         } catch {
+            if (!cancelled) {
+               setAvailability({ username: normalizedUsername, status: "error" });
+            }
+         }
+      }, 400);
+
+      return () => {
+         cancelled = true;
+         clearTimeout(timer);
+      };
+   }, [canCheckUsername, normalizedUsername]);
+
+   const activeAvailability =
+      canCheckUsername && availability?.username === normalizedUsername
+         ? availability.status
+         : null;
+
    const hasMinPasswordLength = passwordValue.length >= 8;
    const hasMixedChars = /[A-Z]/.test(passwordValue) && /[0-9]/.test(passwordValue);
    const passwordStrength = !passwordValue
@@ -44,15 +103,30 @@ export function RegisterForm() {
    const onSubmit = async (values: RegisterInput) => {
       setServerError(null);
 
+      if (activeAvailability === "taken") {
+         form.setError("username", {
+            message: "This username is already taken",
+         });
+         return;
+      }
+
       try {
          const { error } = await authClient.signUp.email({
             name: values.name,
+            username: values.username,
             email: values.email,
             password: values.password,
-            callbackURL: "/",
+            callbackURL: "/auth/redirect",
          });
 
          if (error) {
+            if (error.code === "USERNAME_IS_ALREADY_TAKEN") {
+               form.setError("username", {
+                  message: error.message || "This username is already taken",
+               });
+               return;
+            }
+
             setServerError(error.message || "Registration failed. Please try again.");
             return;
          }
@@ -102,6 +176,74 @@ export function RegisterForm() {
                   </div>
                   {form.formState.errors.name && (
                      <FieldError errors={[form.formState.errors.name]} />
+                  )}
+               </Field>
+
+               <Field
+                  data-invalid={
+                     !!form.formState.errors.username ||
+                     activeAvailability === "taken"
+                  }
+               >
+                  <FieldLabel htmlFor="register-username">Username</FieldLabel>
+                  <div className="group relative">
+                     <AtSign className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-foreground" />
+                     <Input
+                        id="register-username"
+                        type="text"
+                        autoComplete="username"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        placeholder="taro_tanaka"
+                        aria-invalid={
+                           !!form.formState.errors.username ||
+                           activeAvailability === "taken"
+                        }
+                        className="h-11 rounded-lg border-input bg-background/80 pr-10 pl-10 text-sm transition-colors focus-visible:border-foreground/55 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-foreground/10 dark:bg-background/55"
+                        {...form.register("username")}
+                     />
+                     {activeAvailability === "checking" && (
+                        <Loader2
+                           aria-hidden="true"
+                           className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground"
+                        />
+                     )}
+                     {activeAvailability === "available" && (
+                        <CheckCircle2
+                           aria-hidden="true"
+                           className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-400"
+                        />
+                     )}
+                     {activeAvailability === "taken" && (
+                        <AlertCircle
+                           aria-hidden="true"
+                           className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-destructive"
+                        />
+                     )}
+                  </div>
+                  {form.formState.errors.username ? (
+                     <FieldError errors={[form.formState.errors.username]} />
+                  ) : activeAvailability === "checking" ? (
+                     <FieldDescription className="text-xs">
+                        Checking availability...
+                     </FieldDescription>
+                  ) : activeAvailability === "available" ? (
+                     <p className="text-xs text-emerald-700 dark:text-emerald-400">
+                        Available — your home will be /{normalizedUsername}
+                     </p>
+                  ) : activeAvailability === "taken" ? (
+                     <p role="alert" className="text-xs text-destructive">
+                        This username is already taken
+                     </p>
+                  ) : activeAvailability === "error" ? (
+                     <FieldDescription className="text-xs">
+                        Could not check availability right now — we&apos;ll verify on submit.
+                     </FieldDescription>
+                  ) : (
+                     <FieldDescription className="text-xs">
+                        3–30 chars: lowercase letters, numbers, &apos;-&apos; or &apos;_&apos;.
+                     </FieldDescription>
                   )}
                </Field>
 

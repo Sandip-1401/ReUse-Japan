@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** Username Auth & Personal Home Routing (`add-username` branch — Step 1 schema/validation complete & understood; Step 2 `src/lib/auth.ts` & `src/lib/auth-client.ts` code written, walkthrough still pending [`auth.ts` partially remaining, `auth-client.ts` completely pending]; Step 3 forms/redirects & Step 4 `/[username]` home + DB push next; `/` stays Landing Page)  
+**Current Version:** Username Auth & Personal Home Routing (`add-username` branch — Steps 1, 2 & 3 complete & understood, `user.username` pushed to Neon DB; Step 4 `/[username]` personal home route & landing page link next; `/` stays Landing Page)  
 
 ---
 
