@@ -1,28 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Loader2, LogOut } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
-import { Button } from "@/components/ui/button";
+import { SignOutButton } from "@/components/auth/shared/sign-out-button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 export function AuthStatus() {
-   const router = useRouter();
    const { data: session, isPending } = authClient.useSession();
-   const [isSigningOut, setIsSigningOut] = useState(false);
-
-   async function handleSignOut() {
-      setIsSigningOut(true);
-      try {
-         await authClient.signOut();
-         router.refresh();
-      } finally {
-         setIsSigningOut(false);
-      }
-   }
 
    if (isPending) {
       return (
@@ -34,6 +21,8 @@ export function AuthStatus() {
    }
 
    if (session?.user) {
+      const username = session.user.username;
+
       return (
          <Card className="mx-auto max-w-sm border-border bg-card shadow-xs dark:bg-card/90 dark:shadow-none">
             <CardContent className="flex flex-col items-center gap-3 pt-4">
@@ -45,24 +34,30 @@ export function AuthStatus() {
                   <p className="font-semibold text-foreground">
                      {session.user.name}
                   </p>
+                  {username ? (
+                     <p className="font-mono text-xs text-muted-foreground">
+                        @{username}
+                     </p>
+                  ) : null}
                   <p className="text-xs text-muted-foreground">
                      {session.user.email}
                   </p>
                </div>
-               <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handleSignOut}
-                  disabled={isSigningOut}
-               >
-                  {isSigningOut ? (
-                     <Loader2 className="animate-spin" />
-                  ) : (
-                     <LogOut />
-                  )}
-                  {isSigningOut ? "Signing out..." : "Sign Out"}
-               </Button>
+               <div className="flex flex-wrap items-center justify-center gap-2">
+                  {username ? (
+                     <Link
+                        href={`/${username}`}
+                        className={buttonVariants({
+                           variant: "vermilion",
+                           size: "sm",
+                        })}
+                     >
+                        Go to My Home
+                        <ArrowRight />
+                     </Link>
+                  ) : null}
+                  <SignOutButton />
+               </div>
             </CardContent>
          </Card>
       );

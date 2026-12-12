@@ -7,8 +7,8 @@ This is the project's working memory and daily handover history. Entries are rec
 ### Development Session — 2026-12-13
 
 **Version:** Username Auth & Personal Home Routing (`add-username` branch)  
-**Feature:** Step 4 — Part 1 Complete & Understood (`SignOutButton` + `/[username]` Personal Home Route)  
-**Objective:** Implement the authenticated personal home route `/[username]` with session/handle ownership guards and extract a reusable `SignOutButton` component before updating `/` (`auth-status.tsx`).
+**Feature:** Step 4 — Parts 1 & 2 Complete & Understood (`SignOutButton`, `/[username]`, Landing Page Home Link) + Build Verification  
+**Objective:** Implement the authenticated personal home route `/[username]` with session/handle ownership guards, extract a reusable `SignOutButton`, add the **"Go to My Home"** link on `/`, and verify `tsc`, `eslint`, and `next build`.
 
 **Work Completed:**
 - **Step 4 — Part 1 (`src/components/auth/shared/sign-out-button.tsx`, `src/app/[username]/page.tsx`):**
@@ -18,30 +18,34 @@ This is the project's working memory and daily handover history. Entries are rec
     - Legacy accounts without `session.user.username` redirect safely to `/`.
     - Normalized handle comparison (`normalizeUsername(username) !== ownUsername || username !== ownUsername`) redirects mismatched or non-canonical casing requests to `/${ownUsername}`.
     - Renders the Sumi & Washi personal home UI (`AsanohaBackdrop`, `BrandLogo`, `@username` badge, `ThemeToggle`, `SignOutButton redirectTo="/login"`, verified status pill, account identity cards, and link back to `/`).
+- **Step 4 — Part 2 (`src/components/auth/auth-status.tsx`):**
+  - Updated `AuthStatus` to display `@username`, render a vermilion **"Go to My Home"** link (`/${session.user.username}`) only when `session.user.username` exists (keeping `/` strictly as the Landing Page), and reuse `<SignOutButton />` instead of duplicate sign-out state/logic.
 - **Developer Understanding:**
-  - Developer reviewed and confirmed understanding of both `src/components/auth/shared/sign-out-button.tsx` and `src/app/[username]/page.tsx`.
+  - Developer reviewed and confirmed understanding of `sign-out-button.tsx`, `src/app/[username]/page.tsx`, and `src/components/auth/auth-status.tsx`.
 
 **Files Created:**
 - `src/components/auth/shared/sign-out-button.tsx` *(Committed in `bf2637f`)*
 - `src/app/[username]/page.tsx` *(Committed in `bf2637f`)*
 
 **Files Modified:**
+- `src/components/auth/auth-status.tsx` *(Local WIP on `add-username`, developer handling git commit)*
 - `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`
 
 **Database Changes:**
 - None.
 
 **Testing:**
-- Executed `npx next typegen` + `npx tsc --noEmit`: passed with 0 errors.
-- `npm run lint`, `npm run build`, and live browser E2E testing pending Step 4 — Parts 2 & 3.
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors and 0 warnings.
+- Executed `npm run build`: passed cleanly (`Compiled successfully in 12.2s`, `Finished TypeScript in 13.9s`, `8/8` static pages, `/[username]` listed as `ƒ`).
+- Live browser E2E testing pending (sign up + live availability check → email verification → `/auth/redirect` → `/[username]`, Email login, Username login, mismatched `/[other]` redirect, and **"Go to My Home"** link from `/`).
 
 **Current Status:**
-- **Step 4 — Part 1 Complete & Understood** on branch `add-username`.
-- **Git State:** Step 4 — Part 1 + docs committed locally on `add-username` in `bf2637f` (`origin/add-username` currently at `8a68a5f`, pending push; `DEVELOPMENT_LOG.md` synced with `bf2637f`).
+- **Step 4 — Parts 1 & 2 Complete & Understood** on branch `add-username`; `tsc`, `lint`, and `build` all pass.
+- **Git State:** `bf2637f` committed locally on `add-username` (`origin/add-username` at `8a68a5f`); developer is committing Step 4 — Part 2 (`auth-status.tsx`) + updated `docs/` and pushing `add-username`.
 
 **Next Exact Step:**
-- **Step 4 — Part 2:** Update `src/components/auth/auth-status.tsx` on `/` to add a **"Go to My Home"** link (`/${session.user.username}`, with fallback) and reuse `SignOutButton` while keeping `/` strictly as the Landing Page.
-- **Step 4 — Part 3:** Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, test end-to-end in browser, and sync final `docs/`.
+- Run `npm run dev` and verify all username auth & personal home flows end-to-end in the browser, record test results in `docs/DEVELOPMENT_LOG.md`, and merge `add-username` into `main` (per GitHub Flow) before resuming V3 Step 3 (Product Image Upload & Listing CRUD).
 
 ---
 

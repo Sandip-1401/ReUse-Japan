@@ -70,7 +70,7 @@ D:\ReUse-Japan\
 │   │   │   │   ├── password-input.tsx         # Reusable password input with show/hide toggle
 │   │   │   │   ├── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
 │   │   │   │   └── sign-out-button.tsx        # Reusable Better Auth sign-out button with optional redirect
-│   │   │   └── auth-status.tsx                # Home `/` session status, Sign In/Register links & Sign Out button
+│   │   │   └── auth-status.tsx                # Home `/` session status, @username, "Go to My Home" link & SignOutButton
 │   │   ├── ui\                   # shadcn/ui primitives (base-nova)
 │   │   │   ├── alert.tsx
 │   │   │   ├── button.tsx
