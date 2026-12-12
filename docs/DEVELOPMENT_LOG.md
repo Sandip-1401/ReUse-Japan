@@ -4,6 +4,47 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-13
+
+**Version:** Username Auth & Personal Home Routing (`add-username` branch)  
+**Feature:** Step 4 — Part 1 Complete & Understood (`SignOutButton` + `/[username]` Personal Home Route)  
+**Objective:** Implement the authenticated personal home route `/[username]` with session/handle ownership guards and extract a reusable `SignOutButton` component before updating `/` (`auth-status.tsx`).
+
+**Work Completed:**
+- **Step 4 — Part 1 (`src/components/auth/shared/sign-out-button.tsx`, `src/app/[username]/page.tsx`):**
+  - Created `SignOutButton` (`"use client"`) wrapping `authClient.signOut()`, loading state, optional `redirectTo` (`router.replace(redirectTo)`), and `router.refresh()`.
+  - Created `src/app/[username]/page.tsx` as an authenticated Server Component reading `auth.api.getSession({ headers: await headers() })`:
+    - Unauthenticated visitors redirect to `/login`.
+    - Legacy accounts without `session.user.username` redirect safely to `/`.
+    - Normalized handle comparison (`normalizeUsername(username) !== ownUsername || username !== ownUsername`) redirects mismatched or non-canonical casing requests to `/${ownUsername}`.
+    - Renders the Sumi & Washi personal home UI (`AsanohaBackdrop`, `BrandLogo`, `@username` badge, `ThemeToggle`, `SignOutButton redirectTo="/login"`, verified status pill, account identity cards, and link back to `/`).
+- **Developer Understanding:**
+  - Developer reviewed and confirmed understanding of both `src/components/auth/shared/sign-out-button.tsx` and `src/app/[username]/page.tsx`.
+
+**Files Created:**
+- `src/components/auth/shared/sign-out-button.tsx` *(Local WIP on `add-username`, developer handling git commit)*
+- `src/app/[username]/page.tsx` *(Local WIP on `add-username`, developer handling git commit)*
+
+**Files Modified:**
+- `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`
+
+**Database Changes:**
+- None.
+
+**Testing:**
+- Executed `npx next typegen` + `npx tsc --noEmit`: passed with 0 errors.
+- `npm run lint`, `npm run build`, and live browser E2E testing pending Step 4 — Parts 2 & 3.
+
+**Current Status:**
+- **Step 4 — Part 1 Complete & Understood** on branch `add-username`.
+- **Git State:** Developer is committing Step 4 — Part 1 + updated `docs/` on `add-username`.
+
+**Next Exact Step:**
+- **Step 4 — Part 2:** Update `src/components/auth/auth-status.tsx` on `/` to add a **"Go to My Home"** link (`/${session.user.username}`, with fallback) and reuse `SignOutButton` while keeping `/` strictly as the Landing Page.
+- **Step 4 — Part 3:** Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, test end-to-end in browser, and sync final `docs/`.
+
+---
+
 ### Development Session — 2026-12-12
 
 **Version:** Username Auth & Personal Home Routing (`add-username` branch)  

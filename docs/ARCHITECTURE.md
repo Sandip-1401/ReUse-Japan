@@ -34,6 +34,8 @@ D:\ReUse-Japan\
 ├── public\                       # Static assets
 ├── src\
 │   ├── app\                      # Next.js App Router root
+│   │   ├── [username]\
+│   │   │   └── page.tsx          # Authenticated personal home route (session & handle ownership guard)
 │   │   ├── (auth)\               # Route Group for auth pages (/register, /login)
 │   │   │   ├── login\
 │   │   │   │   └── page.tsx      # Server Component (metadata + /[username] session redirect + LoginForm)
@@ -66,7 +68,8 @@ D:\ReUse-Japan\
 │   │   │   │   ├── auth-card-shell.tsx        # Minimalist form header with Noren 3-panel divider
 │   │   │   │   ├── auth-split-shell.tsx       # Full-bleed 50/50 Sumi & Washi split layout + mobile Japanese banner
 │   │   │   │   ├── password-input.tsx         # Reusable password input with show/hide toggle
-│   │   │   │   └── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
+│   │   │   │   ├── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
+│   │   │   │   └── sign-out-button.tsx        # Reusable Better Auth sign-out button with optional redirect
 │   │   │   └── auth-status.tsx                # Home `/` session status, Sign In/Register links & Sign Out button
 │   │   ├── ui\                   # shadcn/ui primitives (base-nova)
 │   │   │   ├── alert.tsx
@@ -116,8 +119,9 @@ D:\ReUse-Japan\
 - `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints (including Better Auth `username` endpoints `/api/auth/is-username-available` and `/api/auth/sign-in/username`).
 - `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/${session.user.username}` (or `/` fallback for legacy accounts without a username).
 - `src/app/auth/redirect/page.tsx`: Server Component reading `auth.api.getSession` after email verification/sign-in and redirecting unauthenticated requests to `/login` or signed-in users to `/${session.user.username}` (with `/` fallback).
+- `src/app/[username]/page.tsx`: Authenticated Server Component personal home route reading `auth.api.getSession`, redirecting unauthenticated visitors to `/login`, legacy accounts without `username` to `/`, and mismatched/non-canonical handles to `/${session.user.username}`.
 - `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient` configured with `usernameClient({ displayUsername: false })` and `inferAdditionalFields<typeof auth>()`).
-- `src/components/auth/*` (excluding server-compatible layout wrappers `auth-split-shell.tsx` and `auth-card-shell.tsx`): Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows) and reactive session state (`AuthStatus`).
+- `src/components/auth/*` (excluding server-compatible layout wrappers `auth-split-shell.tsx` and `auth-card-shell.tsx`): Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows), reusable `SignOutButton`, and reactive session state (`AuthStatus`).
 - `src/components/theme-toggle.tsx`: Client Component (`"use client"`) syncing and toggling the `dark` root class via `localStorage` (`reuse-theme`).
 - `src/components/asanoha-backdrop.tsx`: Pure presentational SVG backdrop component usable in both Server and Client components.
 - `src/lib/validations/auth.ts`: Isomorphic Zod validation schemas and username rules (`USERNAME_MIN_LENGTH`, `USERNAME_MAX_LENGTH`, `USERNAME_REGEX`, `RESERVED_USERNAMES`, `normalizeUsername`, `isAllowedUsername`, `usernameSchema`, `registerSchema`, `loginSchema`) shared across client forms and Better Auth server hooks.
@@ -133,5 +137,5 @@ D:\ReUse-Japan\
 ## 4. Backend & Data Layer Status
 - **PostgreSQL Database:** Live on Neon Tokyo Cloud.
 - **Tables Synced (Neon Live DB):** `user`, `session`, `account`, `verification`, `categories` (seeded with 7 default marketplace categories), `products`, `product_images`.
-- **Auth Routes Active:** `/api/auth/*` (Better Auth), `/register`, `/login`, `/auth/redirect`.
+- **Auth Routes Active:** `/api/auth/*` (Better Auth), `/register`, `/login`, `/auth/redirect`, `/[username]` (authenticated personal home).
 - **Upload Routes Active:** `POST /api/uploads/signature` (authenticated Cloudinary signed upload endpoint).
