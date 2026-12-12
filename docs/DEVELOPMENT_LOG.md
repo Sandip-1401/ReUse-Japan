@@ -22,8 +22,8 @@ This is the project's working memory and daily handover history. Entries are rec
   - Developer reviewed and confirmed understanding of both `src/components/auth/shared/sign-out-button.tsx` and `src/app/[username]/page.tsx`.
 
 **Files Created:**
-- `src/components/auth/shared/sign-out-button.tsx` *(Local WIP on `add-username`, developer handling git commit)*
-- `src/app/[username]/page.tsx` *(Local WIP on `add-username`, developer handling git commit)*
+- `src/components/auth/shared/sign-out-button.tsx` *(Committed in `bf2637f`)*
+- `src/app/[username]/page.tsx` *(Committed in `bf2637f`)*
 
 **Files Modified:**
 - `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`
@@ -37,7 +37,7 @@ This is the project's working memory and daily handover history. Entries are rec
 
 **Current Status:**
 - **Step 4 — Part 1 Complete & Understood** on branch `add-username`.
-- **Git State:** Developer is committing Step 4 — Part 1 + updated `docs/` on `add-username`.
+- **Git State:** Step 4 — Part 1 + docs committed locally on `add-username` in `bf2637f` (`origin/add-username` currently at `8a68a5f`, pending push; `DEVELOPMENT_LOG.md` synced with `bf2637f`).
 
 **Next Exact Step:**
 - **Step 4 — Part 2:** Update `src/components/auth/auth-status.tsx` on `/` to add a **"Go to My Home"** link (`/${session.user.username}`, with fallback) and reuse `SignOutButton` while keeping `/` strictly as the Landing Page.
