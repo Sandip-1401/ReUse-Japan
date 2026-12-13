@@ -7,8 +7,8 @@ This is the project's working memory and daily handover history. Entries are rec
 ### Development Session — 2026-12-13
 
 **Version:** Username Auth & Personal Home Routing (`add-username` branch)  
-**Feature:** Step 4 — Parts 1 & 2 Complete & Understood (`SignOutButton`, `/[username]`, Landing Page Home Link) + Build Verification  
-**Objective:** Implement the authenticated personal home route `/[username]` with session/handle ownership guards, extract a reusable `SignOutButton`, add the **"Go to My Home"** link on `/`, and verify `tsc`, `eslint`, and `next build`.
+**Feature:** Step 4 Complete, Understood & E2E Verified (`SignOutButton`, `/[username]`, Landing Page Home Link)  
+**Objective:** Implement the authenticated personal home route `/[username]` with session/handle ownership guards, extract a reusable `SignOutButton`, add the **"Go to My Home"** link on `/`, and verify `tsc`, `eslint`, `next build`, and full browser E2E flows.
 
 **Work Completed:**
 - **Step 4 — Part 1 (`src/components/auth/shared/sign-out-button.tsx`, `src/app/[username]/page.tsx`):**
@@ -28,24 +28,25 @@ This is the project's working memory and daily handover history. Entries are rec
 - `src/app/[username]/page.tsx` *(Committed in `bf2637f`)*
 
 **Files Modified:**
-- `src/components/auth/auth-status.tsx` *(Local WIP on `add-username`, developer handling git commit)*
-- `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md`
+- `src/components/auth/auth-status.tsx` *(Committed in `b56bb69`)*
+- `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_LOG.md` *(Part 1–2 docs committed in `a28f0f0`; Part 3 E2E sync pending developer commit)*
 
 **Database Changes:**
-- None.
+- None (`user.username` already synced on Neon DB in Step 3).
 
 **Testing:**
 - Executed `npx tsc --noEmit`: passed with 0 errors.
 - Executed `npm run lint`: passed with 0 errors and 0 warnings.
 - Executed `npm run build`: passed cleanly (`Compiled successfully in 12.2s`, `Finished TypeScript in 13.9s`, `8/8` static pages, `/[username]` listed as `ƒ`).
-- Live browser E2E testing pending (sign up + live availability check → email verification → `/auth/redirect` → `/[username]`, Email login, Username login, mismatched `/[other]` redirect, and **"Go to My Home"** link from `/`).
+- Executed HTTP smoke check on local server (`http://localhost:3000`): `/` (`200`), `/login` (`200`), `/register` (`200`), `/auth/redirect` (`307 -> /login`), `/testuser123` (`307 -> /login`).
+- Developer completed full live browser E2E verification smoothly (sign up + live username availability check → email verification → `/auth/redirect` → `/[username]`, Email login, Username login, mismatched/non-canonical `/[other]` redirect, Landing Page **"Go to My Home"** link, and Sign Out → `/login`).
 
 **Current Status:**
-- **Step 4 — Parts 1 & 2 Complete & Understood** on branch `add-username`; `tsc`, `lint`, and `build` all pass.
-- **Git State:** `bf2637f` committed locally on `add-username` (`origin/add-username` at `8a68a5f`); developer is committing Step 4 — Part 2 (`auth-status.tsx`) + updated `docs/` and pushing `add-username`.
+- **Steps 1–4 Complete, Understood & E2E Verified** on branch `add-username`.
+- **Git State:** `bf2637f`, `a28f0f0`, and `b56bb69` committed locally on `add-username` (`origin/add-username` currently at `8a68a5f`); final `docs/` E2E update ready to commit, push, and merge into `main`.
 
 **Next Exact Step:**
-- Run `npm run dev` and verify all username auth & personal home flows end-to-end in the browser, record test results in `docs/DEVELOPMENT_LOG.md`, and merge `add-username` into `main` (per GitHub Flow) before resuming V3 Step 3 (Product Image Upload & Listing CRUD).
+- Commit final `docs/` sync on `add-username`, push `origin/add-username`, merge `add-username` → `main` (and sync `feature/v3-product-listings`), then resume **V3 Step 3 — Client Image Upload Component (`CldUploadWidget`) & Product Listing CRUD**.
 
 ---
 
