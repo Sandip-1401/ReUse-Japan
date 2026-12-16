@@ -4,6 +4,172 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-16 (Morning Session Paused — Handover Ready)
+
+**Version:** Reusable App Sidebar & Shell (`sidebar` branch)  
+**Feature:** Incremental Walkthrough — Step 2 Committed (`2dd2deb`) + Step 3 (`sidebar-context.tsx`, Lines 1–29 Understood) + Tool Advisory Rule Added  
+**Objective:** Continue step-by-step developer walkthrough (*Kyu, Kaha, Kaise, Kya*) of the sidebar implementation files on `sidebar`, committing each understood file incrementally before browser verification and merging to `main`.
+
+**Work Completed:**
+- Confirmed `src/lib/navigation/sidebar.ts` committed in `0fe2e5c` and `src/lib/navigation/workspace-nav.ts` committed in `2dd2deb` (pushed to `origin/sidebar`).
+- **File 2 Understood & Committed:** `src/lib/navigation/workspace-nav.ts` (`2dd2deb`).
+- **Rules Updated:** Added the **Proactive Vetted Tool & Library Advisory** rule to `docs/PROJECT_CONTEXT.md` and `docs/PROJECT_MASTER_CONTEXT.md` (proactively suggest genuine, verified, official/trusted ¥0 tools/libraries when genuinely helpful, with honest trade-offs and strict security vetting; never add dependencies without justification and approval).
+- **Technical Concepts Covered (`createContext` vs. `react-redux`):**
+  - Discussed developer's question on using `react-redux` / Redux Toolkit instead of `React.createContext`.
+  - Agreed that while Redux Toolkit is official and technically capable, `createContext` + `useSyncExternalStore` is the better choice for `AppSidebar` because: (1) zero extra dependency/boilerplate for local UI state, (2) component-tree scoping via `SidebarSlotModeProvider` (desktop rail can be collapsed while mobile drawer stays expanded), (3) route isolation (public pages `/`, `/login`, `/register` avoid store overhead), and (4) matches official `shadcn/ui` Sidebar architecture (Redux/Zustand reserved for genuinely global cross-page client state in later versions if needed).
+- **File 3 Walkthrough Partially Completed:**
+  - `src/components/navigation/sidebar-context.tsx` — **Lines 1–29 understood** (`"use client"`, React/Next imports, `SidebarContextValue` type contract).
+  - **Remaining from Line 31 onward (`L31–L319`):** Deep-dive on `createContext` from scratch, `SidebarSlotCollapsedContext`, `useSyncExternalStore` (`localStorage` + `matchMedia`), pathname-tied `mobileState`, keyboard/scroll-lock effects, `useSidebar`, and `SidebarSlotModeProvider` / `useSidebarSlotCollapsed`.
+
+**Developer Understanding & Commit Checklist (`sidebar` branch):**
+1. `[x]` `src/lib/navigation/sidebar.ts` — **Understood & Committed** (`0fe2e5c`, pushed to `origin/sidebar`)
+2. `[x]` `src/lib/navigation/workspace-nav.ts` — **Understood & Committed** (`2dd2deb`, pushed to `origin/sidebar`)
+3. `[ ]` `src/components/navigation/sidebar-context.tsx` — **In Progress (`L1–L29` understood; `L31–L319` + `createContext` lesson pending — DO NOT commit yet)**
+4. `[ ]` `src/components/navigation/sidebar-icon.tsx` — *Pending walkthrough*
+5. `[ ]` `src/components/navigation/sidebar-trigger.tsx` — *Pending walkthrough*
+6. `[ ]` `src/components/navigation/app-sidebar.tsx` — *Pending walkthrough*
+7. `[ ]` `src/components/navigation/sidebar-user-card.tsx` — *Pending walkthrough*
+8. `[ ]` `src/components/navigation/app-shell.tsx` & `src/components/navigation/index.ts` — *Pending walkthrough*
+9. `[ ]` `src/components/brand-logo.tsx` & `src/app/[username]/page.tsx` — *Pending walkthrough*
+
+**Files Modified in This Session (Docs Sync Ready to Commit):**
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PROJECT_CONTEXT.md`
+- `docs/PROJECT_MASTER_CONTEXT.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DECISIONS.md` *(Decision 014 from 2026-12-14)*
+
+**Database Changes:**
+- None.
+
+**Testing:**
+- No new commands run in this session (code unchanged since 2026-12-14 `tsc`/`eslint`/`next build` pass; live browser verification still pending after walkthrough).
+
+**Current Status:**
+- **Branch:** `sidebar` (`2dd2deb` on `origin/sidebar`)
+- **Status:** **In Progress (Half-Done)** — `2/9` sidebar walkthrough items understood & committed (`0fe2e5c`, `2dd2deb`); `sidebar-context.tsx` paused at **Line 29**; docs updated and ready to commit (`sidebar-context.tsx` remains uncommitted until evening walkthrough finishes).
+
+**Next Session — Exact Starting Point:**
+1. Confirm active branch is `sidebar`.
+2. Continue **File 3 (`src/components/navigation/sidebar-context.tsx`)** starting from **Line 31** — **first teach `createContext` clearly from scratch**, then walk through `L31–L319` step-by-step.
+3. Only after `sidebar-context.tsx` is 100% understood, update docs and commit & push `src/components/navigation/sidebar-context.tsx`, then move to **File 4: `src/components/navigation/sidebar-icon.tsx`**.
+
+---
+
+### Development Session — 2026-12-15 (In Progress)
+
+**Version:** Reusable App Sidebar & Shell (`sidebar` branch)  
+**Feature:** Incremental Walkthrough — Step 1 (`src/lib/navigation/sidebar.ts` Understood)  
+**Objective:** Complete step-by-step developer walkthrough (*Kyu, Kaha, Kaise, Kya*) of the 9 sidebar implementation files on `sidebar` and commit each understood file incrementally before browser verification and merging to `main`.
+
+**Work Completed:**
+- **File 1 Understood:** Developer walked through and confirmed understanding of `src/lib/navigation/sidebar.ts` (`BuiltInSidebarIconKey`, `SidebarIconKey`, `SidebarNavItem<TRole>`, `SidebarSection<TRole>`, `hasRoleAccess`, `filterNavItem`, `filterSidebarSections`, `isSidebarLinkActive`, `isSidebarItemActive`).
+
+**Developer Understanding & Commit Checklist (`sidebar` branch):**
+1. `[x]` `src/lib/navigation/sidebar.ts` — **Understood** *(ready for developer to stage, commit & push)*
+2. `[ ]` `src/lib/navigation/workspace-nav.ts` — *Pending walkthrough*
+3. `[ ]` `src/components/navigation/sidebar-context.tsx` — *Pending walkthrough*
+4. `[ ]` `src/components/navigation/sidebar-icon.tsx` — *Pending walkthrough*
+5. `[ ]` `src/components/navigation/sidebar-trigger.tsx` — *Pending walkthrough*
+6. `[ ]` `src/components/navigation/app-sidebar.tsx` — *Pending walkthrough*
+7. `[ ]` `src/components/navigation/sidebar-user-card.tsx` — *Pending walkthrough*
+8. `[ ]` `src/components/navigation/app-shell.tsx` & `src/components/navigation/index.ts` — *Pending walkthrough*
+9. `[ ]` `src/components/brand-logo.tsx` & `src/app/[username]/page.tsx` — *Pending walkthrough*
+
+**Files Modified in This Session:**
+- `docs/DEVELOPMENT_LOG.md`, `docs/PROJECT_CONTEXT.md`, `docs/PROJECT_MASTER_CONTEXT.md`, `docs/ARCHITECTURE.md`
+
+**Database Changes:**
+- None.
+
+**Testing:**
+- No new commands run in this session yet (code unchanged since 2026-12-14 `tsc`/`eslint`/`next build` pass; live browser verification still pending after walkthrough).
+
+**Current Status:**
+- **Branch:** `sidebar`
+- **Status:** **In Progress (Half-Done)** — `1/9` sidebar walkthrough items understood (`src/lib/navigation/sidebar.ts`); remaining `8` items + live browser verification pending.
+
+**Next Session / Immediate Next Step:**
+1. Developer commits & pushes `src/lib/navigation/sidebar.ts` (and docs if desired) on `sidebar`.
+2. Continue walkthrough with **File 2: `src/lib/navigation/workspace-nav.ts`**.
+
+---
+
+### Development Session — 2026-12-14
+
+**Version:** Reusable App Sidebar & Shell (`sidebar` branch)  
+**Feature:** Half-Done (Code Built & Build-Verified; Developer Walkthrough & Understanding Pending)  
+**Objective:** Build a zero-hardcoding, generic, role-aware, fully responsive (mobile slide-over drawer + desktop collapsible rail) sidebar system (`AppSidebar` + `AppShell`) and integrate it into `/[username]`, then pause for step-by-step developer understanding before committing or moving to the next feature.
+
+**Work Completed (Code Written & Verified):**
+- **Step 1 — Navigation Types & Role Engine (`src/lib/navigation/sidebar.ts`, `src/lib/navigation/workspace-nav.ts`):**
+  - Defined generic `SidebarNavItem<TRole>`, `SidebarSection<TRole>`, `BuiltInSidebarIconKey`, and extensible `SidebarIconKey` (`BuiltInSidebarIconKey | (string & {})`) using serializable icon keys so Server Components can safely pass nav configs to Client Components.
+  - Implemented `filterSidebarSections(sections, activeRole)` (filters sections, items, and nested children for any arbitrary role string(s) without hardcoding specific role names), `isSidebarLinkActive`, and `isSidebarItemActive`.
+  - Created `createWorkspaceNavigation({ username, extraSections })` to compose `/[username]` and `/` workspace links dynamically without hardcoding routes inside UI components.
+- **Step 2 — Responsive & Collapsible Sidebar Primitives (`src/components/navigation/`):**
+  - `src/components/navigation/sidebar-context.tsx`: `SidebarProvider` (`useSyncExternalStore`-based `localStorage` persistence + `matchMedia` mobile breakpoint detection, `Ctrl/Cmd + B` shortcut, `Escape`/backdrop close, body scroll lock, pathname-tied mobile drawer auto-close) + `useSidebar`, `SidebarSlotModeProvider`, and `useSidebarSlotCollapsed`.
+  - `src/components/navigation/sidebar-icon.tsx`: Maps serializable icon keys to `lucide-react` icons with optional `iconRegistry` overrides.
+  - `src/components/navigation/sidebar-trigger.tsx`: Accessible `SidebarTrigger` (`auto`, `mobile`, or `desktop` mode).
+  - `src/components/navigation/app-sidebar.tsx`: `AppSidebar<TRole>` with desktop collapsible rail (`w-64` ↔ `w-[72px]`), vermilion active accent bar, expandable nested `children` sub-menus, `@base-ui/react/tooltip` popups for collapsed leaf items, `@base-ui/react/popover` menus for collapsed parent groups, and mobile slide-over drawer (`role="dialog"`, `aria-modal="true"`, `inert` when closed, always expanded).
+- **Step 3 — Composable App Shell & Slot Components (`src/components/navigation/`, `src/components/brand-logo.tsx`):**
+  - `src/components/navigation/app-shell.tsx`: `AppShell<TRole>` layout wrapper combining `SidebarProvider`, `AppSidebar`, sticky top bar (`topBarLeft`, `topBarRight`, `SidebarTrigger`), optional `backdrop`, and `main` canvas with zero hardcoded brand/user/role UI.
+  - `src/components/navigation/sidebar-user-card.tsx`: Reusable footer card adapting automatically between expanded card and collapsed initials badge via `useSidebarSlotCollapsed()`.
+  - `src/components/navigation/index.ts`: Barrel export for navigation primitives.
+  - `src/components/brand-logo.tsx`: Added optional `showWordmark` prop (default `true`) so collapsed rails can render the compact `"再"` hanko mark.
+- **Step 4 — Route Integration (`src/app/[username]/page.tsx`):**
+  - Wrapped authenticated `/[username]` personal home view inside `<AppShell>`, passing `createWorkspaceNavigation({ username: ownUsername })`, `activeRole={session.user.role || "user"}`, `BrandLogo`, `SidebarUserCard`, `ThemeToggle`, `SignOutButton`, and `AsanohaBackdrop`.
+
+**Files Created (Uncommitted on `sidebar` branch):**
+- `src/lib/navigation/sidebar.ts`
+- `src/lib/navigation/workspace-nav.ts`
+- `src/components/navigation/sidebar-context.tsx`
+- `src/components/navigation/sidebar-icon.tsx`
+- `src/components/navigation/sidebar-trigger.tsx`
+- `src/components/navigation/app-sidebar.tsx`
+- `src/components/navigation/app-shell.tsx`
+- `src/components/navigation/sidebar-user-card.tsx`
+- `src/components/navigation/index.ts`
+
+**Files Modified (Uncommitted on `sidebar` branch):**
+- `src/components/brand-logo.tsx`
+- `src/app/[username]/page.tsx`
+- `docs/DEVELOPMENT_LOG.md`, `docs/PROJECT_CONTEXT.md`, `docs/PROJECT_MASTER_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`
+
+**Database Changes:**
+- None.
+
+**Testing:**
+- Executed `npx tsc --noEmit`: passed with 0 errors.
+- Executed `npm run lint`: passed with 0 errors and 0 warnings.
+- Executed `npm run build`: passed cleanly (`Compiled successfully in 8.6s`, `Finished TypeScript in 7.6s`, `8/8` static pages, `/[username]` listed as `ƒ`).
+- Live browser responsive/E2E test + code walkthrough: **Pending**.
+
+**Developer Understanding Status (Half-Done):**
+- Code is written and verified at build level, **but the developer has NOT yet walked through and understood the created/modified files**. Therefore, this feature is intentionally treated as **Half-Done**.
+- **Required Reading & Walkthrough Order (All Pending Understanding):**
+  1. `src/lib/navigation/sidebar.ts` *(types, role filtering, active route matching)*
+  2. `src/lib/navigation/workspace-nav.ts` *(runtime config builder)*
+  3. `src/components/navigation/sidebar-context.tsx` *(provider, `localStorage` + `matchMedia` sync, mobile drawer state)*
+  4. `src/components/navigation/sidebar-icon.tsx` *(serializable icon key → Lucide mapping + custom registry)*
+  5. `src/components/navigation/sidebar-trigger.tsx` *(responsive desktop/mobile toggle button)*
+  6. `src/components/navigation/app-sidebar.tsx` *(desktop collapsible rail, Base UI Tooltip/Popover, nested sub-menus, mobile drawer)*
+  7. `src/components/navigation/sidebar-user-card.tsx` *(slot-aware user footer card)*
+  8. `src/components/navigation/app-shell.tsx` & `src/components/navigation/index.ts` *(reusable shell wrapper & barrel export)*
+  9. `src/components/brand-logo.tsx` & `src/app/[username]/page.tsx` *(compact logo prop & `/[username]` integration)*
+
+**Current Status:**
+- **Branch:** `sidebar` (branched from `main` at `cb63c85`, working tree has uncommitted sidebar code + docs).
+- **Status:** **Half-Done — Code Complete & Build-Verified; Code Walkthrough & Browser Verification Pending.**
+
+**Next Session — Exact Starting Point:**
+1. Confirm active branch is `sidebar`.
+2. **FIRST (Mandatory before any new feature work or merging):** Walk through and explain the 9 sidebar files in the exact reading order above (*Kyu, Kaha, Kaise, Kya*), **incrementally**:
+   - After the developer confirms understanding of **1 file (or 2 tightly related files)**, immediately **commit those understood file(s) on `sidebar`** and update `docs/` (`DEVELOPMENT_LOG.md`) to mark them understood & committed (do **not** wait until all 9 files are understood for a single commit; pushing to `origin/sidebar` can happen at the end).
+3. Verify desktop collapse/expand (`Ctrl+B` + button), collapsed tooltips/popovers, and mobile slide-over drawer in the browser on `/[username]`.
+4. Once all files are understood & committed and browser verification passes: push `origin/sidebar`, merge `sidebar` → `main` (and sync `feature/v3-product-listings`), then resume **V3 Step 3 — Client Image Upload Component (`CldUploadWidget`) & Product Listing CRUD**.
+
+---
+
 ### Development Session — 2026-12-13
 
 **Version:** Username Auth & Personal Home Routing (`add-username` branch)  

@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** Username Auth & Personal Home Routing (`add-username` branch — Steps 1–4 Complete, Understood & E2E Verified; ready to merge `add-username` → `main` and resume V3 Step 3 Product Image Upload & CRUD; `/` stays Landing Page)  
+**Current Version:** Reusable App Sidebar & Shell (`sidebar` branch — Code Built & Build-Verified; **Half-Done**: Incremental walkthrough in progress — `2/9` understood & committed [`src/lib/navigation/sidebar.ts` in `0fe2e5c`, `src/lib/navigation/workspace-nav.ts` in `2dd2deb`], remaining 7 items + browser verification pending before merging `sidebar` → `main` and resuming V3 Step 3 Product Image Upload & CRUD; `/` stays Landing Page)  
 
 ---
 
@@ -45,4 +45,6 @@ The primary objective is to showcase professional full-stack software engineerin
 - **Functionality Before Visual Polish:** Prioritize working end-to-end functionality across core versions first using clean, simple UI. Defer major visual/design upgrades and final UI/UX polish until core features are functional (e.g., V9/V10).
 - **Deep Understanding ("Kyu, Kaha, Kaise, Kya"):** Every file, function, and architecture decision must be understood step-by-step before moving to the next step.
 - **Step-by-Step Collaboration:** AI writes/edits code strictly one small step at a time (never dumping multiple features at once) and explains what changed and why before proceeding to the next step.
+- **Proactive Vetted Tool & Library Advisory:** Whenever a genuine, trusted, official or widely adopted open-source library/tool (within the ¥0 budget) can solve the current requirement better, the AI must proactively recommend it with an honest comparison (why to use it vs. why built-in/simpler tools are better — no over-engineering). **Strict Security Rule:** Only suggest reputable, verified, well-maintained packages from official/trusted sources (never untrusted, obscure, or security-risk packages), and never add a dependency without clear justification and developer approval.
+- **Incremental Understand-Then-Commit Rule (Permanent Workflow):** Whenever multiple files are created or modified on a feature branch, do **not** wait until every file is understood to make a single final commit. As soon as the developer understands **1 file (or 2 tightly related files)**, immediately commit those understood file(s) on the active branch and update `docs/` (`DEVELOPMENT_LOG.md`, etc.) to record what is now understood + committed vs. what remains pending. Pushing to remote (`origin`) can wait until the feature branch is complete, while local commits and doc updates happen incrementally file-by-file.
 - **Git & GitHub Discipline:** Frequent commits, clean commit messages, synchronized branches, and always update `docs/DEVELOPMENT_LOG.md` with exact commit hashes and branch/push state after committing or pushing so the next session has accurate handover context.

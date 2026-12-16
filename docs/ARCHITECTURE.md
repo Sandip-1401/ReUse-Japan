@@ -17,7 +17,7 @@
 - **Auth Engine:** Better Auth (Server: `src/lib/auth.ts`, Route: `src/app/api/auth/[...all]/route.ts`, Client: `src/lib/auth-client.ts`)
 - **Email Delivery:** Nodemailer (`src/lib/email.ts` — Gmail SMTP with terminal console fallback)
 - **Image Storage & Uploads:** Cloudinary (`next-cloudinary` client components + `cloudinary` server SDK, signed direct uploads via `POST /api/uploads/signature`)
-- **Git Workflow:** Feature Branch Workflow (`main` & `feature/v3-product-listings` synced through V3 Step 2 Cloudinary signed upload backend; active branch `add-username`)
+- **Git Workflow:** Feature Branch Workflow (`main` synced through `cb63c85`; active branch `sidebar` with incremental walkthrough in progress — `2/9` understood & committed [`sidebar.ts` in `0fe2e5c`, `workspace-nav.ts` in `2dd2deb`], remaining files & browser verification pending)
 
 ---
 
@@ -35,7 +35,7 @@ D:\ReUse-Japan\
 ├── src\
 │   ├── app\                      # Next.js App Router root
 │   │   ├── [username]\
-│   │   │   └── page.tsx          # Authenticated personal home route (session & handle ownership guard)
+│   │   │   └── page.tsx          # Authenticated personal home route wrapped in AppShell (session & handle guard)
 │   │   ├── (auth)\               # Route Group for auth pages (/register, /login)
 │   │   │   ├── login\
 │   │   │   │   └── page.tsx      # Server Component (metadata + /[username] session redirect + LoginForm)
@@ -71,6 +71,14 @@ D:\ReUse-Japan\
 │   │   │   │   ├── resend-verification-button.tsx # Shared resend verification email button & feedback alerts
 │   │   │   │   └── sign-out-button.tsx        # Reusable Better Auth sign-out button with optional redirect
 │   │   │   └── auth-status.tsx                # Home `/` session status, @username, "Go to My Home" link & SignOutButton
+│   │   ├── navigation\           # Zero-hardcoding responsive collapsible sidebar & app shell
+│   │   │   ├── app-shell.tsx     # Composable layout wrapper (SidebarProvider + AppSidebar + top bar + main)
+│   │   │   ├── app-sidebar.tsx   # Desktop collapsible rail + mobile slide-over drawer
+│   │   │   ├── index.ts          # Barrel exports for navigation primitives
+│   │   │   ├── sidebar-context.tsx # SidebarProvider, useSidebar & SidebarSlotModeProvider
+│   │   │   ├── sidebar-icon.tsx  # Serializable SidebarIconKey -> lucide-react mapper + custom registry
+│   │   │   ├── sidebar-trigger.tsx # Context-aware desktop/mobile sidebar toggle button
+│   │   │   └── sidebar-user-card.tsx # Slot-aware user footer card (expanded & collapsed modes)
 │   │   ├── ui\                   # shadcn/ui primitives (base-nova)
 │   │   │   ├── alert.tsx
 │   │   │   ├── button.tsx
@@ -80,7 +88,7 @@ D:\ReUse-Japan\
 │   │   │   ├── label.tsx
 │   │   │   └── separator.tsx
 │   │   ├── asanoha-backdrop.tsx  # Reusable Japanese Asanoha geometric SVG pattern backdrop
-│   │   ├── brand-logo.tsx        # Shared "再" hanko + two-tone ReUse Japan brand lockup
+│   │   ├── brand-logo.tsx        # Shared "再" hanko + ReUse Japan wordmark (supports showWordmark={false})
 │   │   └── theme-toggle.tsx      # Client Sumi Dark / Washi Light theme switcher
 │   ├── db\                       # Database layer
 │   │   ├── schema\
@@ -93,6 +101,9 @@ D:\ReUse-Japan\
 │   └── lib\                      # Shared utilities, validation & auth configs
 │       ├── constants\
 │       │   └── products.ts       # V3 product domain constants, types & JPY formatter
+│       ├── navigation\
+│       │   ├── sidebar.ts        # Generic SidebarSection/NavItem types, role filter & active route helpers
+│       │   └── workspace-nav.ts  # Runtime workspace navigation config builder (createWorkspaceNavigation)
 │       ├── validations\
 │       │   ├── auth.ts           # Zod schemas (registerSchema, loginSchema) + username rules & reserved routes
 │       │   └── product.ts        # V3 Zod schemas (productFormSchema, productImageInputSchema)
@@ -119,7 +130,9 @@ D:\ReUse-Japan\
 - `src/app/api/auth/[...all]/route.ts`: Server Route Handler exposing `/api/auth/*` endpoints (including Better Auth `username` endpoints `/api/auth/is-username-available` and `/api/auth/sign-in/username`).
 - `src/app/(auth)/register/page.tsx` & `src/app/(auth)/login/page.tsx`: Server Components exporting page `metadata` and redirecting already-authenticated users to `/${session.user.username}` (or `/` fallback for legacy accounts without a username).
 - `src/app/auth/redirect/page.tsx`: Server Component reading `auth.api.getSession` after email verification/sign-in and redirecting unauthenticated requests to `/login` or signed-in users to `/${session.user.username}` (with `/` fallback).
-- `src/app/[username]/page.tsx`: Authenticated Server Component personal home route reading `auth.api.getSession`, redirecting unauthenticated visitors to `/login`, legacy accounts without `username` to `/`, and mismatched/non-canonical handles to `/${session.user.username}`.
+- `src/app/[username]/page.tsx`: Authenticated Server Component personal home route reading `auth.api.getSession`, redirecting unauthenticated visitors to `/login`, legacy accounts without `username` to `/`, mismatched/non-canonical handles to `/${session.user.username}`, and rendering `<AppShell>` with `createWorkspaceNavigation`.
+- `src/lib/navigation/sidebar.ts` & `src/lib/navigation/workspace-nav.ts`: Isomorphic navigation contracts (`SidebarIconKey`, `SidebarNavItem<TRole>`, `SidebarSection<TRole>`), role filtering (`filterSidebarSections`), active-link helpers, and runtime workspace nav builder usable from both Server and Client Components.
+- `src/components/navigation/*`: Client Components (`"use client"`) providing `SidebarProvider`, `AppSidebar`, `AppShell`, `SidebarTrigger`, `SidebarIcon`, and `SidebarUserCard` with `localStorage` persistence, `matchMedia` mobile detection, and `@base-ui/react` tooltips/popovers.
 - `src/lib/auth-client.ts`: Browser-side Better Auth React client (`createAuthClient` configured with `usernameClient({ displayUsername: false })` and `inferAdditionalFields<typeof auth>()`).
 - `src/components/auth/*` (excluding server-compatible layout wrappers `auth-split-shell.tsx` and `auth-card-shell.tsx`): Client Components (`"use client"`) handling interactive forms (`RegisterForm`, `LoginForm`, including email verification & resend flows), reusable `SignOutButton`, and reactive session state (`AuthStatus`).
 - `src/components/theme-toggle.tsx`: Client Component (`"use client"`) syncing and toggling the `dark` root class via `localStorage` (`reuse-theme`).

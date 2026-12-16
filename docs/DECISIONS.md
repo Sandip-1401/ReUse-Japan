@@ -148,3 +148,13 @@ This log preserves all major decisions, their rationale, alternatives considered
   - Auto-generating username slugs from Full Name (Rejected: less personal, ambiguous for Japanese/non-ASCII names).
   - Email-only login (Rejected: Email OR Username login matches modern consumer platforms).
 - **Trade-offs:** Requires strict reserved-route validation before creating usernames so user handles never collide with application routes, and graceful handling for any legacy pre-username test accounts.
+
+---
+
+### Decision 014: Zero-Hardcoding, Slot-Based `AppSidebar` & `AppShell` Architecture
+- **Date:** 2026-12-14
+- **Decision:** Build the application navigation shell (`src/lib/navigation/sidebar.ts`, `src/components/navigation/*`) as a generic, role-aware, zero-hardcoding engine: serializable `SidebarIconKey` strings in `SidebarSection<TRole>` / `SidebarNavItem<TRole>`, role filtering via `filterSidebarSections`, responsive state via `SidebarProvider` (`useSyncExternalStore` + `matchMedia`), collapsed tooltips/popovers via `@base-ui/react`, and ReactNode slots (`header`, `collapsedHeader`, `footer`, `collapsedFooter`, `topBarLeft`, `topBarRight`) in `AppSidebar` and `AppShell`.
+- **Reason:** Keeping routes, roles, brand marks, and user cards out of the core sidebar components lets Server Components pass typed navigation configs safely across the RSC boundary and lets future buyer, seller, and admin pages plug in via config without modifying sidebar UI code.
+- **Alternatives Considered:**
+  - Hardcoding Marketplace/Admin links and user footer directly inside a layout component (Rejected: brittle across roles and requires rewriting UI whenever new routes or roles are added).
+- **Trade-offs:** Server Components pass serializable `ReactNode` slots (`sidebarHeader`, `collapsedSidebarHeader`, `sidebarFooter`) or slot-aware client components (`SidebarUserCard` reading `useSidebarSlotCollapsed()`) instead of render-prop functions, respecting Next.js App Router RSC serialization rules.

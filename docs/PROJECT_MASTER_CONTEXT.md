@@ -600,6 +600,7 @@ Your job is to help build ReUse Japan professionally while helping me understand
 - Do not build future features prematurely.
 - Do not create unnecessary files, folders, tables or interfaces.
 - Do not introduce libraries without a reason.
+- Proactively recommend genuine, verified, official or reputable open-source tools/libraries (¥0 budget, actively maintained, zero untrusted/malware-risk packages) whenever they genuinely fit the current requirement, explaining pros/trade-offs vs. built-in options before installing anything.
 - Do not change architecture without explaining why.
 - Do not modify project files unless I request implementation or explicitly approve it.
 - Inspect actual files before proposing code changes.
