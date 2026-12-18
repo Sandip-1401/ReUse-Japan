@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** Reusable App Sidebar & Shell (`sidebar` branch — Code Built & Build-Verified; **Half-Done**: Incremental walkthrough in progress — `4/9` understood [`src/lib/navigation/sidebar.ts` in `0fe2e5c`, `src/lib/navigation/workspace-nav.ts` in `2dd2deb`, `src/components/navigation/sidebar-context.tsx` in `c207040`, `src/components/navigation/sidebar-icon.tsx` ready to commit], remaining 5 items + browser verification pending before merging `sidebar` → `main` and resuming V3 Step 3 Product Image Upload & CRUD; `/` stays Landing Page)  
+**Current Version:** Reusable App Sidebar & Shell (`sidebar` branch — Code Built & Build-Verified; **Half-Done**: Incremental walkthrough in progress — `5/9` understood [`src/lib/navigation/sidebar.ts` in `0fe2e5c`, `src/lib/navigation/workspace-nav.ts` in `2dd2deb`, `src/components/navigation/sidebar-context.tsx` in `c207040`, `src/components/navigation/sidebar-icon.tsx` in `5d3b96b`, `src/components/navigation/sidebar-trigger.tsx` ready to commit], remaining 4 items + browser verification pending before merging `sidebar` → `main` and resuming V3 Step 3 Product Image Upload & CRUD; `/` stays Landing Page)  
 
 ---
 

@@ -7,21 +7,21 @@ This is the project's working memory and daily handover history. Entries are rec
 ### Development Session — 2026-12-19 (In Progress)
 
 **Version:** Reusable App Sidebar & Shell (`sidebar` branch)  
-**Feature:** Incremental Walkthrough — Step 3 Committed (`c207040`), Step 4 (`sidebar-icon.tsx`) Understood → Step 5 (`sidebar-trigger.tsx`)  
-**Objective:** Record commit `c207040` for `sidebar-context.tsx`, record developer understanding of `sidebar-icon.tsx`, and continue the step-by-step walkthrough with `sidebar-trigger.tsx`.
+**Feature:** Incremental Walkthrough — Step 4 Committed (`5d3b96b`), Step 5 (`sidebar-trigger.tsx`) Understood → Step 6 (`app-sidebar.tsx`, Part 1)  
+**Objective:** Record commit `5d3b96b` for `sidebar-icon.tsx`, record developer understanding of `sidebar-trigger.tsx`, and walk through `app-sidebar.tsx` (761 lines) in two manageable parts.
 
 **Work Completed:**
-- **File 3 Committed:** `src/components/navigation/sidebar-context.tsx` + docs committed in `c207040` (`138a704` also committed `.vscode/launch.json`).
-- **File 4 Understood:** Developer confirmed understanding of `src/components/navigation/sidebar-icon.tsx` (`BUILT_IN_SIDEBAR_ICONS`, custom `iconRegistry` override priority, `CircleDot` fallback, RSC-safe string icon key resolution, and `aria-hidden="true"`).
-- **Next Walkthrough Started:** Prepared walkthrough for **File 5 (`src/components/navigation/sidebar-trigger.tsx`)**.
+- **File 4 Committed:** `src/components/navigation/sidebar-icon.tsx` committed in `5d3b96b`.
+- **File 5 Understood:** Developer confirmed understanding of `src/components/navigation/sidebar-trigger.tsx` (`mode: "auto" | "mobile" | "desktop"`, `effectiveMobile`, `useSidebar()`, dynamic `aria-label`/`aria-expanded`, and responsive icon switching).
+- **Next Walkthrough Started:** Prepared **Part 1 (`L1–L281`)** of **File 6 (`src/components/navigation/app-sidebar.tsx`)** (`AppSidebarProps`, `NavBadge`, `CollapsedNavLeaf` with `@base-ui/react/tooltip`, `CollapsedNavGroup` with `@base-ui/react/popover`).
 
 **Developer Understanding & Commit Checklist (`sidebar` branch):**
 1. `[x]` `src/lib/navigation/sidebar.ts` — **Understood & Committed** (`0fe2e5c`, pushed to `origin/sidebar`)
 2. `[x]` `src/lib/navigation/workspace-nav.ts` — **Understood & Committed** (`2dd2deb`, pushed to `origin/sidebar`)
 3. `[x]` `src/components/navigation/sidebar-context.tsx` — **Understood & Committed** (`c207040`)
-4. `[x]` `src/components/navigation/sidebar-icon.tsx` — **Understood** *(ready for developer to stage & commit on `sidebar`)*
-5. `[ ]` `src/components/navigation/sidebar-trigger.tsx` — *In Progress (walkthrough presented)*
-6. `[ ]` `src/components/navigation/app-sidebar.tsx` — *Pending walkthrough*
+4. `[x]` `src/components/navigation/sidebar-icon.tsx` — **Understood & Committed** (`5d3b96b`)
+5. `[x]` `src/components/navigation/sidebar-trigger.tsx` — **Understood** *(ready for developer to stage & commit on `sidebar`)*
+6. `[ ]` `src/components/navigation/app-sidebar.tsx` — *In Progress (Part 1 `L1–L281` presented; Part 2 `L283–L761` pending)*
 7. `[ ]` `src/components/navigation/sidebar-user-card.tsx` — *Pending walkthrough*
 8. `[ ]` `src/components/navigation/app-shell.tsx` & `src/components/navigation/index.ts` — *Pending walkthrough*
 9. `[ ]` `src/components/brand-logo.tsx` & `src/app/[username]/page.tsx` — *Pending walkthrough*
@@ -37,12 +37,12 @@ This is the project's working memory and daily handover history. Entries are rec
 - No new commands run in this session yet (code unchanged since 2026-12-14 `tsc`/`eslint`/`next build` pass; live browser verification pending after walkthrough).
 
 **Current Status:**
-- **Branch:** `sidebar` (latest local commit `138a704`; `origin/sidebar` at `ed7591a`)
-- **Status:** **In Progress (Half-Done)** — `4/9` sidebar walkthrough items understood (`3` committed, `sidebar-icon.tsx` ready to commit); `sidebar-trigger.tsx` walkthrough next, followed by remaining 4 items + live browser verification.
+- **Branch:** `sidebar` (latest local commit `5d3b96b`; `origin/sidebar` at `ed7591a`)
+- **Status:** **In Progress (Half-Done)** — `5/9` sidebar walkthrough items understood (`4` committed, `sidebar-trigger.tsx` ready to commit); `app-sidebar.tsx` Part 1 next, followed by Part 2, remaining 3 items, and live browser verification.
 
 **Next Session / Immediate Next Step:**
-1. Stage & commit `src/components/navigation/sidebar-icon.tsx` (and updated `docs/`) on `sidebar`.
-2. Confirm understanding of **File 5 (`src/components/navigation/sidebar-trigger.tsx`)**, commit it, then move to **File 6 (`src/components/navigation/app-sidebar.tsx`)**.
+1. Stage & commit `src/components/navigation/sidebar-trigger.tsx` (and updated `docs/`) on `sidebar`.
+2. Finish **File 6 (`src/components/navigation/app-sidebar.tsx`)** Part 1 (`L1–L281`) and Part 2 (`L283–L761`), commit it, then move to **File 7 (`src/components/navigation/sidebar-user-card.tsx`)**.
 
 ---
 
