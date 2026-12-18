@@ -1,12 +1,12 @@
-
 {
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Next.js: Debug Server",
-      "type": "node-terminal",
+      "type": "chrome",
       "request": "launch",
-      "command": "npm run dev"
+      "name": "Debug ReUse Japan",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}"
     }
   ]
 }
