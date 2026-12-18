@@ -7,19 +7,20 @@ This is the project's working memory and daily handover history. Entries are rec
 ### Development Session — 2026-12-19 (In Progress)
 
 **Version:** Reusable App Sidebar & Shell (`sidebar` branch)  
-**Feature:** Incremental Walkthrough — Step 3 (`src/components/navigation/sidebar-context.tsx` Understood) → Step 4 (`sidebar-icon.tsx`)  
-**Objective:** Record developer understanding of `sidebar-context.tsx`, commit it incrementally per project workflow, and continue the step-by-step walkthrough with `sidebar-icon.tsx`.
+**Feature:** Incremental Walkthrough — Step 3 Committed (`c207040`), Step 4 (`sidebar-icon.tsx`) Understood → Step 5 (`sidebar-trigger.tsx`)  
+**Objective:** Record commit `c207040` for `sidebar-context.tsx`, record developer understanding of `sidebar-icon.tsx`, and continue the step-by-step walkthrough with `sidebar-trigger.tsx`.
 
 **Work Completed:**
-- **File 3 Understood:** Developer confirmed full understanding of `src/components/navigation/sidebar-context.tsx` (`SidebarContext`, `SidebarSlotCollapsedContext`, `useSyncExternalStore` + `localStorage` + `matchMedia` sync, pathname-tied `mobileState`, keyboard shortcut / scroll-lock effects, `SidebarProvider`, `useSidebar`, `SidebarSlotModeProvider`, `useSidebarSlotCollapsed`).
-- **Next Walkthrough Started:** Prepared walkthrough for **File 4 (`src/components/navigation/sidebar-icon.tsx`)**.
+- **File 3 Committed:** `src/components/navigation/sidebar-context.tsx` + docs committed in `c207040` (`138a704` also committed `.vscode/launch.json`).
+- **File 4 Understood:** Developer confirmed understanding of `src/components/navigation/sidebar-icon.tsx` (`BUILT_IN_SIDEBAR_ICONS`, custom `iconRegistry` override priority, `CircleDot` fallback, RSC-safe string icon key resolution, and `aria-hidden="true"`).
+- **Next Walkthrough Started:** Prepared walkthrough for **File 5 (`src/components/navigation/sidebar-trigger.tsx`)**.
 
 **Developer Understanding & Commit Checklist (`sidebar` branch):**
 1. `[x]` `src/lib/navigation/sidebar.ts` — **Understood & Committed** (`0fe2e5c`, pushed to `origin/sidebar`)
 2. `[x]` `src/lib/navigation/workspace-nav.ts` — **Understood & Committed** (`2dd2deb`, pushed to `origin/sidebar`)
-3. `[x]` `src/components/navigation/sidebar-context.tsx` — **Understood** *(ready for developer to stage & commit on `sidebar`)*
-4. `[ ]` `src/components/navigation/sidebar-icon.tsx` — *In Progress (walkthrough presented)*
-5. `[ ]` `src/components/navigation/sidebar-trigger.tsx` — *Pending walkthrough*
+3. `[x]` `src/components/navigation/sidebar-context.tsx` — **Understood & Committed** (`c207040`)
+4. `[x]` `src/components/navigation/sidebar-icon.tsx` — **Understood** *(ready for developer to stage & commit on `sidebar`)*
+5. `[ ]` `src/components/navigation/sidebar-trigger.tsx` — *In Progress (walkthrough presented)*
 6. `[ ]` `src/components/navigation/app-sidebar.tsx` — *Pending walkthrough*
 7. `[ ]` `src/components/navigation/sidebar-user-card.tsx` — *Pending walkthrough*
 8. `[ ]` `src/components/navigation/app-shell.tsx` & `src/components/navigation/index.ts` — *Pending walkthrough*
@@ -36,12 +37,12 @@ This is the project's working memory and daily handover history. Entries are rec
 - No new commands run in this session yet (code unchanged since 2026-12-14 `tsc`/`eslint`/`next build` pass; live browser verification pending after walkthrough).
 
 **Current Status:**
-- **Branch:** `sidebar` (synced at `ed7591a` on `origin/sidebar`)
-- **Status:** **In Progress (Half-Done)** — `3/9` sidebar walkthrough items understood (`sidebar-context.tsx` ready to commit); `sidebar-icon.tsx` walkthrough next, followed by remaining 5 items + live browser verification.
+- **Branch:** `sidebar` (latest local commit `138a704`; `origin/sidebar` at `ed7591a`)
+- **Status:** **In Progress (Half-Done)** — `4/9` sidebar walkthrough items understood (`3` committed, `sidebar-icon.tsx` ready to commit); `sidebar-trigger.tsx` walkthrough next, followed by remaining 4 items + live browser verification.
 
 **Next Session / Immediate Next Step:**
-1. Stage & commit `src/components/navigation/sidebar-context.tsx` (and updated `docs/`) on `sidebar`.
-2. Confirm understanding of **File 4 (`src/components/navigation/sidebar-icon.tsx`)**, commit it, then move to **File 5 (`src/components/navigation/sidebar-trigger.tsx`)**.
+1. Stage & commit `src/components/navigation/sidebar-icon.tsx` (and updated `docs/`) on `sidebar`.
+2. Confirm understanding of **File 5 (`src/components/navigation/sidebar-trigger.tsx`)**, commit it, then move to **File 6 (`src/components/navigation/app-sidebar.tsx`)**.
 
 ---
 
