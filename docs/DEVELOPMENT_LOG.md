@@ -21,7 +21,7 @@ This is the project's working memory and daily handover history. Entries are rec
 3. `[x]` `src/components/navigation/sidebar-context.tsx` — **Understood & Committed** (`c207040`)
 4. `[x]` `src/components/navigation/sidebar-icon.tsx` — **Understood & Committed** (`5d3b96b`)
 5. `[x]` `src/components/navigation/sidebar-trigger.tsx` — **Understood & Committed** (`7f11fbe`)
-6. `[ ]` `src/components/navigation/app-sidebar.tsx` + `src/components/navigation/app-sidebar/{collapsed-nav.tsx,expanded-nav.tsx}` — *`collapsed-nav.tsx` & `expanded-nav.tsx` understood; `app-sidebar.tsx` walkthrough in progress*
+6. `[ ]` `src/components/navigation/app-sidebar.tsx` + `src/components/navigation/app-sidebar/{collapsed-nav.tsx,expanded-nav.tsx}` — *`collapsed-nav.tsx` & `expanded-nav.tsx` understood & committed (`508c44e`); `app-sidebar.tsx` walkthrough pending*
 7. `[ ]` `src/components/navigation/sidebar-user-card.tsx` — *Pending walkthrough*
 8. `[ ]` `src/components/navigation/app-shell.tsx` & `src/components/navigation/index.ts` — *Pending walkthrough*
 9. `[ ]` `src/components/brand-logo.tsx` & `src/app/[username]/page.tsx` — *Pending walkthrough*
