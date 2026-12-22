@@ -4,7 +4,7 @@
 **Project Category:** C2C Second-Hand Marketplace (Japan-focused)  
 **Budget:** Strictly ¥0 (Zero Cost)  
 **Base Currency:** Japanese Yen (¥ / JPY)  
-**Current Version:** Reusable App Sidebar & Shell (`sidebar` branch — Code Built & Build-Verified; **Half-Done**: Incremental walkthrough in progress — `5/9` understood & committed [`src/lib/navigation/sidebar.ts` in `0fe2e5c`, `src/lib/navigation/workspace-nav.ts` in `2dd2deb`, `src/components/navigation/sidebar-context.tsx` in `c207040`, `src/components/navigation/sidebar-icon.tsx` in `5d3b96b`, `src/components/navigation/sidebar-trigger.tsx` in `7f11fbe`]; `collapsed-nav.tsx` & `expanded-nav.tsx` understood & committed (`508c44e`), `app-sidebar.tsx` + remaining 3 items + browser verification pending before merging `sidebar` → `main` and resuming V3 Step 3 Product Image Upload & CRUD; `/` stays Landing Page)  
+**Current Version:** Reusable App Sidebar & Shell (`sidebar` branch — Code Built & Build-Verified; **Half-Done**: Incremental walkthrough in progress — `5/9` understood & committed [`src/lib/navigation/sidebar.ts` in `0fe2e5c`, `src/lib/navigation/workspace-nav.ts` in `2dd2deb`, `src/components/navigation/sidebar-context.tsx` in `c207040`, `src/components/navigation/sidebar-icon.tsx` in `5d3b96b`, `src/components/navigation/sidebar-trigger.tsx` in `7f11fbe`]; `collapsed-nav.tsx` & `expanded-nav.tsx` understood & committed (`508c44e`), `sidebar-nav-content.tsx` extracted & understood, `app-sidebar.tsx` + remaining 3 items + browser verification pending before merging `sidebar` → `main` and resuming V3 Step 3 Product Image Upload & CRUD; `/` stays Landing Page)  
 
 ---
 
