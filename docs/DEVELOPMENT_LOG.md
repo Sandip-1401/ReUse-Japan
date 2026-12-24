@@ -4,6 +4,38 @@ This is the project's working memory and daily handover history. Entries are rec
 
 ---
 
+### Development Session — 2026-12-24 (Public Navbar & Footer Built — Walkthrough Pending)
+
+**Version:** Public Navbar & Footer (`feature/public-navbar-footer` branch)  
+**Feature:** Reusable `PublicNavbar` & `Footer` + `/` Integration (`tsc --noEmit` passing; walkthrough pending)  
+**Objective:** Add a shared, responsive, auth-aware `PublicNavbar` and `Footer` for public-facing routes and integrate them into `/` (`src/app/page.tsx`).
+
+**Work Completed:**
+- **Created `src/components/navigation/public-navbar.tsx`:** Sticky glass header with `BrandLogo`, customizable `links` (`Home`, `Browse` default), `ThemeToggle`, auth-aware actions (`@{username}` when logged in, `Sign in` / `Get started` when logged out), and a collapsible mobile menu drawer.
+- **Created `src/components/navigation/footer.tsx`:** Shared footer with `BrandLogo`, marketplace summary (`¥ JPY • Shipping & Local Pickup`), and quick links.
+- **Updated `src/components/navigation/index.ts`:** Re-exported `PublicNavbar`, `PublicNavLink`, `Footer`, and `FooterLink`.
+- **Updated `src/app/page.tsx`:** Converted `Home` to an async Server Component reading `auth.api.getSession({ headers: await headers() })`, and replaced the minimal header and quiet footer with `PublicNavbar` and `Footer`.
+
+**Files Modified / Created:**
+- `src/components/navigation/public-navbar.tsx` *(new)*
+- `src/components/navigation/footer.tsx` *(new)*
+- `src/components/navigation/index.ts` *(modified)*
+- `src/app/page.tsx` *(modified)*
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/PROJECT_CONTEXT.md`
+
+**Database Changes:**
+- None.
+
+**Testing:**
+- `npx tsc --noEmit` — **Passed** (0 errors).
+
+**Current Status:**
+- **Branch:** `feature/public-navbar-footer`
+- **Status:** **Code Built & Typechecked** — Step-by-step walkthrough (*Kyu, Kaha, Kaise, Kya*) and commits pending before merging into `main`.
+
+---
+
 ### Development Session — 2026-12-24 (Walkthrough Complete — Ready for Browser Verification)
 
 **Version:** Reusable App Sidebar & Shell (`sidebar` branch)  
