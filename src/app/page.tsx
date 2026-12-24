@@ -1,7 +1,10 @@
+import { headers } from "next/headers";
+
+import { auth } from "@/lib/auth";
 import { AsanohaBackdrop } from "@/components/asanoha-backdrop";
 import { AuthStatus } from "@/components/auth/auth-status";
-import { BrandLogo, BrandWordmark } from "@/components/brand-logo";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandWordmark } from "@/components/brand-logo";
+import { Footer, PublicNavbar } from "@/components/navigation";
 
 const HOME_PILLARS = [
    {
@@ -27,7 +30,11 @@ const HOME_PILLARS = [
    },
 ];
 
-export default function Home() {
+export default async function Home() {
+   const session = await auth.api.getSession({
+      headers: await headers(),
+   });
+
    return (
       <div className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
          <AsanohaBackdrop
@@ -40,20 +47,7 @@ export default function Home() {
             className="pointer-events-none absolute -top-28 left-1/2 h-72 w-96 -translate-x-1/2 rounded-full bg-vermilion/10 blur-3xl"
          />
 
-         {/* Top Header */}
-         <header className="relative border-b border-border/80 bg-background/80 backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-               <BrandLogo />
-
-               <div className="flex items-center gap-2.5">
-                  <span className="hidden items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-muted-foreground sm:inline-flex">
-                     <span className="h-1.5 w-1.5 rounded-full bg-vermilion" />
-                     V2 Auth Active
-                  </span>
-                  <ThemeToggle />
-               </div>
-            </div>
-         </header>
+         <PublicNavbar username={session?.user?.username ?? null} />
 
          {/* Main Landing Canvas */}
          <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
@@ -116,13 +110,7 @@ export default function Home() {
             </div>
          </main>
 
-         {/* Quiet Footer */}
-         <footer className="relative border-t border-border/70 py-5 text-center font-mono text-[11px] text-muted-foreground">
-            <span>東京・Tokyo • Next Phase: </span>
-            <strong className="font-semibold text-foreground">
-               V3 — Product Listing Management
-            </strong>
-         </footer>
+         <Footer />
       </div>
    );
 }

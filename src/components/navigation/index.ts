@@ -16,3 +16,8 @@ export {
 } from "@/components/navigation/sidebar-icon";
 export { SidebarTrigger } from "@/components/navigation/sidebar-trigger";
 export { SidebarUserCard } from "@/components/navigation/sidebar-user-card";
+export {
+   PublicNavbar,
+   type PublicNavLink,
+} from "@/components/navigation/public-navbar";
+export { Footer, type FooterLink } from "@/components/navigation/footer";
